@@ -467,7 +467,10 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-ressourcen-ap13/
   Export aller Profile, Browserstart).
 - Alle anderen Ordner sind unverändert.
 
-## Mobbmobs – Oberflächenbilder als ASTC, AP-13 (29.11.2026)
+## Mobbmobs – Oberflächenbilder als ASTC, AP-13 (29.11.2026) – ersetzt durch `spiel-astc-ap13b/`
+
+Hinweis: In diesem Build lagen versehentlich Bilder aus Prüfberichten im Spielpaket (Download +14 MB, spielerisch ohne
+Wirkung). Für den Test bitte `spiel-astc-ap13b/` verwenden; dieser Ordner bleibt unverändert erhalten.
 
 Ordner `spiel-astc-ap13/` (Build `6a31d902b7`, aus `architektur/basis` `c92cec1`): vollständig spielbares Hauptspiel
 wie `spiel-ressourcen-ap13/`, jetzt mit komprimierten Oberflächenbildern (ASTC 4×4 auf dem iPhone, Originalauflösung).
@@ -479,6 +482,22 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-astc-ap13/
 - Nur in diesem Testbuild: Speicherzeile am unteren Rand (Texturen, Videospeicher, WebAssembly-Höchststand – jetzt mit
   Wert –, Dauer des letzten Wechsels).
 - Kugeloptiken je Form wie freigegeben; Spielregeln, Fähigkeiten, Balancing, Physik und Designsprache unverändert.
+- GitHub-CI zu diesem Stand steht noch aus (Kontingent bis 1.12.); lokal geprüft (Tests, Referenz mit Speicherwächter,
+  Export aller Profile, Browserstart mit und ohne ASTC/BPTC).
+- Alle anderen Ordner sind unverändert.
+
+## Mobbmobs – Oberflächenbilder als ASTC, AP-13, Testbuild für K-13.2 (29.11.2026)
+
+Ordner `spiel-astc-ap13b/` (Build `35418f514e`, aus `architektur/basis` `b4ae3ef`): wie `spiel-astc-ap13/`, ohne die
+versehentlich mitgepackten Berichtsbilder (Spielpaket gepackt 52,2 MB).
+Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-astc-ap13b/
+
+- Eigener Spielstand `user://mobbmobs2/test_ap13b.json`, Start „Bosskampf frei“ (alle Bereiche erreichbar).
+- Oberflächenbilder als ASTC 4×4 (iPhone) in Originalauflösung; Rückfallpaket `ui_rueckfall.pck` (verlustfrei) nur,
+  wenn die Grafik weder ASTC noch BPTC kann.
+- Nur in diesem Testbuild: Speicherzeile am unteren Rand (Texturen, Videospeicher, WebAssembly-Höchststand, Dauer des
+  letzten Wechsels).
+- Spielregeln, Fähigkeiten, Balancing, Physik, Kugeloptiken und Designsprache unverändert.
 - GitHub-CI zu diesem Stand steht noch aus (Kontingent bis 1.12.); lokal geprüft (Tests, Referenz mit Speicherwächter,
   Export aller Profile, Browserstart mit und ohne ASTC/BPTC).
 - Alle anderen Ordner sind unverändert.
