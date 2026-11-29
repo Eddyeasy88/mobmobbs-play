@@ -501,3 +501,19 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-astc-ap13b/
 - GitHub-CI zu diesem Stand steht noch aus (Kontingent bis 1.12.); lokal geprüft (Tests, Referenz mit Speicherwächter,
   Export aller Profile, Browserstart mit und ohne ASTC/BPTC).
 - Alle anderen Ordner sind unverändert.
+
+## Mobbmobs – Abschluss AP-13 (29.11.2026)
+
+Ordner `spiel-abschluss-ap13/` (Build `463f09bfbd`, aus `architektur/basis` `b0cde1b`): vollständig spielbares
+Hauptspiel mit dem abgenommenen Stand von AP-13.
+Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-abschluss-ap13/
+
+- Eigener Spielstand `user://mobbmobs2/test_ap13c.json`, Start „Bosskampf frei“.
+- Oberflächenbilder nur als ASTC (E-13.2c): Spielpaket gepackt 43,9 MB statt 52,2 MB; Geräte ohne ASTC (z. B. die
+  meisten Desktop-Browser) laden das Rückfallpaket `ui_rueckfall.pck` mit verlustfreien Bildern.
+- Nur in diesem Testbuild: Speicherzeile, jetzt über der Bildratenanzeige von Duell und Bosskampf.
+- Spielregeln, Fähigkeiten, Balancing, Physik, Kugeloptiken und Designsprache unverändert.
+- GitHub-CI zu diesem Stand steht noch aus (Kontingent bis 1.12.); lokal geprüft (Tests, Referenz mit Speicherwächter,
+  Export aller Profile, Browserstart ohne ASTC und ohne ASTC/BPTC, ASTC-Pfad in der Release-Vorlage).
+- Alle anderen Ordner sind unverändert.
+
