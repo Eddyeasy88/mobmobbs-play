@@ -517,3 +517,20 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-abschluss-ap13/
   Export aller Profile, Browserstart ohne ASTC und ohne ASTC/BPTC, ASTC-Pfad in der Release-Vorlage).
 - Alle anderen Ordner sind unverändert.
 
+
+## Mobbmobs – Erweiterungstest AP-14: technischer Folgezyklus (30.11.2026)
+
+Ordner `erweiterungstest-ap14/` (Build `d2cd11bd6f`, aus Branch `erweiterungstest` `90f8227` mit `architektur/basis` `01d4eab`):
+**gekennzeichneter technischer Testbuild** – kein offizieller Inhalt, kein Zyklus 2.
+Link: https://eddyeasy88.github.io/mobmobbs-play/erweiterungstest-ap14/
+
+- Startauswahl mit vier Testständen, je eigener Spielstand:
+  1. Regulär: Zyklus 1 – Bosskampf frei (Bossprüfung mit allen drei, danach Abschluss und Übergang)
+  2. Übergang bereit (Bossprüfung bestanden – beim Start Abschluss, Übergang, Begleiterwahl)
+  3. Folgezyklus direkt (Begleiterwahl steht an)
+  4. Testzyklus – Bosskampf frei (Probe-Wächter mit allen drei Testarten)
+- Testarten Probe A/B/C, zwölf Testlevel mit Druckplatten (Schwerdrücken) und Windfeldern, Gegenstoß, Testboss
+  in eigener Arena; Zugang zu früheren Zyklen im Spielmenü („Zyklen · vorläufig“). Texte sind Platzhalter.
+- Nur in diesem Testbuild: Speicherzeile.
+- Spielregeln, Balancing und Inhalte des Zyklus 1 unverändert. GitHub-CI steht noch aus (Kontingent bis 1.12.).
+- Alle anderen Ordner sind unverändert.
