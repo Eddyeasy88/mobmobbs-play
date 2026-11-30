@@ -548,3 +548,12 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/erweiterungstest-ap14-k1/
   Zweifel und gibt ihren Probekontext sofort frei.
 - Browserstart geprüft: normaler Fall und der iPhone-Fall (Seite lädt nicht, Spiel lädt nach) – beide bestanden.
 - Inhalte, Regeln, Testinhalte und Spielstände wie im Ordner `erweiterungstest-ap14/`, der unverändert bleibt.
+
+
+## Mobbmobs – Erweiterungstest AP-14, Korrektur Start 2 (30.11.2026)
+
+Ordner `erweiterungstest-ap14-k2/` (Build `7e5355a59b`, Branch `erweiterungstest` `df26191`, `architektur/basis` `d8a3207`):
+wie `erweiterungstest-ap14-k1/`; das Nachladen des Rückfallpakets scheiterte auf dem iPhone am doppelten Entpacken
+(GitHub Pages liefert gzip, Godot entpackte erneut – Ergebnis 8). Browserstart mit gzip-Auslieferung wie GitHub Pages
+geprüft (iPhone-Fall und normaler Fall).
+Link: https://eddyeasy88.github.io/mobmobbs-play/erweiterungstest-ap14-k2/
