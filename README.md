@@ -557,3 +557,12 @@ wie `erweiterungstest-ap14-k1/`; das Nachladen des Rückfallpakets scheiterte au
 (GitHub Pages liefert gzip, Godot entpackte erneut – Ergebnis 8). Browserstart mit gzip-Auslieferung wie GitHub Pages
 geprüft (iPhone-Fall und normaler Fall).
 Link: https://eddyeasy88.github.io/mobmobbs-play/erweiterungstest-ap14-k2/
+
+
+## Mobbmobs – AP15.3 Bereinigung (30.11.2026)
+
+Ordner `spiel-bereinigung-ap15/` (Build `0bb0a476a8`, aus `architektur/basis` `29b3861`): Hauptspiel nach der gezielten
+Bereinigung AP15.3 – keine Spieländerung. Spielpaket ohne Prototyp-Bilder und Tests: Download 44,0 → 34,1 MB.
+Eigener Spielstand `user://mobbmobs2/test_ap15.json`, Start „Bosskampf frei“, Speicherzeile nur in diesem Build.
+Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-bereinigung-ap15/
+Alle anderen Ordner sind unverändert.
