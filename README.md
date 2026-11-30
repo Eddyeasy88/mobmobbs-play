@@ -534,3 +534,17 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/erweiterungstest-ap14/
 - Nur in diesem Testbuild: Speicherzeile.
 - Spielregeln, Balancing und Inhalte des Zyklus 1 unverändert. GitHub-CI steht noch aus (Kontingent bis 1.12.).
 - Alle anderen Ordner sind unverändert.
+
+
+## Mobbmobs – Erweiterungstest AP-14, Korrektur Start (30.11.2026)
+
+Ordner `erweiterungstest-ap14-k1/` (Build `16f08a5041`, aus Branch `erweiterungstest` `2778f06` mit `architektur/basis` `9a782d9`):
+wie `erweiterungstest-ap14/`, nur der Startfehler auf dem iPhone ist behoben („Die Grafik unterstützt keines der
+Texturformate ASTC, und das Rückfallpaket ui_rueckfall.pck fehlt“).
+Link: https://eddyeasy88.github.io/mobmobbs-play/erweiterungstest-ap14-k1/
+
+- Ursache: Seite und Spiel prüfen die Texturformate getrennt; meldete das Spiel „ohne ASTC“, die Seite aber nicht,
+  wurde das Rückfallpaket nie geladen. Jetzt holt das Spiel es in diesem Fall selbst vom Server; die Seite lädt es im
+  Zweifel und gibt ihren Probekontext sofort frei.
+- Browserstart geprüft: normaler Fall und der iPhone-Fall (Seite lädt nicht, Spiel lädt nach) – beide bestanden.
+- Inhalte, Regeln, Testinhalte und Spielstände wie im Ordner `erweiterungstest-ap14/`, der unverändert bleibt.
