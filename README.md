@@ -566,3 +566,15 @@ Bereinigung AP15.3 – keine Spieländerung. Spielpaket ohne Prototyp-Bilder und
 Eigener Spielstand `user://mobbmobs2/test_ap15.json`, Start „Bosskampf frei“, Speicherzeile nur in diesem Build.
 Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-bereinigung-ap15/
 Alle anderen Ordner sind unverändert.
+
+
+## Mobbmobs – AP17.4 Sprachtest Deutsch/Englisch (01.12.2026)
+
+Ordner `spiel-sprache-ap17-4/` (Build `19373b3982`, aus `architektur/basis` `78aa1da`): Hauptspiel mit wählbarer
+Sprache. Menü → Einstellungen → Sprache: „Gerätesprache“, „Deutsch“ oder „English“ – der Wechsel baut die Insel neu
+auf, Spielstand und Fortschritt bleiben. Englisch ist die maschinelle Erstfassung aller genutzten Spielertexte
+(Eigennamen unverändert); die deutsche Fassung ist unverändert.
+Eigener Spielstand `user://mobbmobs2/test_ap17_4.json`, Start „Bosskampf frei“. Die Einführung mit der ganzen Story
+lässt sich im Menü über „Einführung neu starten“ ansehen (löscht nur den Spielstand dieses Ordners).
+Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-sprache-ap17-4/
+Alle anderen Ordner sind unverändert.
