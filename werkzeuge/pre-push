@@ -1,0 +1,10 @@
+#!/bin/sh
+# Git-Hook: jeder Push nach main (= Veröffentlichung auf GitHub Pages) wird vorher auf die Obergrenzen geprüft.
+# Einrichten: cp werkzeuge/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+while read lokal_ref lokal_sha fern_ref fern_sha; do
+  if [ "$fern_ref" = "refs/heads/main" ] && [ "$lokal_sha" != "0000000000000000000000000000000000000000" ]; then
+    python3 "$(git rev-parse --show-toplevel)/werkzeuge/veroeffentlichung_pruefen.py" "$lokal_sha" || {
+      echo "Push nach main abgebrochen: Obergrenzen der Veröffentlichung überschritten."; exit 1; }
+  fi
+done
+exit 0
