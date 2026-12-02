@@ -63,6 +63,15 @@ Eigener Spielstand `user://test_ap18_6_abschluss.json` (Start: Teststand Himmel)
 in diesem Build, nichts davon wird gespeichert. Ersetzt `ap18-5k-gesamt/` (archiviert im Zweig `archiv`).
 Link: https://eddyeasy88.github.io/mobmobbs-play/ap18-6-abschluss/
 
+### Leistungsprobe – AP19.3 Kosmetik (02.12.2026)
+
+Ordner `ap19-3-kosmetikprobe/` (Build `e7234b72b0`, aus `architektur/basis` `32f9c6a`): Hauptspiel mit dem
+Kosmetik-Darstellungsbaukasten. Die Probe-Aura „Sternenschlund“ (Mythic) und die Probe-Spur „Feuerband“ (Legendary) hängen
+im Labyrinth und im Duell an der eigenen Kugel (gedämpft nach Spielbereich). Speicher- und Bildratenanzeige für die Messung
+am Gerät. Eigener Spielstand `user://ap193.json`, Start „Bosskampf frei“. Probegegenstände und Anzeige nur in diesem Build,
+nichts davon wird gespeichert.
+Link: https://eddyeasy88.github.io/mobmobbs-play/ap19-3-kosmetikprobe/
+
 ### Erweiterungstest – AP-14, Korrektur Start 2 (30.11.2026)
 
 Ordner `erweiterungstest-ap14-k2/` (Build `7e5355a59b`, Branch `erweiterungstest` `df26191`): technischer Folgezyklus
