@@ -53,11 +53,14 @@ Ordner `spiel-bereinigung-ap15/` (Build `0bb0a476a8`, aus `architektur/basis` `2
 Hauptspiel nach der Bereinigung AP15.3. Eigener Spielstand `user://mobbmobs2/test_ap15.json`, Start „Bosskampf frei“.
 Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-bereinigung-ap15/
 
-### Aktueller Entwicklungsstand – AP18.5-K Korrekturen (02.12.2026)
+### Aktueller Entwicklungsstand – AP18.5-K gesamt (02.12.2026)
 
-Ordner `ap18-5k-korrekturen/` (Build `9e1d944a2d`, aus `architektur/basis` `bdfa5b6`): Knoten der Erkenntnis mit
-Himmelskörpern, Tagebuch und persönlicher Ansicht (Korrekturrunde AP18.5-K). Beispielkosmetik nur in diesem Build.
-Link: https://eddyeasy88.github.io/mobmobbs-play/ap18-5k-korrekturen/
+Ordner `ap18-5k-gesamt/` (Build `57e9bd3899`, aus `architektur/basis` `063478f`): Knoten der Erkenntnis mit allen
+Korrekturen und Gestaltungsentscheidungen von AP18.5-K – Himmelskörper, Tagebuch mit Zeichnungen, persönliche Ansicht
+mit Ausrüstungsplätzen, Sterne erwachen nacheinander, antippbare Fortschrittssterne, Heilring, Begleiter-Abzeichen.
+Eigener Spielstand `user://test_ap18_5k_gesamt.json` (Start: Teststand Himmel). Beispielkosmetik nur in diesem Build,
+nichts davon wird gespeichert. Ersetzt `ap18-5k-korrekturen/` (archiviert).
+Link: https://eddyeasy88.github.io/mobmobbs-play/ap18-5k-gesamt/
 
 ### Erweiterungstest – AP-14, Korrektur Start 2 (30.11.2026)
 
