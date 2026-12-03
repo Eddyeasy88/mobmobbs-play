@@ -53,25 +53,17 @@ Ordner `spiel-bereinigung-ap15/` (Build `0bb0a476a8`, aus `architektur/basis` `2
 Hauptspiel nach der Bereinigung AP15.3. Eigener Spielstand `user://mobbmobs2/test_ap15.json`, Start „Bosskampf frei“.
 Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-bereinigung-ap15/
 
-### Aktueller Entwicklungsstand – AP18 Abschluss-Testversion (02.12.2026)
+### Aktueller Entwicklungsstand – AP19 Kosmetik, Testversion zur Gesamtabnahme (03.12.2026)
 
-Ordner `ap18-6-abschluss/` (Build `03cff452c1`, aus `architektur/basis` `889a834`): Knoten der Erkenntnis mit allen
-Arbeiten und Korrekturen bis AP18.6 – korrigiertes Kapitelblatt, bereinigte Berührungsereignisse, Safe Areas und
-responsive Korrekturen, Tagebuchanimation „Tinte fließt ein“, Speicher- und Bildratenanzeige für den Gerätetest sowie
-das Korrekturpaket KP-E (Story-Dialog, gesperrte Fähigkeitsmünze, Inselnavigation).
-Eigener Spielstand `user://test_ap18_6_abschluss.json` (Start: Teststand Himmel). Beispielkosmetik und Leistungsanzeige nur
-in diesem Build, nichts davon wird gespeichert. Ersetzt `ap18-5k-gesamt/` (archiviert im Zweig `archiv`).
-Link: https://eddyeasy88.github.io/mobmobbs-play/ap18-6-abschluss/
-
-### Leistungsprobe – AP19.3 Kosmetik (02.12.2026, korrigiert 23:06)
-
-Ordner `ap19-3-kosmetikprobe/` (Build `4c831cda08`, aus `architektur/basis` `78a3ca9`): Hauptspiel mit dem
-Kosmetik-Darstellungsbaukasten. Die Probe-Aura „Sternenschlund“ (Mythic) und die Probe-Spur „Feuerband“ (Legendary) hängen
-im Labyrinth und im Duell an der eigenen Kugel (gedämpft nach Spielbereich). Messzeile mit Bildrate (B/s, längstes Bild) und
-Speicher in jedem Spielbereich. Eigener Spielstand `user://ap193b.json`, Start „Bosskampf frei“ ohne Einführung.
-Probegegenstände und Anzeige nur in diesem Build, nichts davon wird gespeichert. Ersetzt Build `e7234b72b0` (Testspielstand
-wurde nicht geladen, Bildrate fehlte; archiviert im Zweig `archiv`).
-Link: https://eddyeasy88.github.io/mobmobbs-play/ap19-3-kosmetikprobe/
+Ordner `ap19-abnahme/` (Build `021e4b70c8`, aus `architektur/basis` `c6c4bb7`): Hauptspiel mit dem vollständigen
+Kosmetiksystem (55 Gegenstände, Sternenstaubsammlung, Anprobe mit Kamerabausteinen, Siegesmomente in Labyrinth, Duell und
+Hüterkampf, Hüter-Siegesfoto, Erinnerungsrahmen, Sets, geheime Kombinationen, Jahreszeiten).
+Eigener Spielstand `user://mobbmobs2/ap19_abnahme.json`, Start mit dem Testspielstand `ap19_abnahme_v4` (Geschichte
+erlebt, alle drei Mobbmobs voll entwickelt, alle Labyrinthe, Hüter mit allen dreien besiegt, alle 55 Gegenstände,
+Trophäenrahmen). Testfunktionen (Heilen, Formen, Rahmenstufen, Jahreszeit, Sets/Kombinationen, Fotos zurücksetzen) über
+„Test“ im Reiter „Sternenstaub“ – nur in diesem Build. Leistungs- und Speicheranzeige in jedem Spielbereich.
+Ersetzt `ap18-6-abschluss/` und `ap19-3-kosmetikprobe/` (archiviert im Zweig `archiv`).
+Link: https://eddyeasy88.github.io/mobmobbs-play/ap19-abnahme/
 
 ### Erweiterungstest – AP-14, Korrektur Start 2 (30.11.2026)
 
