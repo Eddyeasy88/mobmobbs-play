@@ -53,17 +53,16 @@ Ordner `spiel-bereinigung-ap15/` (Build `0bb0a476a8`, aus `architektur/basis` `2
 Hauptspiel nach der Bereinigung AP15.3. Eigener Spielstand `user://mobbmobs2/test_ap15.json`, Start „Bosskampf frei“.
 Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-bereinigung-ap15/
 
-### Aktueller Entwicklungsstand – AP19 Kosmetik, Testversion zur Gesamtabnahme (03.12.2026)
+### Aktueller Entwicklungsstand – AP20 Embleme, Testversion zur praktischen Abnahme (03.12.2026)
 
-Ordner `ap19-abnahme/` (Build `021e4b70c8`, aus `architektur/basis` `c6c4bb7`): Hauptspiel mit dem vollständigen
-Kosmetiksystem (55 Gegenstände, Sternenstaubsammlung, Anprobe mit Kamerabausteinen, Siegesmomente in Labyrinth, Duell und
-Hüterkampf, Hüter-Siegesfoto, Erinnerungsrahmen, Sets, geheime Kombinationen, Jahreszeiten).
-Eigener Spielstand `user://mobbmobs2/ap19_abnahme.json`, Start mit dem Testspielstand `ap19_abnahme_v4` (Geschichte
-erlebt, alle drei Mobbmobs voll entwickelt, alle Labyrinthe, Hüter mit allen dreien besiegt, alle 55 Gegenstände,
-Trophäenrahmen). Testfunktionen (Heilen, Formen, Rahmenstufen, Jahreszeit, Sets/Kombinationen, Fotos zurücksetzen) über
-„Test“ im Reiter „Sternenstaub“ – nur in diesem Build. Leistungs- und Speicheranzeige in jedem Spielbereich.
-Ersetzt `ap18-6-abschluss/` und `ap19-3-kosmetikprobe/` (archiviert im Zweig `archiv`).
-Link: https://eddyeasy88.github.io/mobmobbs-play/ap19-abnahme/
+Ordner `ap20-abnahme/` (Build `ca6d337782`, aus `architektur/basis` `7cad9b4`): Hauptspiel mit Emblemsystem (zehn Embleme
+des ersten Kapitels, Katalog über den Knopf „Embleme“ rechts im Sternenhimmel des Knotens der Erkenntnis, Detailansicht,
+Profilauswahl, Freischaltmomente, gemeinsame Würdigung rückwirkend erhaltener Embleme, ausstehende Würdigungen im Spielstand).
+Eigener Spielstand `user://mobbmobs2/ap20_abnahme.json`, Start mit dem Testspielstand `ap19_abnahme_v4` (Kapitel
+abgeschlossen); die rückwirkende Würdigung erscheint nach der ersten Rückkehr auf die Insel. Testfunktionen (u. a. Embleme
+zurücksetzen, Moment je Seltenheit) über „Test“ im Reiter „Sternenstaub“ – nur in diesem Build. Leistungs- und
+Speicheranzeige in jedem Spielbereich. Ersetzt `ap19-abnahme/` (archiviert im Zweig `archiv`).
+Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
 ### Erweiterungstest – AP-14, Korrektur Start 2 (30.11.2026)
 
