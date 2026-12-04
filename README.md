@@ -66,7 +66,7 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
 ### Spielmodus-Prototyp – AP21 Sternenorbit, spielnahe Testversion (04.12.2026)
 
-Ordner `sternenorbit-ap21/` (Build `43bc65b24e`, Branch `prototyp/sternenorbit` `25ae43c`): eigenständige Szene des
+Ordner `sternenorbit-ap21/` (Build `dbbbdd9cb8`, Branch `prototyp/sternenorbit` `f45bf70`, Korrekturrunde Übersicht und Optik): eigenständige Szene des
 Sternenorbits in der Spielumgebung (echte Kugeloptiken und Figuren aller neun Formen, D2-Oberfläche, Kosmetik aus der
 Kollektion). Jeder Mobbmob der Sammlung rollt selbst; Reifung, Ernte, Nachblüte, Wochenpool. Eigener Test-Spielstand
 `user://sternenorbit_test/stand.json`, das Hauptspiel und sein Spielstand bleiben unberührt. Testwerkzeuge (Sammlungsgröße
