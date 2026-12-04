@@ -64,14 +64,15 @@ zurücksetzen, Moment je Seltenheit) über „Test“ im Reiter „Sternenstaub�
 Speicheranzeige in jedem Spielbereich. Ersetzt `ap19-abnahme/` (archiviert im Zweig `archiv`).
 Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
-### Spielmodus-Prototyp – AP21 Sternenorbit, spielnahe Testversion (04.12.2026)
+### Spielmodus-Prototyp – AP21 Sternenportal, spielnahe Testversion (04.12.2026)
 
-Ordner `sternenorbit-ap21/` (Build `dbbbdd9cb8`, Branch `prototyp/sternenorbit` `f45bf70`, Korrekturrunde Übersicht und Optik): eigenständige Szene des
-Sternenorbits in der Spielumgebung (echte Kugeloptiken und Figuren aller neun Formen, D2-Oberfläche, Kosmetik aus der
-Kollektion). Jeder Mobbmob der Sammlung rollt selbst; Reifung, Ernte, Nachblüte, Wochenpool. Eigener Test-Spielstand
-`user://sternenorbit_test/stand.json`, das Hauptspiel und sein Spielstand bleiben unberührt. Testwerkzeuge (Sammlungsgröße
-3/12/60/150, Entwicklung, +1 Tag, nächste Stufe, neue Woche, Eventwoche) über das Zahnrad. Alle Wirtschaftswerte sind
-Beispiele (AP27).
+Ordner `sternenorbit-ap21/` (Build `b2ed47e642`, Branch `prototyp/sternenorbit` `8652e73`; ersetzt die Sternenorbit-Testversion
+nach Freigabe vom 04.12.2026, 11:01): drei Mobbmobs in Reihenfolge wählen → organisches Hauptfeld (Rindenwand des
+Weltbaums) → ein Portal; wer hineinfliegt, öffnet sein eigenes Level (verwandelte Schale, je Form eigene Gestalt); die
+erspielten Punkte bestimmen die Zahl der Kugeln, die in Reihenfolge hineinrollen; bis zu drei Portale je Lauf, jeder
+Mobbmob einmal. Eigener Test-Spielstand `user://sternenportal_test/stand.json`, Hauptspiel und Spielstand unberührt.
+Testwerkzeuge über das Zahnrad. Alle Werte sind Beispielwerte.
+
 Link: https://eddyeasy88.github.io/mobmobbs-play/sternenorbit-ap21/
 
 ### Erweiterungstest – AP-14, Korrektur Start 2 (30.11.2026)
