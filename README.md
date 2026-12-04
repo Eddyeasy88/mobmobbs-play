@@ -66,7 +66,7 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
 ### Spielmodus-Prototyp – AP21 Sternenportal, Fassung 3 (04.12.2026)
 
-Ordner `sternenorbit-ap21/` (Build `88da93f49a`, Branch `prototyp/sternenorbit` `eaa0c66`): drei Mobbmobs in Reihenfolge wählen →
+Ordner `sternenorbit-ap21/` (Build `dc1536ef93`, Branch `prototyp/sternenorbit` `35edc62`): drei Mobbmobs in Reihenfolge wählen →
 Hauptfeld Weltbaumstamm (halb dreidimensional: Kamera immer von vorne, Kugeln wandern auch um den Stamm herum; Wurzelschleuder,
 Pilzkonsolen, Blüten, Kristalle, Ranken, Astloch-Tunnel; Fähigkeiten verändern den Stamm) → Portal lädt sich durch Treffer →
 wer hineinfliegt, öffnet sein Level: die Sternenwerk-Schale mit Fähigkeiten, je Form verwandelt; die erspielten Punkte
