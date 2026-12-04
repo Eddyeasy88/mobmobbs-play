@@ -64,6 +64,16 @@ zurücksetzen, Moment je Seltenheit) über „Test“ im Reiter „Sternenstaub�
 Speicheranzeige in jedem Spielbereich. Ersetzt `ap19-abnahme/` (archiviert im Zweig `archiv`).
 Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
+### Spielmodus-Prototyp – AP21 Sternenorbit, spielnahe Testversion (04.12.2026)
+
+Ordner `sternenorbit-ap21/` (Build `43bc65b24e`, Branch `prototyp/sternenorbit` `25ae43c`): eigenständige Szene des
+Sternenorbits in der Spielumgebung (echte Kugeloptiken und Figuren aller neun Formen, D2-Oberfläche, Kosmetik aus der
+Kollektion). Jeder Mobbmob der Sammlung rollt selbst; Reifung, Ernte, Nachblüte, Wochenpool. Eigener Test-Spielstand
+`user://sternenorbit_test/stand.json`, das Hauptspiel und sein Spielstand bleiben unberührt. Testwerkzeuge (Sammlungsgröße
+3/12/60/150, Entwicklung, +1 Tag, nächste Stufe, neue Woche, Eventwoche) über das Zahnrad. Alle Wirtschaftswerte sind
+Beispiele (AP27).
+Link: https://eddyeasy88.github.io/mobmobbs-play/sternenorbit-ap21/
+
 ### Erweiterungstest – AP-14, Korrektur Start 2 (30.11.2026)
 
 Ordner `erweiterungstest-ap14-k2/` (Build `7e5355a59b`, Branch `erweiterungstest` `df26191`): technischer Folgezyklus
