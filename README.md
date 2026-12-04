@@ -66,7 +66,7 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
 ### Spielmodus-Prototyp – AP21 Sternenportal, spielnahe Testversion (04.12.2026)
 
-Ordner `sternenorbit-ap21/` (Build `b2ed47e642`, Branch `prototyp/sternenorbit` `8652e73`; ersetzt die Sternenorbit-Testversion
+Ordner `sternenorbit-ap21/` (Build `64b157667f`, Branch `prototyp/sternenorbit` `ebb7582`; ersetzt die Sternenorbit-Testversion
 nach Freigabe vom 04.12.2026, 11:01): drei Mobbmobs in Reihenfolge wählen → organisches Hauptfeld (Rindenwand des
 Weltbaums) → ein Portal; wer hineinfliegt, öffnet sein eigenes Level (verwandelte Schale, je Form eigene Gestalt); die
 erspielten Punkte bestimmen die Zahl der Kugeln, die in Reihenfolge hineinrollen; bis zu drei Portale je Lauf, jeder
