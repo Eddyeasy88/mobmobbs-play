@@ -64,14 +64,14 @@ zurücksetzen, Moment je Seltenheit) über „Test“ im Reiter „Sternenstaub�
 Speicheranzeige in jedem Spielbereich. Ersetzt `ap19-abnahme/` (archiviert im Zweig `archiv`).
 Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
-### Spielmodus-Prototyp – AP21 Sternenportal, spielnahe Testversion (04.12.2026)
+### Spielmodus-Prototyp – AP21 Sternenportal, Fassung 2 (04.12.2026)
 
-Ordner `sternenorbit-ap21/` (Build `64b157667f`, Branch `prototyp/sternenorbit` `ebb7582`; ersetzt die Sternenorbit-Testversion
-nach Freigabe vom 04.12.2026, 11:01): drei Mobbmobs in Reihenfolge wählen → organisches Hauptfeld (Rindenwand des
-Weltbaums) → ein Portal; wer hineinfliegt, öffnet sein eigenes Level (verwandelte Schale, je Form eigene Gestalt); die
-erspielten Punkte bestimmen die Zahl der Kugeln, die in Reihenfolge hineinrollen; bis zu drei Portale je Lauf, jeder
-Mobbmob einmal. Eigener Test-Spielstand `user://sternenportal_test/stand.json`, Hauptspiel und Spielstand unberührt.
-Testwerkzeuge über das Zahnrad. Alle Werte sind Beispielwerte.
+Ordner `sternenorbit-ap21/` (Build `c2b252ea07`, Branch `prototyp/sternenorbit` `9d9c7b5`): drei Mobbmobs in Reihenfolge wählen →
+Hauptfeld Weltbaumstamm (halb dreidimensional: Kamera immer von vorne, Kugeln wandern auch um den Stamm herum; Wurzelschleuder,
+Pilzkonsolen, Blüten, Kristalle, Ranken, Astloch-Tunnel; Fähigkeiten verändern den Stamm) → Portal lädt sich durch Treffer →
+wer hineinfliegt, öffnet sein Level: die Sternenwerk-Schale mit Fähigkeiten, je Form verwandelt; die erspielten Punkte
+bestimmen die Zahl der Kugeln (in Reihenfolge). Bis zu drei Portale je Lauf, jeder Mobbmob einmal. Eigener Test-Spielstand
+`user://sternenportal_test/stand.json`, Hauptspiel und Spielstand unberührt. Testwerkzeuge über das Zahnrad. Beispielwerte.
 
 Link: https://eddyeasy88.github.io/mobmobbs-play/sternenorbit-ap21/
 
