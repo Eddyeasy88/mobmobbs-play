@@ -66,10 +66,10 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
 ### Spielmodus-Prototyp – AP21 Sternenportal, Qualitätsrunde (06.12.2026)
 
-Ordner `sternenportal-ap21-q/` (Build `caaf07cce5`, Branch `prototyp/sternenorbit` `c687487`): alle Verbesserungen der
+Ordner `sternenportal-ap21-q/` (Build `f123e4e3a0`, Branch `prototyp/sternenorbit` `0322bd4`): alle Verbesserungen der
 Qualitätsrunde – Sternbild-Oberfläche auf allen Flächen des Sternenportals, Kamera-Einführung beim ersten Besuch
 (Neigen · Wischen · Fest), Werkstatt-Materialien, Effekte, Hüterwelt-Gestaltung, Pilze, Stationsfassungen, Wurzelschleuder,
-Sternfrucht; Hüterwelt wird erst bei Bedarf (Portal füllt sich) im Spiel geladen und im Portalflug vorgewärmt; weniger Ringe in der Rinde. Kosmetik-Vorschau über die Adresse, z. B. `?kosmetik=weltenkern,sonnenkorona,phoenixglut;komet`.
+Sternfrucht; Hüterwelt wird erst bei Bedarf (Portal füllt sich) im Spiel geladen und im Portalflug vorgewärmt; weniger Ringe in der Rinde; adaptive 3D-Auflösung im Hauptfeld (100–85 % der Grundauflösung). Kosmetik-Vorschau über die Adresse, z. B. `?kosmetik=weltenkern,sonnenkorona,phoenixglut;komet`.
 Automatischer Schnelltest über das Zahnrad → „Leistung“ (Bericht mit Kopierfunktion). Eigener Test-Spielstand,
 Hauptspiel unberührt. Die bisherige Fassung `sternenorbit-ap21/` bleibt zum Vergleich.
 
