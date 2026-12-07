@@ -66,6 +66,13 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
 ### Spielmodus-Prototyp – AP21 Sternengürtel, gemeinsamer Testbuild (07.12.2026)
 
+Ordner `sternenportal-ap21-q/` (Build `69bff210e0`, Branch `prototyp/sternenorbit` `38eb06d`) – Praxistest, mobile
+UI-Optimierung: Fruchtfenster passt ohne Scrollen auf iPhone-Höhen (Navigation fest unten, größere Frucht, schwarzes
+Rechteck hinter der Frucht behoben, Bild unter der Ernteinfo entfernt, nach der Ernte nur geernteter Gegenstand und
+Wartezeit); Hüterwelt ohne großen Titel und Hüterporträt, Fruchtfortschritt als kleine Plakette, Kamerarahmen nutzt
+die frei gewordene Fläche; Diagnoseknopf zeigt echte Fehler (rot) getrennt von Leistungshinweisen (blau).
+Eigener Test-Spielstand. Link: https://eddyeasy88.github.io/mobmobbs-play/sternenportal-ap21-q/
+
 Ordner `sternenportal-ap21-q/` (Build `1674023724`, Branch `prototyp/sternenorbit` `fb156c3`) – Abschlussbuild zum
 Praxistest: verbindliche Puzzlesammlung (Moosfunken, Kreidestrich, Runenkreis, Blütenregen, Meisterpuzzle
 Regenbogenbrücke), Wochenfrüchte Sternenlampion, Mondwiege und Frostzapfen mit eigenen Pools (6 Epic, 5 Mythic),
