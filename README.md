@@ -66,6 +66,12 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
 ### Spielmodus-Prototyp – AP21 Sternengürtel, gemeinsamer Testbuild (07.12.2026)
 
+Ordner `sternenportal-ap21-q/` (Build `06d9f589f0`, Branch `prototyp/sternenorbit` `4592ee3`) – Korrekturbuild zum
+iPhone-Praxistest: Teamauswahl ohne waagrechten Überlauf (Teamplätze aus den Arten, höchstens ein Exemplar je Art;
+Spalten nach Bildschirmbreite; Herzen und Name unter dem Porträt), Browser-Neigungsfreigabe nur über den eigenen Knopf
+„Neigung aktivieren“ (Geschwindigkeitsknopf ändert nur das Tempo). Sonst wie 578063ed04.
+Link: https://eddyeasy88.github.io/mobmobbs-play/sternenportal-ap21-q/
+
 Ordner `sternenportal-ap21-q/` (Build `578063ed04`, Branch `prototyp/sternenorbit` `f4969c9`) – abschließender
 iPhone-Praxistest: individuelle Mobbmob-Exemplare (Form, Grundoptik, Name, Lebenszustand, ausgerüstete Aura und Spur
 aus dem zentralen Spielstand) in Stamm, Hüterwelt und allen Bonusleveln; schlichter Schatten ohne Farbring;
