@@ -64,7 +64,16 @@ zurücksetzen, Moment je Seltenheit) über „Test“ im Reiter „Sternenstaub�
 Speicheranzeige in jedem Spielbereich. Ersetzt `ap19-abnahme/` (archiviert im Zweig `archiv`).
 Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
-### Spielmodus-Prototyp – AP21 Sternenportal, Qualitätsrunde (06.12.2026)
+### Spielmodus-Prototyp – AP21 Sternengürtel, gemeinsamer Testbuild (07.12.2026)
+
+Ordner `sternenportal-ap21-q/` (Build `d2d6d19c00`, Branch `prototyp/sternenorbit` `c2bbd95`): Belohnungssystem B1–B11,
+Puzzlesammlung mit Meisterpuzzle, Gewinnausschüttung mit Gewinnbühne, Qualitätsüberarbeitung aller 58 Kosmetiken mit
+gemeinsamer Kosmetikarchitektur und echten Vorschauen, Kosmetik-Galerie (Zahnrad → Kosmetik), Fantasy-Sternfrüchte
+(Sternenlampion, Mondwiege, Frostzapfen) mit Sternvollendung und Ernte, ausgerüstete Auren und Spuren an den Kugeln
+(Anlegen im Detailblatt vollständiger Puzzles), Geschwindigkeitsstufen ×1/×1,5/×2 mit festem Physiktakt.
+Eigener Test-Spielstand. Link: https://eddyeasy88.github.io/mobmobbs-play/sternenportal-ap21-q/
+
+### Spielmodus-Prototyp – AP21 Sternenportal, Qualitätsrunde (06.12.2026, im selben Ordner ersetzt)
 
 Ordner `sternenportal-ap21-q/` (Build `f123e4e3a0`, Branch `prototyp/sternenorbit` `0322bd4`): alle Verbesserungen der
 Qualitätsrunde – Sternbild-Oberfläche auf allen Flächen des Sternenportals, Kamera-Einführung beim ersten Besuch
