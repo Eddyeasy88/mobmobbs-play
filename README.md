@@ -66,6 +66,13 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
 ### Spielmodus-Prototyp – AP21 Sternengürtel, gemeinsamer Testbuild (07.12.2026)
 
+Ordner `sternenportal-ap21-q/` (Build `578063ed04`, Branch `prototyp/sternenorbit` `f4969c9`) – abschließender
+iPhone-Praxistest: individuelle Mobbmob-Exemplare (Form, Grundoptik, Name, Lebenszustand, ausgerüstete Aura und Spur
+aus dem zentralen Spielstand) in Stamm, Hüterwelt und allen Bonusleveln; schlichter Schatten ohne Farbring;
+automatische Heilherzen bei 4000 und 8000 Laufpunkten (Testwerte, höchstens 2 je Lauf) mit Darstellung im
+Gewinnfenster und Abschnitt „Heilung“ im Ergebnis. Isolierter Test-Spielstand im Hauptspielformat (sechs
+Testexemplare, mehrere verletzt). Link: https://eddyeasy88.github.io/mobmobbs-play/sternenportal-ap21-q/
+
 Ordner `sternenportal-ap21-q/` (Build `69bff210e0`, Branch `prototyp/sternenorbit` `38eb06d`) – Praxistest, mobile
 UI-Optimierung: Fruchtfenster passt ohne Scrollen auf iPhone-Höhen (Navigation fest unten, größere Frucht, schwarzes
 Rechteck hinter der Frucht behoben, Bild unter der Ernteinfo entfernt, nach der Ernte nur geernteter Gegenstand und
