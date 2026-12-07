@@ -1,0 +1,21 @@
+[Start] Seite geladen (X11; Linux x86_64)
+[Start] Build 0bb0a476a8
+[Start] Texturprobe: WebGL2, Rückfall nötig
+[Texturen] Grafik ohne ASTC – lade Rückfallpaket ui_rueckfall.pck
+[Start] Lade engine.gz.wasm
+[Start] Lade data.gz.wasm
+[Start] Spielstand-Speicher öffnen (/userfs, Versuch 1)
+[Start] Spielstand-Speicher wird eingerichtet
+[Start] Spielstand-Speicher bereit (Versuch 1)
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+Texturen: Grafik ohne ASTC – verlustfreie Oberflächenbilder aus /ui_rueckfall.pck
+Startprüfung bestanden: 3 Arten, 9 Formen, 1 Zyklen, 1 Bosse, 9 Fähigkeiten, 2 Physikprofile, 4 Modi; Dateiprüfung export:spiel
+Startszene: res://scenes/mobbmobs2_game.tscn
+[Start] Spiel gestartet
+[Start] Vorbereiten 1/4 nach 6020 ms
+[Start] Vorbereiten 2/4 nach 8752 ms
+[Start] Vorbereiten 3/4 nach 11415 ms
+[Start] Vorbereiten 4/4 nach 13345 ms
+[Start] Spiel bereit nach 17398 ms
+SEITE: 

@@ -66,7 +66,11 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
 ### Spielmodus-Prototyp – AP21 Sternengürtel, gemeinsamer Testbuild (07.12.2026)
 
-Ordner `sternenportal-ap21-q/` (Build `d2d6d19c00`, Branch `prototyp/sternenorbit` `c2bbd95`): Belohnungssystem B1–B11,
+Ordner `sternenportal-ap21-q/` (Build `96c1cbe7cf`, Branch `prototyp/sternenorbit` `7cfe616`). Korrekturen K01–K08 nach
+dem Praxistest: Gewinnleiste mit Gewinnfenster (Puzzleteile und Bonuskugeln werden kurz vorgestellt und sichtbar
+verbucht, Münzen direkt), keine aufsteigenden Punktzahlen, Steuerpult mit roter Segmentanzeige der noch nicht
+abgeschossenen Kugeln, Kugeln ohne Ausrüstung ohne Zierspur, befüllte Vorschauen im Ergebnis, Fehlerzähler zählt
+Messwerte nicht mehr als Befunde. Weiterhin enthalten: Belohnungssystem B1–B11,
 Puzzlesammlung mit Meisterpuzzle, Gewinnausschüttung mit Gewinnbühne, Qualitätsüberarbeitung aller 58 Kosmetiken mit
 gemeinsamer Kosmetikarchitektur und echten Vorschauen, Kosmetik-Galerie (Zahnrad → Kosmetik), Fantasy-Sternfrüchte
 (Sternenlampion, Mondwiege, Frostzapfen) mit Sternvollendung und Ernte, ausgerüstete Auren und Spuren an den Kugeln
