@@ -40,15 +40,6 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
-### Spielmodus – AP22 Ausweichmodus, Schritt 2 „Fundament im echten Spiel“ (08.12.2026)
-
-Ordner `ausweichmodus-ap22/` (Build `c1ffa9a6f0`, Branch `prototyp/ausweichmodus` `d05790a`, mit Fehlerprotokoll und
-Speichermessung, eigener Test-Spielstand): Teamauswahl aus den Mobbmob-Exemplaren (eines steuert, bis zu zwei Partner),
-echte Kugel mit Kugeloptik der Form und Kosmetik, echte Duell-Fähigkeiten je nach Form im Daumenbogen, Partnerhilfe nach
-den Fähigkeiten der Partner, Stufen, Königskäfer, Bestwert im Spielstand. Insekten, König, Brocken und Arena noch als
-Platzhalter (Modelle folgen in Schritt 3).
-Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-ap22/
-
 ### Spielmodus-Prototyp – AP22 Ausweichmodus, Grauprobe 3 (08.12.2026)
 
 Ordner `ausweichmodus-grau-3/` (Build `47435df1cd`, Branch `prototyp/ausweichmodus` `c53f983`, mit Fehlerprotokoll und
@@ -57,7 +48,7 @@ Daumenbogen, Partner wie im Hüterkampf (helfen automatisch), nach jeder Welle e
 Insektenarten (Krabbler, Flitzer, Hüpfer, Panzerkäfer). Testschalter über „Test“.
 Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-grau-3/
 
-Archiviert am 08.12.2026 (Zweig `archiv`, Anweisung des Auftraggebers: nur eine Grauprobe online):
+Archiviert am 08.12.2026 (Zweig `archiv`): `ausweichmodus-ap22/` (Build `c1ffa9a6f0`, AP22 Schritt 2 – nicht abgenommen, keine Grundlage der weiteren Umsetzung). Auf Anweisung des Auftraggebers (nur eine Grauprobe online):
 `ausweichmodus-grau/` (Build `a208c64658`) und `ausweichmodus-grau-2/` (Build `e9e40f10c8`).
 
 Archiviert am 08.12.2026 (Zweig `archiv`, Freigabe des Auftraggebers): `spiel-sprache-ap17-4/` (bisher aktuelle
