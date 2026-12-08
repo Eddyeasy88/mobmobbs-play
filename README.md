@@ -40,20 +40,16 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
-### Spielmodus-Prototyp – AP22 Ausweichmodus, Grauprobe 2 (08.12.2026)
+### Spielmodus-Prototyp – AP22 Ausweichmodus, Grauprobe 3 (08.12.2026)
 
-Ordner `ausweichmodus-grau-2/` (Build `e9e40f10c8`, Branch `prototyp/ausweichmodus` `05c844c`, mit Fehlerprotokoll und
-Speichermessung): reines Steuerspiel – gewählter Mobb per Neigung auf runder Plattform, Insekten einsammeln, fallenden
-Gefahren ausweichen; die beiden Partner helfen automatisch (Felsenwucht, Wolkenring, Moosschirm). Testschalter über „Test“.
-Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-grau-2/
+Ordner `ausweichmodus-grau-3/` (Build `47435df1cd`, Branch `prototyp/ausweichmodus` `c53f983`, mit Fehlerprotokoll und
+Speichermessung): gewählter Mobb per Neigung, Insekten einsammeln, Gefahren ausweichen; eigene Duell-Fähigkeiten im
+Daumenbogen, Partner wie im Hüterkampf (helfen automatisch), nach jeder Welle ein Königskäfer mit Lebensbalken,
+Insektenarten (Krabbler, Flitzer, Hüpfer, Panzerkäfer). Testschalter über „Test“.
+Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-grau-3/
 
-### Spielmodus-Prototyp – AP22 Ausweichmodus, Grauprobe (08.12.2026)
-
-Ordner `ausweichmodus-grau/` (Build `a208c64658`, Branch `prototyp/ausweichmodus` `5430059`): Grauprobe zum Ausprobieren
-des Spielgefühls, ohne Spielstand. Endlos-Lauf aus Insektenwellen auf drei Bahnen; vor jeder Welle Vorschau und Wahl
-des Mobbmobs, sichere Bahn und Todeszonen, Mobb-Taste an der goldenen Linie, Partner räumen ihre Farbe ab. Flimm als
-kleiner Begleiter. Testschalter über „Test“. Lokaler Bestwert im Browser.
-Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-grau/
+Archiviert am 08.12.2026 (Zweig `archiv`, Anweisung des Auftraggebers: nur eine Grauprobe online):
+`ausweichmodus-grau/` (Build `a208c64658`) und `ausweichmodus-grau-2/` (Build `e9e40f10c8`).
 
 Archiviert am 08.12.2026 (Zweig `archiv`, Freigabe des Auftraggebers): `spiel-sprache-ap17-4/` (bisher aktuelle
 Gesamtversion, Build `19373b3982`) und `spiel-bereinigung-ap15/` (bisher Rückfall, Build `0bb0a476a8`).
