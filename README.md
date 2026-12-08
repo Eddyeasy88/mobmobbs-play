@@ -66,6 +66,12 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
 ### Spielmodus-Prototyp – AP21 Sternengürtel, gemeinsamer Testbuild (07.12.2026)
 
+Ordner `sternenguertel-ap25-sicherung/` (Build `06bbc91ba7`, Branch `prototyp/sternenorbit` `5746901`) – Prüfbuild der
+Sicherung vom 08.12.2026: derselbe Sternengürtel-Zugang wie `60113b39d5`, gebaut aus dem wiederhergestellten und im
+Repository gesicherten Quellcode (Spieldateien byte- bzw. token-gleich). Gleicher Testspielstand-Pfad wie
+`sternenguertel-ap25/` (`user://mobbmobs2/sternenguertel_virell.json`) – ein dort begonnener Spielstand wird
+weiterverwendet. Link: https://eddyeasy88.github.io/mobmobbs-play/sternenguertel-ap25-sicherung/
+
 Ordner `sternenguertel-ap25/` (Build `60113b39d5`, Branch `prototyp/sternenorbit` `05d58f3`) – AP25 vorgezogen:
 Sternengürtel-Zugang auf Virell. Hauptspiel mit eigenem Testspielstand (`user://mobbmobs2/sternenguertel_virell.json`,
 Start aus `data/testdaten/sternenguertel_virell_v4.json`: erster Zyklus, drei eigene Mobbmobs, 40 Kristalle). Stern am
