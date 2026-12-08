@@ -40,6 +40,15 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
+### Spielmodus – AP22 Ausweichmodus, Schritt 2 „Fundament im echten Spiel“ (08.12.2026)
+
+Ordner `ausweichmodus-ap22/` (Build `c1ffa9a6f0`, Branch `prototyp/ausweichmodus` `d05790a`, mit Fehlerprotokoll und
+Speichermessung, eigener Test-Spielstand): Teamauswahl aus den Mobbmob-Exemplaren (eines steuert, bis zu zwei Partner),
+echte Kugel mit Kugeloptik der Form und Kosmetik, echte Duell-Fähigkeiten je nach Form im Daumenbogen, Partnerhilfe nach
+den Fähigkeiten der Partner, Stufen, Königskäfer, Bestwert im Spielstand. Insekten, König, Brocken und Arena noch als
+Platzhalter (Modelle folgen in Schritt 3).
+Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-ap22/
+
 ### Spielmodus-Prototyp – AP22 Ausweichmodus, Grauprobe 3 (08.12.2026)
 
 Ordner `ausweichmodus-grau-3/` (Build `47435df1cd`, Branch `prototyp/ausweichmodus` `c53f983`, mit Fehlerprotokoll und
