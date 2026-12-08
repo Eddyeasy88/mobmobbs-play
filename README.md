@@ -40,6 +40,13 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
+### Spielmodus-Prototyp – AP22 Ausweichmodus, Grauprobe 2 (08.12.2026)
+
+Ordner `ausweichmodus-grau-2/` (Build `e9e40f10c8`, Branch `prototyp/ausweichmodus` `05c844c`, mit Fehlerprotokoll und
+Speichermessung): reines Steuerspiel – gewählter Mobb per Neigung auf runder Plattform, Insekten einsammeln, fallenden
+Gefahren ausweichen; die beiden Partner helfen automatisch (Felsenwucht, Wolkenring, Moosschirm). Testschalter über „Test“.
+Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-grau-2/
+
 ### Spielmodus-Prototyp – AP22 Ausweichmodus, Grauprobe (08.12.2026)
 
 Ordner `ausweichmodus-grau/` (Build `a208c64658`, Branch `prototyp/ausweichmodus` `5430059`): Grauprobe zum Ausprobieren
