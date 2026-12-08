@@ -66,6 +66,12 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/ap20-abnahme/
 
 ### Spielmodus-Prototyp – AP21 Sternengürtel, gemeinsamer Testbuild (07.12.2026)
 
+Ordner `sternenguertel-ap25/` (Build `60113b39d5`, Branch `prototyp/sternenorbit` `05d58f3`) – AP25 vorgezogen:
+Sternengürtel-Zugang auf Virell. Hauptspiel mit eigenem Testspielstand (`user://mobbmobs2/sternenguertel_virell.json`,
+Start aus `data/testdaten/sternenguertel_virell_v4.json`: erster Zyklus, drei eigene Mobbmobs, 40 Kristalle). Stern am
+Weltbaum → Sternengürtel (AP21-Stand ac79b56529) → Lauf → Ergebnis → „Zum Weltbaum“. Vorschau einer gewachsenen
+Spirale: `?sternenguertel_zyklen=3`. Link: https://eddyeasy88.github.io/mobmobbs-play/sternenguertel-ap25/
+
 Ordner `sternenportal-ap21-q/` (Build `ac79b56529`, Branch `prototyp/sternenorbit` `e103678`) – Korrekturbuild zum
 iPhone-Praxistest: Teamauswahl ohne waagrechten Überlauf (Teamplätze aus den Arten, höchstens ein Exemplar je Art;
 Spalten nach Bildschirmbreite; Herzen und Name unter dem Porträt), Browser-Neigungsfreigabe nur über den eigenen Knopf
