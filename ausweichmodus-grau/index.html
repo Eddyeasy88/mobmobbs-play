@@ -1,5 +1,5 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><link rel="apple-touch-icon" href="loader_moosling.png"></head><body>
-<title>Mobbmobs – Sprachtest AP17.4</title>
+<title>Mobbmobs – Ausweichmodus Grauprobe (AP22)</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b0e26">
@@ -13,8 +13,8 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
 /* ---------------- Ladebildschirm Mobbmobs 2 (L-1): Cover statt Platzhaltergrafik ---------------- */
 #loader { position: fixed; inset: 0; z-index: 10; overflow: hidden; font-family: "Nunito", system-ui, -apple-system, sans-serif; background: #0b0e26; transition: opacity .7s ease }
 #loader.done { opacity: 0; pointer-events: none }
-#cover { position: absolute; inset: -2%; background: #0b0e26 url("cover_hoch.jpg?v=19373b3982") 50% 62% / cover no-repeat; animation: drift 26s ease-in-out infinite alternate; transform-origin: 50% 70% }
-@media (min-aspect-ratio: 4/5) { #cover { background-image: url("cover_quer.jpg?v=19373b3982"); background-position: 50% 72% } }
+#cover { position: absolute; inset: -2%; background: #0b0e26 url("cover_hoch.jpg?v=a208c64658") 50% 62% / cover no-repeat; animation: drift 26s ease-in-out infinite alternate; transform-origin: 50% 70% }
+@media (min-aspect-ratio: 4/5) { #cover { background-image: url("cover_quer.jpg?v=a208c64658"); background-position: 50% 72% } }
 @keyframes drift { from { transform: scale(1.0) } to { transform: scale(1.045) translateY(-0.6%) } }
 #sky { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(8,8,24,.78) 0%, rgba(8,8,24,.35) 9%, rgba(8,8,24,0) 16%) }
 .mote { position: absolute; border-radius: 50%; background: radial-gradient(circle, #fffbe0 0%, rgba(255,240,170,.55) 35%, rgba(255,240,170,0) 70%); animation: float linear infinite; mix-blend-mode: screen }
@@ -47,7 +47,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
   </div>
 </div>
 <script>
-(function () { var B = '19373b3982'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+(function () { var B = 'a208c64658'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
   if (!j || !j.build || j.build === B) return;
   var u = new URL(location.href); if (u.searchParams.get('v') === j.build) return;
   u.searchParams.set('v', j.build); location.replace(u.toString());
@@ -94,8 +94,20 @@ if (typeof window !== 'undefined') {
     var voll = /(^|[?&])darstellung=voll(&|$)/.test(window.location.search);
     window.M2_TAKT = voll ? 0 : 30;
     if (voll || typeof window.requestAnimationFrame !== 'function') { window.M2_TAKT = 0; return; }
-    var t = m2TaktMaker(window.M2_TAKT, window.requestAnimationFrame.bind(window), window.cancelAnimationFrame.bind(window));
-    window.requestAnimationFrame = t.request;
+    // Messung für die Leistungsdiagnose (05.12.2026): Wie lange dauert ein Durchlauf der Spielschleife auf dem
+    // Hauptfaden (n, sum, max in ms), und wie oft ruft der Browser überhaupt auf (roh)? Zwei Zeitabfragen je Durchlauf,
+    // sonst nichts; gelesen und zurückgesetzt wird von der Diagnose des Spiels (window.__m2Arbeit).
+    var z = window.__m2Arbeit = { n: 0, sum: 0, max: 0, roh: 0, t0: performance.now() };
+    var raf0 = window.requestAnimationFrame.bind(window);
+    var t = m2TaktMaker(window.M2_TAKT, function (f) { return raf0(function (ts) { z.roh++; f(ts); }); }, window.cancelAnimationFrame.bind(window));
+    window.requestAnimationFrame = function (cb) {
+      return t.request(function (ts) {
+        var a = performance.now();
+        cb(ts);
+        var d = performance.now() - a;
+        z.n++; z.sum += d; if (d > z.max) z.max = d;
+      });
+    };
     window.cancelAnimationFrame = t.cancel;
   })();
 }
@@ -155,7 +167,7 @@ if (typeof module !== 'undefined') module.exports = { m2TaktMaker: m2TaktMaker }
         // ?v=<Build>: jede Veröffentlichung hat eigene Adressen, damit Safari nie alte (oder halb geladene)
         // Spieldateien aus dem Zwischenspeicher mit einer neuen Seite mischt.
         startLog('Lade ' + map[k][0]);
-        return realFetch(map[k][0] + '?v=19373b3982', { cache: 'no-cache' }).then(function (r) {
+        return realFetch(map[k][0] + '?v=a208c64658', { cache: 'no-cache' }).then(function (r) {
           if (!r.ok) throw new Error('Datei fehlt: ' + map[k][0] + ' (HTTP ' + r.status + ')');
           return new Response(r.body.pipeThrough(new DecompressionStream('gzip')), { status: 200, headers: { 'Content-Type': map[k][1] } });
         });
@@ -248,10 +260,10 @@ window.showStartProblem = function (title, text) {
   };
 })();
 </script>
-<script src="tilt_bridge.js?v=19373b3982"></script>
-<script src="index.js?v=19373b3982"></script>
+<script src="tilt_bridge.js?v=a208c64658"></script>
+<script src="index.js?v=a208c64658"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":47774544,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":58884048,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const engine = new Engine(GODOT_CONFIG);
 // AP-13 (E-13.2b/E-13.2c) – Rückfall für Grafik ohne die ausgelieferten Texturformate: Die Oberflächenbilder liegen
 // im Spielpaket als ASTC (Web-Testbuilds seit E-13.2c nur ASTC) oder ASTC und BPTC. Kann die WebGL-Grafik keines der
@@ -303,7 +315,7 @@ if (missing.length) {
       showStartProblem(mobbText('web.start_lange.titel'), mobbText('web.start_lange.text'));
     }
   }, 1000);
-  startLog('Build 19373b3982');
+  startLog('Build a208c64658');
   engine.startGame({
     onProgress: function (cur, total) {
       if (total > 0) {
@@ -316,24 +328,8 @@ if (missing.length) {
   }).then(function () {
     started = true; startLog('Spiel gestartet');
     note.hidden = true; loader.classList.remove('problem');
-    var m2T0 = performance.now();
-    loader.classList.add('m2still');
-    var m2Css = document.createElement('style');
-    m2Css.textContent = '.m2still #cover, .m2still .mote, .m2still #fill::after { animation: none !important } .m2still .mote { display: none }';
-    document.head.appendChild(m2Css);
-    fill.style.width = '4%';
-    state.textContent = 'Die Insel erwacht …';
-    window.__m2Step = function (i, n) {
-      fill.style.width = 'calc(' + Math.max(4, Math.round(i / n * 100)) + '% - 4px)';
-      state.textContent = 'Die Insel erwacht … ' + i + ' von ' + n;
-      startLog('Vorbereiten ' + i + '/' + n + ' nach ' + Math.round(performance.now() - m2T0) + ' ms');
-    };
-    (function m2Wait() {
-      if (window.__m2Ready === true || performance.now() - m2T0 > 60000) {
-        startLog('Spiel bereit nach ' + Math.round(performance.now() - m2T0) + ' ms');
-        loader.classList.add('done'); setTimeout(function () { loader.remove(); }, 800);
-      } else { setTimeout(m2Wait, 100); }
-    })();
+    loader.classList.add('done');
+    setTimeout(function () { loader.remove(); }, 800);
   }, function (err) {
     startLog('Start fehlgeschlagen: ' + (err && err.message ? err.message : err)); console.error(err);
     showStartProblem(mobbText('web.start_fehlgeschlagen'), String(err && err.message ? err.message : err));

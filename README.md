@@ -40,18 +40,16 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
-### Aktuelle Gesamtversion – AP17.4 Sprachtest Deutsch/Englisch (01.12.2026)
+### Spielmodus-Prototyp – AP22 Ausweichmodus, Grauprobe (08.12.2026)
 
-Ordner `spiel-sprache-ap17-4/` (Build `19373b3982`, aus `architektur/basis` `78aa1da`, AP17 abgeschlossen): Hauptspiel
-mit wählbarer Sprache (Menü → Einstellungen → Sprache). Eigener Spielstand `user://mobbmobs2/test_ap17_4.json`,
-Start „Bosskampf frei“.
-Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-sprache-ap17-4/
+Ordner `ausweichmodus-grau/` (Build `a208c64658`, Branch `prototyp/ausweichmodus` `5430059`): Grauprobe zum Ausprobieren
+des Spielgefühls, ohne Spielstand. Endlos-Lauf aus Insektenwellen auf drei Bahnen; vor jeder Welle Vorschau und Wahl
+des Mobbmobs, sichere Bahn und Todeszonen, Mobb-Taste an der goldenen Linie, Partner räumen ihre Farbe ab. Flimm als
+kleiner Begleiter. Testschalter über „Test“. Lokaler Bestwert im Browser.
+Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-grau/
 
-### Vorherige Gesamtversion (Rückfall) – AP15.3 Bereinigung (30.11.2026)
-
-Ordner `spiel-bereinigung-ap15/` (Build `0bb0a476a8`, aus `architektur/basis` `29b3861`, praktisch abgenommen):
-Hauptspiel nach der Bereinigung AP15.3. Eigener Spielstand `user://mobbmobs2/test_ap15.json`, Start „Bosskampf frei“.
-Link: https://eddyeasy88.github.io/mobmobbs-play/spiel-bereinigung-ap15/
+Archiviert am 08.12.2026 (Zweig `archiv`, Freigabe des Auftraggebers): `spiel-sprache-ap17-4/` (bisher aktuelle
+Gesamtversion, Build `19373b3982`) und `spiel-bereinigung-ap15/` (bisher Rückfall, Build `0bb0a476a8`).
 
 ### Aktueller Entwicklungsstand – AP20 Embleme, Testversion zur praktischen Abnahme (03.12.2026)
 
