@@ -76,6 +76,17 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
+### Spielmodus – AP22 Ausweichmodus, Arena-Vergleichstest (09.12.2026)
+
+Ordner `ausweichmodus-ap22-vergleichstest/` (Build `f959838ad3`, Branch `prototyp/ausweichmodus` `b117dfc`; Freigabe des Auftraggebers 09.12.2026 15:13):
+Stand von Praxistest 2, dazu im Testschalter „Test“ die Arenawahl: Weltbaum-Arena (Variante A, unverändert) oder eine
+echte Kugelduell-Arena – Mooslichtung, Kristallgrotte, Wolkeninsel (Variante B: Geometrie, Boden, Hindernisse,
+Untergrund, Licht und Kamera wie im Duell; Insekten und Ausweichmechanik statt des Duellgegners). Der Wechsel baut den
+Modus neu auf. Bekannte, vorläufig akzeptierte Einschränkungen in B: Insekten und Angriffe ignorieren die Hindernisse,
+Königskäfer-Angriffe rechnen mit dem größten Radius, zeitgesteuerte Duellgefahren aus, kein Arenabefall. Startstufe,
+Befall, Leistungsanzeige und Protokoll über „!“ wie bisher; eigener Test-Spielstand.
+Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-ap22-vergleichstest/
+
 ### Spielmodus – AP22 Ausweichmodus, iPhone-Praxistest 2 (09.12.2026)
 
 Ordner `ausweichmodus-ap22-praxistest-2/` (Build `5fed7456df`, Branch `prototyp/ausweichmodus` `1b9b6a3`; Freigabe des Auftraggebers 09.12.2026):

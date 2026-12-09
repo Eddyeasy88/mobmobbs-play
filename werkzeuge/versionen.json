@@ -106,6 +106,19 @@
    "schutz": "",
    "titel": "AP22 Ausweichmodus, iPhone-Praxistest 2 (Kugelphysik wie im Duell, physische Käfer)",
    "pruefung": "Exportprüfung Profil ausweichmodus bestanden (Build 81f1c48696, gleicher Quellstand); Testbuild im Browser gestartet, Startprüfung bestanden; Projektprüfung 750/750"
+  },
+  "ausweichmodus-ap22-vergleichstest": {
+   "ap": "AP22",
+   "datum": "2026-12-09T15:30",
+   "build": "f959838ad3",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "prototyp/ausweichmodus",
+    "commit": "b117dfc"
+   },
+   "schutz": "",
+   "titel": "AP22 Ausweichmodus, Arena-Vergleichstest (Weltbaum-Arena und echte Duellarenen)",
+   "pruefung": "Exportprüfung Profil ausweichmodus bestanden (Build 2691301fdf, gleicher Quellstand); Testbuild im Browser gestartet, Startprüfung bestanden; Projektprüfung 751/751"
   }
  },
  "archiviert": [
