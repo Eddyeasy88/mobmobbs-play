@@ -54,6 +54,12 @@ git push origin main                                                            
 ## Archiv
 
 - Automatisch archiviert am 2026-12-09: `ausweichmodus-grau-3/` (Build `47435df1cd`, AP22, Quellstand `prototyp/ausweichmodus` `c53f983`) – ersetzt durch `ausweichmodus-ap22-praxistest-2/` (älter, gleiches Arbeitspaket).
+- Archiviert am 08.12.2026 (Zweig `archiv`): `ausweichmodus-ap22/` (Build `c1ffa9a6f0`, AP22 Schritt 2 – nicht abgenommen,
+  keine Grundlage der weiteren Umsetzung). Auf Anweisung des Auftraggebers (nur eine Grauprobe online):
+  `ausweichmodus-grau/` (Build `a208c64658`) und `ausweichmodus-grau-2/` (Build `e9e40f10c8`).
+- Archiviert am 08.12.2026 (Zweig `archiv`, Freigabe des Auftraggebers): `spiel-sprache-ap17-4/` (bisher aktuelle
+  Gesamtversion, Build `19373b3982`) und `spiel-bereinigung-ap15/` (bisher Rückfall, Build `0bb0a476a8`).
+
 Der Zweig **`archiv`** (nicht veröffentlicht) enthält den vollständigen Stand vom 02.12.2026 (Commit `a0cfb5b`):
 alle 177 bisherigen Testversionen, die frühere Startseite (Kampfprototyp) und die frühere, vollständige Beschreibung
 aller Versionen in seiner README.
@@ -90,20 +96,6 @@ Teamauswahl (Startstufe, Befall an/aus), Leistungs- und Speicheranzeige am unter
 Dreiecke, Zeichenaufrufe, Speicher), Fehler- und Leistungsprotokoll über „!“ (Messungen je Bereich, Laden, Betreten).
 „Zurück“ auf der Teamauswahl verlässt den Modus und betritt ihn neu.
 Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-ap22-praxistest/
-
-### Spielmodus-Prototyp – AP22 Ausweichmodus, Grauprobe 3 (08.12.2026)
-
-Ordner `ausweichmodus-grau-3/` (Build `47435df1cd`, Branch `prototyp/ausweichmodus` `c53f983`, mit Fehlerprotokoll und
-Speichermessung): gewählter Mobb per Neigung, Insekten einsammeln, Gefahren ausweichen; eigene Duell-Fähigkeiten im
-Daumenbogen, Partner wie im Hüterkampf (helfen automatisch), nach jeder Welle ein Königskäfer mit Lebensbalken,
-Insektenarten (Krabbler, Flitzer, Hüpfer, Panzerkäfer). Testschalter über „Test“.
-Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-grau-3/
-
-Archiviert am 08.12.2026 (Zweig `archiv`): `ausweichmodus-ap22/` (Build `c1ffa9a6f0`, AP22 Schritt 2 – nicht abgenommen, keine Grundlage der weiteren Umsetzung). Auf Anweisung des Auftraggebers (nur eine Grauprobe online):
-`ausweichmodus-grau/` (Build `a208c64658`) und `ausweichmodus-grau-2/` (Build `e9e40f10c8`).
-
-Archiviert am 08.12.2026 (Zweig `archiv`, Freigabe des Auftraggebers): `spiel-sprache-ap17-4/` (bisher aktuelle
-Gesamtversion, Build `19373b3982`) und `spiel-bereinigung-ap15/` (bisher Rückfall, Build `0bb0a476a8`).
 
 ### Aktueller Entwicklungsstand – AP20 Embleme, Testversion zur praktischen Abnahme (03.12.2026)
 
