@@ -53,7 +53,7 @@ git push origin main                                                            
 
 ## Archiv
 
-- Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-praxistest/` (Build `c36832b3a6`, AP22, Quellstand `prototyp/ausweichmodus` `e95f605`) – ersetzt durch `ausweichmodus-ap22-vergleichstest/` (älter, gleiches Arbeitspaket).
+- Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-praxistest/` (Build `c36832b3a6`, AP22, Quellstand `prototyp/ausweichmodus` `e95f605`) – ersetzt durch `ausweichmodus-ap22-vergleichstest/` (älter, gleiches Arbeitspaket); Inhalt: iPhone-Praxistest 1 auf der Weltbaum-Arena (Zwischenstand 3) mit Testschalter, Leistungsanzeige und Protokoll.
 - Automatisch archiviert am 2026-12-09: `ausweichmodus-grau-3/` (Build `47435df1cd`, AP22, Quellstand `prototyp/ausweichmodus` `c53f983`) – ersetzt durch `ausweichmodus-ap22-praxistest-2/` (älter, gleiches Arbeitspaket).
 - Archiviert am 08.12.2026 (Zweig `archiv`): `ausweichmodus-ap22/` (Build `c1ffa9a6f0`, AP22 Schritt 2 – nicht abgenommen,
   keine Grundlage der weiteren Umsetzung). Auf Anweisung des Auftraggebers (nur eine Grauprobe online):
@@ -97,17 +97,6 @@ Panzerkäfer mit Schwung knacken; Felsenwucht/Randbrecher befreien immer). Kolli
 Testwerte. Testschalter „Test“, Leistungsanzeige, Protokoll über „!“ wie bisher. Eigener Test-Spielstand
 (`user://ausweich_test/spielstand.json`, derselbe wie Praxistest 1).
 Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-ap22-praxistest-2/
-
-### Spielmodus – AP22 Ausweichmodus, iPhone-Praxistest (09.12.2026)
-
-Ordner `ausweichmodus-ap22-praxistest/` (Build `c36832b3a6`, Branch `prototyp/ausweichmodus` `e95f605` = gestalterischer
-Zwischenstand 3 `adf5059` plus Messanbindung und Testschalter; Freigabe des Auftraggebers 09.12.2026): eigenständiges
-Testprofil des Ausweichmodus mit eigenem Test-Spielstand (`user://ausweich_test/spielstand.json`). Erklärlevel, Stufen
-1–3, Endlos-Lauf und Königskampf auf der Weltbaum-Arena (`arena_002`). Nur in diesem Build: Testschalter „Test“ auf der
-Teamauswahl (Startstufe, Befall an/aus), Leistungs- und Speicheranzeige am unteren Rand (Bilder/s, längstes Bild,
-Dreiecke, Zeichenaufrufe, Speicher), Fehler- und Leistungsprotokoll über „!“ (Messungen je Bereich, Laden, Betreten).
-„Zurück“ auf der Teamauswahl verlässt den Modus und betritt ihn neu.
-Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-ap22-praxistest/
 
 ### Aktueller Entwicklungsstand – AP20 Embleme, Testversion zur praktischen Abnahme (03.12.2026)
 
