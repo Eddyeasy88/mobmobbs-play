@@ -69,6 +69,16 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
+### Spielmodus – AP22 Ausweichmodus, iPhone-Praxistest 2 (09.12.2026)
+
+Ordner `ausweichmodus-ap22-praxistest-2/` (Build `5fed7456df`, Branch `prototyp/ausweichmodus` `1b9b6a3`; Freigabe des Auftraggebers 09.12.2026):
+Testprofil wie Praxistest 1, dazu Bewegungsgefühl wie im Kugelduell (Spielwerte, Taumeln und sichtbare Kugelgröße 1,15
+aus dem Duellprofil) und physische Käfer (Kollisionskörper je Art; langsam heranrollen befreit, zu schnell prallt ab,
+Panzerkäfer mit Schwung knacken; Felsenwucht/Randbrecher befreien immer). Kollisions- und Sammelwerte sind vorläufige
+Testwerte. Testschalter „Test“, Leistungsanzeige, Protokoll über „!“ wie bisher. Eigener Test-Spielstand
+(`user://ausweich_test/spielstand.json`, derselbe wie Praxistest 1).
+Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-ap22-praxistest-2/
+
 ### Spielmodus – AP22 Ausweichmodus, iPhone-Praxistest (09.12.2026)
 
 Ordner `ausweichmodus-ap22-praxistest/` (Build `c36832b3a6`, Branch `prototyp/ausweichmodus` `e95f605` = gestalterischer
