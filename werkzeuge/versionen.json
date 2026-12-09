@@ -81,19 +81,6 @@
    "titel": "AP21 Sternenportal Fassung 3 (Vergleich vor der Qualitätsrunde)",
    "pruefung": "vor dem 09.12.2026 veröffentlicht"
   },
-  "ausweichmodus-ap22-praxistest": {
-   "ap": "AP22",
-   "datum": "2026-12-09T11:30",
-   "build": "c36832b3a6",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/ausweichmodus",
-    "commit": "e95f605"
-   },
-   "schutz": "",
-   "titel": "AP22 Ausweichmodus, iPhone-Praxistest 1 (Arena Zwischenstand 3)",
-   "pruefung": "Exportprüfung Profil ausweichmodus bestanden, Browserstart bestanden"
-  },
   "ausweichmodus-ap22-praxistest-2": {
    "ap": "AP22",
    "datum": "2026-12-09T14:00",
@@ -138,6 +125,24 @@
    "archiviert": "2026-12-09",
    "archiv_commit": "cf15ba0c8d14678fc7307c5bfadbef7741a29395",
    "ersetzt_durch": "ausweichmodus-ap22-praxistest-2",
+   "grund": "älter, gleiches Arbeitspaket"
+  },
+  {
+   "ap": "AP22",
+   "datum": "2026-12-09T11:30",
+   "build": "c36832b3a6",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "prototyp/ausweichmodus",
+    "commit": "e95f605"
+   },
+   "schutz": "",
+   "titel": "AP22 Ausweichmodus, iPhone-Praxistest 1 (Arena Zwischenstand 3)",
+   "pruefung": "Exportprüfung Profil ausweichmodus bestanden, Browserstart bestanden",
+   "ordner": "ausweichmodus-ap22-praxistest",
+   "archiviert": "2026-12-09",
+   "archiv_commit": "709d10ab8dd7e29ce1a54172610d8c68fdbbe0ce",
+   "ersetzt_durch": "ausweichmodus-ap22-vergleichstest",
    "grund": "älter, gleiches Arbeitspaket"
   }
  ]
