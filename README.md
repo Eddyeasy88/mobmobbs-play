@@ -40,6 +40,17 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
+### Spielmodus – AP22 Ausweichmodus, iPhone-Praxistest (09.12.2026)
+
+Ordner `ausweichmodus-ap22-praxistest/` (Build `c36832b3a6`, Branch `prototyp/ausweichmodus` `e95f605` = gestalterischer
+Zwischenstand 3 `adf5059` plus Messanbindung und Testschalter; Freigabe des Auftraggebers 09.12.2026): eigenständiges
+Testprofil des Ausweichmodus mit eigenem Test-Spielstand (`user://ausweich_test/spielstand.json`). Erklärlevel, Stufen
+1–3, Endlos-Lauf und Königskampf auf der Weltbaum-Arena (`arena_002`). Nur in diesem Build: Testschalter „Test“ auf der
+Teamauswahl (Startstufe, Befall an/aus), Leistungs- und Speicheranzeige am unteren Rand (Bilder/s, längstes Bild,
+Dreiecke, Zeichenaufrufe, Speicher), Fehler- und Leistungsprotokoll über „!“ (Messungen je Bereich, Laden, Betreten).
+„Zurück“ auf der Teamauswahl verlässt den Modus und betritt ihn neu.
+Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-ap22-praxistest/
+
 ### Spielmodus-Prototyp – AP22 Ausweichmodus, Grauprobe 3 (08.12.2026)
 
 Ordner `ausweichmodus-grau-3/` (Build `47435df1cd`, Branch `prototyp/ausweichmodus` `c53f983`, mit Fehlerprotokoll und
