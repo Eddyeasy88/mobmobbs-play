@@ -51,10 +51,14 @@ python3 werkzeuge/veroeffentlichung_pruefen.py verwalten <neuer-ordner> --anwend
 git push origin main                                                                 # Hook prüft erneut
 ```
 
+Eingestelltes Arbeitspaket (nur auf Auftrag): `python3 werkzeuge/veroeffentlichung_pruefen.py einstellen <AP> --grund "…"
+[--anwenden]` archiviert alle ungeschützten Versionen dieses Arbeitspakets auf dieselbe Weise (erstmals AP22, 09.12.2026);
+Referenz- und geschützte Versionen bleiben.
+
 ## Archiv
 
-- Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-vergleichstest/` (Build `f959838ad3`, AP22, Quellstand `prototyp/ausweichmodus` `b117dfc`) – AP22 eingestellt (Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30).
-- Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-praxistest-2/` (Build `5fed7456df`, AP22, Quellstand `prototyp/ausweichmodus` `1b9b6a3`) – AP22 eingestellt (Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30).
+- Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-vergleichstest/` (Build `f959838ad3`, AP22, Quellstand `prototyp/ausweichmodus` `b117dfc`) – AP22 eingestellt (Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30); Inhalt: Arena-Vergleichstest Weltbaum-Arena / echte Duellarenen über den Testschalter.
+- Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-praxistest-2/` (Build `5fed7456df`, AP22, Quellstand `prototyp/ausweichmodus` `1b9b6a3`) – AP22 eingestellt (Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30); Inhalt: iPhone-Praxistest 2 (Bewegungsgefühl wie im Kugelduell, physische Käfer).
 - Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-praxistest/` (Build `c36832b3a6`, AP22, Quellstand `prototyp/ausweichmodus` `e95f605`) – ersetzt durch `ausweichmodus-ap22-vergleichstest/` (älter, gleiches Arbeitspaket); Inhalt: iPhone-Praxistest 1 auf der Weltbaum-Arena (Zwischenstand 3) mit Testschalter, Leistungsanzeige und Protokoll.
 - Automatisch archiviert am 2026-12-09: `ausweichmodus-grau-3/` (Build `47435df1cd`, AP22, Quellstand `prototyp/ausweichmodus` `c53f983`) – ersetzt durch `ausweichmodus-ap22-praxistest-2/` (älter, gleiches Arbeitspaket).
 - Archiviert am 08.12.2026 (Zweig `archiv`): `ausweichmodus-ap22/` (Build `c1ffa9a6f0`, AP22 Schritt 2 – nicht abgenommen,
@@ -78,27 +82,6 @@ Hinweis: Das Archiv verkleinert die veröffentlichte Seite, nicht aber das Repos
 früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
-
-### Spielmodus – AP22 Ausweichmodus, Arena-Vergleichstest (09.12.2026)
-
-Ordner `ausweichmodus-ap22-vergleichstest/` (Build `f959838ad3`, Branch `prototyp/ausweichmodus` `b117dfc`; Freigabe des Auftraggebers 09.12.2026 15:13):
-Stand von Praxistest 2, dazu im Testschalter „Test“ die Arenawahl: Weltbaum-Arena (Variante A, unverändert) oder eine
-echte Kugelduell-Arena – Mooslichtung, Kristallgrotte, Wolkeninsel (Variante B: Geometrie, Boden, Hindernisse,
-Untergrund, Licht und Kamera wie im Duell; Insekten und Ausweichmechanik statt des Duellgegners). Der Wechsel baut den
-Modus neu auf. Bekannte, vorläufig akzeptierte Einschränkungen in B: Insekten und Angriffe ignorieren die Hindernisse,
-Königskäfer-Angriffe rechnen mit dem größten Radius, zeitgesteuerte Duellgefahren aus, kein Arenabefall. Startstufe,
-Befall, Leistungsanzeige und Protokoll über „!“ wie bisher; eigener Test-Spielstand.
-Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-ap22-vergleichstest/
-
-### Spielmodus – AP22 Ausweichmodus, iPhone-Praxistest 2 (09.12.2026)
-
-Ordner `ausweichmodus-ap22-praxistest-2/` (Build `5fed7456df`, Branch `prototyp/ausweichmodus` `1b9b6a3`; Freigabe des Auftraggebers 09.12.2026):
-Testprofil wie Praxistest 1, dazu Bewegungsgefühl wie im Kugelduell (Spielwerte, Taumeln und sichtbare Kugelgröße 1,15
-aus dem Duellprofil) und physische Käfer (Kollisionskörper je Art; langsam heranrollen befreit, zu schnell prallt ab,
-Panzerkäfer mit Schwung knacken; Felsenwucht/Randbrecher befreien immer). Kollisions- und Sammelwerte sind vorläufige
-Testwerte. Testschalter „Test“, Leistungsanzeige, Protokoll über „!“ wie bisher. Eigener Test-Spielstand
-(`user://ausweich_test/spielstand.json`, derselbe wie Praxistest 1).
-Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-ap22-praxistest-2/
 
 ### Aktueller Entwicklungsstand – AP20 Embleme, Testversion zur praktischen Abnahme (03.12.2026)
 
