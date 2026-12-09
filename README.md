@@ -22,6 +22,35 @@ im privaten Repository `Mobmobbs`.
   sind getrennt.
 - Ältere Versionen werden nicht gelöscht, sondern in den Zweig `archiv` verschoben.
 
+### Automatische Verwaltung (dauerhafte Regel seit 09.12.2026)
+
+Die Obergrenzen bleiben. Die Verwaltung übernimmt das vorhandene Werkzeug `werkzeuge/veroeffentlichung_pruefen.py`
+(kein zweites Werkzeug). Verzeichnis aller veröffentlichten Versionen: `werkzeuge/versionen.json` (Arbeitspaket, Datum,
+Build, Quellstand im privaten Repository, Schutz, Prüfnachweis).
+
+- Neue Testversionen ersetzen bevorzugt ältere Testversionen **desselben Arbeitspakets** (älteste zuerst).
+- Gibt es keine ersetzbare Version desselben Arbeitspakets, wird die **älteste ungeschützte** Testversion entfernt; bei
+  Bedarf weitere veraltete, ungeschützte Versionen, bis beide Obergrenzen eingehalten sind.
+- **Verbindliche Referenzversionen** (`schutz: referenz`) und **ausdrücklich geschützte** Versionen (`schutz: geschuetzt`)
+  werden nie automatisch entfernt.
+- Entfernt wird nur, wenn der **Quellstand gesichert** ist (Commit im angegebenen Zweig des privaten Repositorys, geprüft
+  über die GitHub-Schnittstelle).
+- Entfernen betrifft nur den veröffentlichten Build: Er wird in den Zweig `archiv` verschoben und aus `main` genommen.
+  Quellcode und Versionsgeschichte bleiben unberührt.
+- Die neue Version muss vorher **vollständig gebaut und geprüft** sein (Prüfnachweis im Verzeichnis, `version.json` passt
+  zum Build).
+- **Rückfrage** beim Auftraggeber nur, wenn die Obergrenzen ohne Entfernen geschützter Versionen nicht einzuhalten sind.
+
+Ablauf einer Veröffentlichung (nach Freigabe):
+
+```
+# neuer Ordner + Eintrag in werkzeuge/versionen.json + Startseite/README, dann einchecken
+git commit …
+python3 werkzeuge/veroeffentlichung_pruefen.py verwalten <neuer-ordner>              # Plan
+python3 werkzeuge/veroeffentlichung_pruefen.py verwalten <neuer-ordner> --anwenden   # archiv + main
+git push origin main                                                                 # Hook prüft erneut
+```
+
 ## Archiv
 
 Der Zweig **`archiv`** (nicht veröffentlicht) enthält den vollständigen Stand vom 02.12.2026 (Commit `a0cfb5b`):
