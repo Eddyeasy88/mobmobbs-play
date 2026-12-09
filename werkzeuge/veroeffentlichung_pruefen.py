@@ -29,6 +29,10 @@ Aufrufe:
       Neue Version (bereits in HEAD eingecheckt, Eintrag im Verzeichnis) einordnen: Plan der Entfernungen ausgeben; mit
       --anwenden ausführen (Archiv-Commit und Push in `archiv`, Commit in main ohne die entfernten Ordner, Startseite und
       Verzeichnis nachgeführt). Danach normal nach main pushen (der Hook prüft). 0 = erledigt/zulässig, 2 = Rückfrage nötig.
+  python3 werkzeuge/veroeffentlichung_pruefen.py einstellen <arbeitspaket> --grund "<text>" [--anwenden]
+      Eingestelltes Arbeitspaket (Auftrag des Auftraggebers, seit 09.12.2026): alle ungeschützten Versionen dieses
+      Arbeitspakets auf dieselbe Weise archivieren (Quellstand muss gesichert sein; geschützte Versionen bleiben und werden
+      nur gemeldet). Ohne --anwenden nur der Plan. Danach normal nach main pushen.
 Der Zweig `archiv` wird ohne Dateiinhalte geladen (`git fetch --filter=blob:none`), das Repository muss dafür nicht
 vollständig vorliegen.
 """
@@ -204,30 +208,73 @@ def verwalten(neu: str, anwenden: bool) -> int:
     if not anwenden:
         print("Plan (nichts geändert). Mit --anwenden ausführen.")
         return 0
-    heute = datetime.date.today().isoformat()
     for o, art, grund in weg:
-        a = archivieren(o, f"ersetzt durch {neu}, {art}")
-        git("rm", "-r", "-q", "--", o)
-        alt = verz["versionen"].pop(o)
-        alt.update({"ordner": o, "archiviert": heute, "archiv_commit": a, "ersetzt_durch": neu, "grund": art})
-        verz.setdefault("archiviert", []).append(alt)
-        if os.path.exists("index.html"):
-            s = open("index.html", encoding="utf-8").read()
-            s = re.sub(r'<a class="v" href="%s/">.*?</a>\n' % re.escape(o), "", s)
-            open("index.html", "w", encoding="utf-8").write(s)
-            git("add", "index.html")
-        if os.path.exists("README.md"):
-            r = open("README.md", encoding="utf-8").read()
-            zeile = (f"- Automatisch archiviert am {heute}: `{o}/` (Build `{alt['build']}`, {alt['ap']}, Quellstand "
-                     f"`{alt['quelle']['zweig']}` `{alt['quelle']['commit']}`) – ersetzt durch `{neu}/` ({art}).\n")
-            if "## Archiv\n\n" in r:
-                r = r.replace("## Archiv\n\n", "## Archiv\n\n" + zeile, 1)
-                open("README.md", "w", encoding="utf-8").write(r)
-                git("add", "README.md")
+        a = aus_main_archivieren(verz, o, f"ersetzt durch {neu}, {art}", {"ersetzt_durch": neu, "grund": art},
+                                 f"ersetzt durch `{neu}/` ({art})")
         print(f"  archiviert: {o} → archiv {a[:7]}")
     open(VERZEICHNIS, "w", encoding="utf-8").write(json.dumps(verz, ensure_ascii=False, indent=1) + "\n")
     git("add", VERZEICHNIS)
     git("commit", "-q", "-m", f"Veröffentlichung verwalten: {neu} – archiviert: {', '.join(o for o, _, _ in weg)}")
+    return pruefen("HEAD")
+
+
+def aus_main_archivieren(verz: dict, o: str, archivgrund: str, felder: dict, readme_text: str) -> str:
+    """Version o archivieren, aus main nehmen, Verzeichnis (archiviert), Startseite und README nachführen."""
+    heute = datetime.date.today().isoformat()
+    a = archivieren(o, archivgrund)
+    git("rm", "-r", "-q", "--", o)
+    alt = verz["versionen"].pop(o)
+    alt.update({"ordner": o, "archiviert": heute, "archiv_commit": a})
+    alt.update(felder)
+    verz.setdefault("archiviert", []).append(alt)
+    if os.path.exists("index.html"):
+        s = open("index.html", encoding="utf-8").read()
+        s = re.sub(r'<a class="v" href="%s/">.*?</a>\n' % re.escape(o), "", s)
+        open("index.html", "w", encoding="utf-8").write(s)
+        git("add", "index.html")
+    if os.path.exists("README.md"):
+        r = open("README.md", encoding="utf-8").read()
+        zeile = (f"- Automatisch archiviert am {heute}: `{o}/` (Build `{alt['build']}`, {alt['ap']}, Quellstand "
+                 f"`{alt['quelle']['zweig']}` `{alt['quelle']['commit']}`) – {readme_text}.\n")
+        if "## Archiv\n\n" in r:
+            r = r.replace("## Archiv\n\n", "## Archiv\n\n" + zeile, 1)
+            open("README.md", "w", encoding="utf-8").write(r)
+            git("add", "README.md")
+    return a
+
+
+def einstellen(ap: str, grund: str, anwenden: bool) -> int:
+    _, je_ordner, versionen = stand("HEAD")
+    verz = verzeichnis_lesen("HEAD")
+    eintraege = verz["versionen"]
+    betroffen = sorted([o for o in versionen if eintraege.get(o, {}).get("ap") == ap], key=lambda o: (eintraege[o]["datum"], o))
+    if not betroffen:
+        print(f"Keine veröffentlichte Version von {ap}.")
+        return 0
+    weg, fehler = [], []
+    for o in betroffen:
+        if eintraege[o].get("schutz", "") in SCHUTZ:
+            print(f"  bleibt (geschützt: {eintraege[o]['schutz']}): {o}")
+            continue
+        ok, q = quelle_gesichert(eintraege[o])
+        if not ok:
+            fehler.append(f"{o}: {q}")
+            continue
+        weg.append(o)
+        print(f"  archivieren: {o} ({je_ordner[o] / 1e6:.1f} MB, Build {eintraege[o]['build']}; Quellstand gesichert: {q})")
+    if fehler:
+        print("ABBRUCH: Quellstand nicht gesichert – " + "; ".join(fehler))
+        return 1
+    if not anwenden:
+        print("Plan (nichts geändert). Mit --anwenden ausführen.")
+        return 0
+    for o in weg:
+        a = aus_main_archivieren(verz, o, f"{ap} eingestellt: {grund}", {"eingestellt": grund, "grund": "Arbeitspaket eingestellt"},
+                                 f"{ap} eingestellt ({grund})")
+        print(f"  archiviert: {o} → archiv {a[:7]}")
+    open(VERZEICHNIS, "w", encoding="utf-8").write(json.dumps(verz, ensure_ascii=False, indent=1) + "\n")
+    git("add", VERZEICHNIS)
+    git("commit", "-q", "-m", f"{ap} eingestellt: {', '.join(weg)} archiviert ({grund})")
     return pruefen("HEAD")
 
 
@@ -238,4 +285,9 @@ if __name__ == "__main__":
             print(__doc__)
             sys.exit(1)
         sys.exit(verwalten(a[1], "--anwenden" in a))
+    if a and a[0] == "einstellen":
+        if len(a) < 2 or "--grund" not in a or a.index("--grund") + 1 >= len(a):
+            print(__doc__)
+            sys.exit(1)
+        sys.exit(einstellen(a[1], a[a.index("--grund") + 1], "--anwenden" in a))
     sys.exit(pruefen(a[0] if a else "HEAD"))
