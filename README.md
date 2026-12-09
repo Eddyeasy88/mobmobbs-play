@@ -53,6 +53,7 @@ git push origin main                                                            
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-09: `ausweichmodus-grau-3/` (Build `47435df1cd`, AP22, Quellstand `prototyp/ausweichmodus` `c53f983`) – ersetzt durch `ausweichmodus-ap22-praxistest-2/` (älter, gleiches Arbeitspaket).
 Der Zweig **`archiv`** (nicht veröffentlicht) enthält den vollständigen Stand vom 02.12.2026 (Commit `a0cfb5b`):
 alle 177 bisherigen Testversionen, die frühere Startseite (Kampfprototyp) und die frühere, vollständige Beschreibung
 aller Versionen in seiner README.
