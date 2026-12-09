@@ -53,6 +53,8 @@ git push origin main                                                            
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-vergleichstest/` (Build `f959838ad3`, AP22, Quellstand `prototyp/ausweichmodus` `b117dfc`) – AP22 eingestellt (Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30).
+- Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-praxistest-2/` (Build `5fed7456df`, AP22, Quellstand `prototyp/ausweichmodus` `1b9b6a3`) – AP22 eingestellt (Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30).
 - Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-praxistest/` (Build `c36832b3a6`, AP22, Quellstand `prototyp/ausweichmodus` `e95f605`) – ersetzt durch `ausweichmodus-ap22-vergleichstest/` (älter, gleiches Arbeitspaket); Inhalt: iPhone-Praxistest 1 auf der Weltbaum-Arena (Zwischenstand 3) mit Testschalter, Leistungsanzeige und Protokoll.
 - Automatisch archiviert am 2026-12-09: `ausweichmodus-grau-3/` (Build `47435df1cd`, AP22, Quellstand `prototyp/ausweichmodus` `c53f983`) – ersetzt durch `ausweichmodus-ap22-praxistest-2/` (älter, gleiches Arbeitspaket).
 - Archiviert am 08.12.2026 (Zweig `archiv`): `ausweichmodus-ap22/` (Build `c1ffa9a6f0`, AP22 Schritt 2 – nicht abgenommen,

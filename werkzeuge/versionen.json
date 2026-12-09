@@ -80,32 +80,6 @@
    "schutz": "",
    "titel": "AP21 Sternenportal Fassung 3 (Vergleich vor der Qualitätsrunde)",
    "pruefung": "vor dem 09.12.2026 veröffentlicht"
-  },
-  "ausweichmodus-ap22-praxistest-2": {
-   "ap": "AP22",
-   "datum": "2026-12-09T14:00",
-   "build": "5fed7456df",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/ausweichmodus",
-    "commit": "1b9b6a3"
-   },
-   "schutz": "",
-   "titel": "AP22 Ausweichmodus, iPhone-Praxistest 2 (Kugelphysik wie im Duell, physische Käfer)",
-   "pruefung": "Exportprüfung Profil ausweichmodus bestanden (Build 81f1c48696, gleicher Quellstand); Testbuild im Browser gestartet, Startprüfung bestanden; Projektprüfung 750/750"
-  },
-  "ausweichmodus-ap22-vergleichstest": {
-   "ap": "AP22",
-   "datum": "2026-12-09T15:30",
-   "build": "f959838ad3",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/ausweichmodus",
-    "commit": "b117dfc"
-   },
-   "schutz": "",
-   "titel": "AP22 Ausweichmodus, Arena-Vergleichstest (Weltbaum-Arena und echte Duellarenen)",
-   "pruefung": "Exportprüfung Profil ausweichmodus bestanden (Build 2691301fdf, gleicher Quellstand); Testbuild im Browser gestartet, Startprüfung bestanden; Projektprüfung 751/751"
   }
  },
  "archiviert": [
@@ -144,6 +118,42 @@
    "archiv_commit": "709d10ab8dd7e29ce1a54172610d8c68fdbbe0ce",
    "ersetzt_durch": "ausweichmodus-ap22-vergleichstest",
    "grund": "älter, gleiches Arbeitspaket"
+  },
+  {
+   "ap": "AP22",
+   "datum": "2026-12-09T14:00",
+   "build": "5fed7456df",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "prototyp/ausweichmodus",
+    "commit": "1b9b6a3"
+   },
+   "schutz": "",
+   "titel": "AP22 Ausweichmodus, iPhone-Praxistest 2 (Kugelphysik wie im Duell, physische Käfer)",
+   "pruefung": "Exportprüfung Profil ausweichmodus bestanden (Build 81f1c48696, gleicher Quellstand); Testbuild im Browser gestartet, Startprüfung bestanden; Projektprüfung 750/750",
+   "ordner": "ausweichmodus-ap22-praxistest-2",
+   "archiviert": "2026-12-09",
+   "archiv_commit": "967bcfe5219086e764b20d65bf40bd520f9f112d",
+   "eingestellt": "Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30",
+   "grund": "Arbeitspaket eingestellt"
+  },
+  {
+   "ap": "AP22",
+   "datum": "2026-12-09T15:30",
+   "build": "f959838ad3",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "prototyp/ausweichmodus",
+    "commit": "b117dfc"
+   },
+   "schutz": "",
+   "titel": "AP22 Ausweichmodus, Arena-Vergleichstest (Weltbaum-Arena und echte Duellarenen)",
+   "pruefung": "Exportprüfung Profil ausweichmodus bestanden (Build 2691301fdf, gleicher Quellstand); Testbuild im Browser gestartet, Startprüfung bestanden; Projektprüfung 751/751",
+   "ordner": "ausweichmodus-ap22-vergleichstest",
+   "archiviert": "2026-12-09",
+   "archiv_commit": "d4367e228c2b7a31cbd67d2badc15bb8472cd6ec",
+   "eingestellt": "Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30",
+   "grund": "Arbeitspaket eingestellt"
   }
  ]
 }
