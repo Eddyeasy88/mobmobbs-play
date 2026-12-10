@@ -83,6 +83,17 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
+### Aktueller Entwicklungsstand – F1 iPhone-Praxistest (10.12.2026)
+
+Ordner `f1-praxistest/` (Build `e9f1124e7f`, Zweig `entwicklung/ap21-basis` `97f0853`): Hauptspiel mit gemeinsamer
+Exemplararchitektur (OR-3: Labyrinth, Kugelduell, Hüterkampf, Sternengürtel, Entwicklung), Sternengürtel-Zugang am
+Weltbaum und Speichermessung im Fehlerprotokoll. Eigener Spielstand `user://mobbmobs2/f1_praxistest.json`, Start aus
+`data/testdaten/f1_praxistest_v4.json` (AP19-Abnahmestand: Kapitel abgeschlossen, Kosmetik ausgerüstet; Moosling in
+Form 2 mit 1200 epischen Mooskugeln für die Entwicklungskammer; 40 Kristalle, 150 Münzen). Fehlerprotokoll (Knopf „!“),
+Leistungs- und Speicheranzeige, Testfunktionen über „Test“ im Reiter „Sternenstaub“ des Knotens der Erkenntnis.
+Testanleitung: `design/f1_praxistest.md` im privaten Repository.
+Link: https://eddyeasy88.github.io/mobmobbs-play/f1-praxistest/
+
 ### Aktueller Entwicklungsstand – AP20 Embleme, Testversion zur praktischen Abnahme (03.12.2026)
 
 Ordner `ap20-abnahme/` (Build `ca6d337782`, aus `architektur/basis` `7cad9b4`): Hauptspiel mit Emblemsystem (zehn Embleme

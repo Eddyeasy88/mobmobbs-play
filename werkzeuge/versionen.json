@@ -1,159 +1,172 @@
 {
- "_doc": "Verzeichnis der veröffentlichten Testversionen (automatische Verwaltung, Regel vom 09.12.2026; Werkzeug werkzeuge/veroeffentlichung_pruefen.py). Je Ordner: ap = Arbeitspaket, datum = Veröffentlichung, build = Build-Kennung (version.json), quelle = Quellstand im privaten Entwicklungs-Repository (Voraussetzung für das automatische Entfernen), schutz = '' (ungeschützt) | 'referenz' (verbindliche Referenzversion) | 'geschuetzt' (ausdrücklich geschützt) – beides wird nie automatisch entfernt, pruefung = Nachweis der Prüfung vor der Veröffentlichung, titel. archiviert = automatisch in den Zweig archiv verschobene Versionen.",
- "format": 1,
- "versionen": {
-  "ap20-abnahme": {
-   "ap": "AP20",
-   "datum": "2026-12-03",
-   "build": "ca6d337782",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "architektur/basis",
-    "commit": "7cad9b4"
-   },
-   "schutz": "referenz",
-   "titel": "AP20 Embleme – Testversion zur praktischen Abnahme (aktueller Entwicklungsstand laut Veröffentlichungsregel)",
-   "pruefung": "vor dem 09.12.2026 veröffentlicht"
+  "_doc": "Verzeichnis der veröffentlichten Testversionen (automatische Verwaltung, Regel vom 09.12.2026; Werkzeug werkzeuge/veroeffentlichung_pruefen.py). Je Ordner: ap = Arbeitspaket, datum = Veröffentlichung, build = Build-Kennung (version.json), quelle = Quellstand im privaten Entwicklungs-Repository (Voraussetzung für das automatische Entfernen), schutz = '' (ungeschützt) | 'referenz' (verbindliche Referenzversion) | 'geschuetzt' (ausdrücklich geschützt) – beides wird nie automatisch entfernt, pruefung = Nachweis der Prüfung vor der Veröffentlichung, titel. archiviert = automatisch in den Zweig archiv verschobene Versionen.",
+  "format": 1,
+  "versionen": {
+    "ap20-abnahme": {
+      "ap": "AP20",
+      "datum": "2026-12-03",
+      "build": "ca6d337782",
+      "quelle": {
+        "repo": "Eddyeasy88/Mobmobbs",
+        "zweig": "architektur/basis",
+        "commit": "7cad9b4"
+      },
+      "schutz": "referenz",
+      "titel": "AP20 Embleme – Testversion zur praktischen Abnahme (aktueller Entwicklungsstand laut Veröffentlichungsregel)",
+      "pruefung": "vor dem 09.12.2026 veröffentlicht"
+    },
+    "erweiterungstest-ap14-k2": {
+      "ap": "AP-14",
+      "datum": "2026-11-30",
+      "build": "7e5355a59b",
+      "quelle": {
+        "repo": "Eddyeasy88/Mobmobbs",
+        "zweig": "erweiterungstest",
+        "commit": "df26191"
+      },
+      "schutz": "referenz",
+      "titel": "Erweiterungstest für zukünftige Kapitel (laut Veröffentlichungsregel ständig online)",
+      "pruefung": "vor dem 09.12.2026 veröffentlicht"
+    },
+    "sternenportal-ap21-q": {
+      "ap": "AP21",
+      "datum": "2026-12-07",
+      "build": "ac79b56529",
+      "quelle": {
+        "repo": "Eddyeasy88/Mobmobbs",
+        "zweig": "prototyp/sternenorbit",
+        "commit": "e103678"
+      },
+      "schutz": "referenz",
+      "titel": "AP21 Sternengürtel – abgenommener Stand (Abnahme 08.12.2026)",
+      "pruefung": "vor dem 09.12.2026 veröffentlicht"
+    },
+    "sternenguertel-ap25": {
+      "ap": "AP25",
+      "datum": "2026-12-08",
+      "build": "60113b39d5",
+      "quelle": {
+        "repo": "Eddyeasy88/Mobmobbs",
+        "zweig": "prototyp/sternenorbit",
+        "commit": "5746901",
+        "_hinweis": "Originalstand 05d58f3 war nie hochgeladen; aus diesem Build wiederhergestellt und als 5746901 gesichert (OR-1)"
+      },
+      "schutz": "referenz",
+      "titel": "Sternengürtel-Zugang am Weltbaum – funktional abgenommen",
+      "pruefung": "vor dem 09.12.2026 veröffentlicht"
+    },
+    "sternenguertel-ap25-sicherung": {
+      "ap": "AP25",
+      "datum": "2026-12-08",
+      "build": "06bbc91ba7",
+      "quelle": {
+        "repo": "Eddyeasy88/Mobmobbs",
+        "zweig": "prototyp/sternenorbit",
+        "commit": "5746901"
+      },
+      "schutz": "",
+      "titel": "Prüfbuild der Sicherung des Sternengürtel-Zugangs",
+      "pruefung": "vor dem 09.12.2026 veröffentlicht"
+    },
+    "sternenorbit-ap21": {
+      "ap": "AP21",
+      "datum": "2026-12-04",
+      "build": "691ee71e4b",
+      "quelle": {
+        "repo": "Eddyeasy88/Mobmobbs",
+        "zweig": "prototyp/sternenorbit",
+        "commit": "4b84461"
+      },
+      "schutz": "",
+      "titel": "AP21 Sternenportal Fassung 3 (Vergleich vor der Qualitätsrunde)",
+      "pruefung": "vor dem 09.12.2026 veröffentlicht"
+    },
+    "f1-praxistest": {
+      "ap": "F1",
+      "datum": "2026-12-10T14:00",
+      "build": "e9f1124e7f",
+      "quelle": {
+        "repo": "Eddyeasy88/Mobmobbs",
+        "zweig": "entwicklung/ap21-basis",
+        "commit": "97f0853"
+      },
+      "schutz": "",
+      "titel": "F1 iPhone-Praxistest – Exemplare in allen Modi, Sternengürtel-Zugang, Speichermessung",
+      "pruefung": "Projektprüfung 740/0 und Referenzprüfung ohne neue Befunde (Mobmobbs 543dcbc, Code gleich 97f0853 außer Testspielstand); Web-Export Profil spiel ohne Fehler; Browserstart lokal bestanden (Chrome im iPhone-Format, kein echtes iOS-Safari): Start und Neuladen mit Testspielstand"
+    }
   },
-  "erweiterungstest-ap14-k2": {
-   "ap": "AP-14",
-   "datum": "2026-11-30",
-   "build": "7e5355a59b",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "erweiterungstest",
-    "commit": "df26191"
-   },
-   "schutz": "referenz",
-   "titel": "Erweiterungstest für zukünftige Kapitel (laut Veröffentlichungsregel ständig online)",
-   "pruefung": "vor dem 09.12.2026 veröffentlicht"
-  },
-  "sternenportal-ap21-q": {
-   "ap": "AP21",
-   "datum": "2026-12-07",
-   "build": "ac79b56529",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/sternenorbit",
-    "commit": "e103678"
-   },
-   "schutz": "referenz",
-   "titel": "AP21 Sternengürtel – abgenommener Stand (Abnahme 08.12.2026)",
-   "pruefung": "vor dem 09.12.2026 veröffentlicht"
-  },
-  "sternenguertel-ap25": {
-   "ap": "AP25",
-   "datum": "2026-12-08",
-   "build": "60113b39d5",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/sternenorbit",
-    "commit": "5746901",
-    "_hinweis": "Originalstand 05d58f3 war nie hochgeladen; aus diesem Build wiederhergestellt und als 5746901 gesichert (OR-1)"
-   },
-   "schutz": "referenz",
-   "titel": "Sternengürtel-Zugang am Weltbaum – funktional abgenommen",
-   "pruefung": "vor dem 09.12.2026 veröffentlicht"
-  },
-  "sternenguertel-ap25-sicherung": {
-   "ap": "AP25",
-   "datum": "2026-12-08",
-   "build": "06bbc91ba7",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/sternenorbit",
-    "commit": "5746901"
-   },
-   "schutz": "",
-   "titel": "Prüfbuild der Sicherung des Sternengürtel-Zugangs",
-   "pruefung": "vor dem 09.12.2026 veröffentlicht"
-  },
-  "sternenorbit-ap21": {
-   "ap": "AP21",
-   "datum": "2026-12-04",
-   "build": "691ee71e4b",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/sternenorbit",
-    "commit": "4b84461"
-   },
-   "schutz": "",
-   "titel": "AP21 Sternenportal Fassung 3 (Vergleich vor der Qualitätsrunde)",
-   "pruefung": "vor dem 09.12.2026 veröffentlicht"
-  }
- },
- "archiviert": [
-  {
-   "ap": "AP22",
-   "datum": "2026-12-08",
-   "build": "47435df1cd",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/ausweichmodus",
-    "commit": "c53f983"
-   },
-   "schutz": "",
-   "titel": "AP22 Ausweichmodus, Grauprobe 3",
-   "pruefung": "vor dem 09.12.2026 veröffentlicht",
-   "ordner": "ausweichmodus-grau-3",
-   "archiviert": "2026-12-09",
-   "archiv_commit": "cf15ba0c8d14678fc7307c5bfadbef7741a29395",
-   "ersetzt_durch": "ausweichmodus-ap22-praxistest-2",
-   "grund": "älter, gleiches Arbeitspaket"
-  },
-  {
-   "ap": "AP22",
-   "datum": "2026-12-09T11:30",
-   "build": "c36832b3a6",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/ausweichmodus",
-    "commit": "e95f605"
-   },
-   "schutz": "",
-   "titel": "AP22 Ausweichmodus, iPhone-Praxistest 1 (Arena Zwischenstand 3)",
-   "pruefung": "Exportprüfung Profil ausweichmodus bestanden, Browserstart bestanden",
-   "ordner": "ausweichmodus-ap22-praxistest",
-   "archiviert": "2026-12-09",
-   "archiv_commit": "709d10ab8dd7e29ce1a54172610d8c68fdbbe0ce",
-   "ersetzt_durch": "ausweichmodus-ap22-vergleichstest",
-   "grund": "älter, gleiches Arbeitspaket"
-  },
-  {
-   "ap": "AP22",
-   "datum": "2026-12-09T14:00",
-   "build": "5fed7456df",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/ausweichmodus",
-    "commit": "1b9b6a3"
-   },
-   "schutz": "",
-   "titel": "AP22 Ausweichmodus, iPhone-Praxistest 2 (Kugelphysik wie im Duell, physische Käfer)",
-   "pruefung": "Exportprüfung Profil ausweichmodus bestanden (Build 81f1c48696, gleicher Quellstand); Testbuild im Browser gestartet, Startprüfung bestanden; Projektprüfung 750/750",
-   "ordner": "ausweichmodus-ap22-praxistest-2",
-   "archiviert": "2026-12-09",
-   "archiv_commit": "967bcfe5219086e764b20d65bf40bd520f9f112d",
-   "eingestellt": "Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30",
-   "grund": "Arbeitspaket eingestellt"
-  },
-  {
-   "ap": "AP22",
-   "datum": "2026-12-09T15:30",
-   "build": "f959838ad3",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/ausweichmodus",
-    "commit": "b117dfc"
-   },
-   "schutz": "",
-   "titel": "AP22 Ausweichmodus, Arena-Vergleichstest (Weltbaum-Arena und echte Duellarenen)",
-   "pruefung": "Exportprüfung Profil ausweichmodus bestanden (Build 2691301fdf, gleicher Quellstand); Testbuild im Browser gestartet, Startprüfung bestanden; Projektprüfung 751/751",
-   "ordner": "ausweichmodus-ap22-vergleichstest",
-   "archiviert": "2026-12-09",
-   "archiv_commit": "d4367e228c2b7a31cbd67d2badc15bb8472cd6ec",
-   "eingestellt": "Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30",
-   "grund": "Arbeitspaket eingestellt"
-  }
- ]
+  "archiviert": [
+    {
+      "ap": "AP22",
+      "datum": "2026-12-08",
+      "build": "47435df1cd",
+      "quelle": {
+        "repo": "Eddyeasy88/Mobmobbs",
+        "zweig": "prototyp/ausweichmodus",
+        "commit": "c53f983"
+      },
+      "schutz": "",
+      "titel": "AP22 Ausweichmodus, Grauprobe 3",
+      "pruefung": "vor dem 09.12.2026 veröffentlicht",
+      "ordner": "ausweichmodus-grau-3",
+      "archiviert": "2026-12-09",
+      "archiv_commit": "cf15ba0c8d14678fc7307c5bfadbef7741a29395",
+      "ersetzt_durch": "ausweichmodus-ap22-praxistest-2",
+      "grund": "älter, gleiches Arbeitspaket"
+    },
+    {
+      "ap": "AP22",
+      "datum": "2026-12-09T11:30",
+      "build": "c36832b3a6",
+      "quelle": {
+        "repo": "Eddyeasy88/Mobmobbs",
+        "zweig": "prototyp/ausweichmodus",
+        "commit": "e95f605"
+      },
+      "schutz": "",
+      "titel": "AP22 Ausweichmodus, iPhone-Praxistest 1 (Arena Zwischenstand 3)",
+      "pruefung": "Exportprüfung Profil ausweichmodus bestanden, Browserstart bestanden",
+      "ordner": "ausweichmodus-ap22-praxistest",
+      "archiviert": "2026-12-09",
+      "archiv_commit": "709d10ab8dd7e29ce1a54172610d8c68fdbbe0ce",
+      "ersetzt_durch": "ausweichmodus-ap22-vergleichstest",
+      "grund": "älter, gleiches Arbeitspaket"
+    },
+    {
+      "ap": "AP22",
+      "datum": "2026-12-09T14:00",
+      "build": "5fed7456df",
+      "quelle": {
+        "repo": "Eddyeasy88/Mobmobbs",
+        "zweig": "prototyp/ausweichmodus",
+        "commit": "1b9b6a3"
+      },
+      "schutz": "",
+      "titel": "AP22 Ausweichmodus, iPhone-Praxistest 2 (Kugelphysik wie im Duell, physische Käfer)",
+      "pruefung": "Exportprüfung Profil ausweichmodus bestanden (Build 81f1c48696, gleicher Quellstand); Testbuild im Browser gestartet, Startprüfung bestanden; Projektprüfung 750/750",
+      "ordner": "ausweichmodus-ap22-praxistest-2",
+      "archiviert": "2026-12-09",
+      "archiv_commit": "967bcfe5219086e764b20d65bf40bd520f9f112d",
+      "eingestellt": "Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30",
+      "grund": "Arbeitspaket eingestellt"
+    },
+    {
+      "ap": "AP22",
+      "datum": "2026-12-09T15:30",
+      "build": "f959838ad3",
+      "quelle": {
+        "repo": "Eddyeasy88/Mobmobbs",
+        "zweig": "prototyp/ausweichmodus",
+        "commit": "b117dfc"
+      },
+      "schutz": "",
+      "titel": "AP22 Ausweichmodus, Arena-Vergleichstest (Weltbaum-Arena und echte Duellarenen)",
+      "pruefung": "Exportprüfung Profil ausweichmodus bestanden (Build 2691301fdf, gleicher Quellstand); Testbuild im Browser gestartet, Startprüfung bestanden; Projektprüfung 751/751",
+      "ordner": "ausweichmodus-ap22-vergleichstest",
+      "archiviert": "2026-12-09",
+      "archiv_commit": "d4367e228c2b7a31cbd67d2badc15bb8472cd6ec",
+      "eingestellt": "Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30",
+      "grund": "Arbeitspaket eingestellt"
+    }
+  ]
 }
