@@ -83,16 +83,16 @@
   },
   "f1-geraetetest": {
    "ap": "F1",
-   "datum": "2026-12-11T17:15",
-   "build": "7b08ebb02e",
+   "datum": "2026-12-11T18:55",
+   "build": "41f67eee53",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "b08ca40"
+    "commit": "ffcf925"
    },
    "schutz": "",
-   "titel": "F1 Geräte-Praxistest nach HUD-Korrektur R10 (Einstellungen → Praxistest)",
-   "pruefung": "Projektprüfung 763/763; Zeichen-Wächter 0 Zunahmen; HUD-Bildvergleich pixelgleich; Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter); Ausfallnachweis kopflos 18/18 und Browser 18/18 (Chrome im iPhone-Format, kein echtes iOS-Safari; mit inhaltsgleichem Vorab-Build 540bfc81a9); R8-Trennung nachgewiesen; Browserstart lokal bestanden: Start und Neuladen"
+   "titel": "F1 Geräte-Praxistest nach vollständiger HUD-Umsetzung R10 (Einstellungen → Praxistest)",
+   "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen (Z1–Z4); HUD-Bildvergleich gleich bis auf 4 Bildpunkte am Lichtpunkt (akzeptiert); Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter); Ausfallnachweis kopflos 18/18 und Browser 18/18 (Chrome im iPhone-Format, kein echtes iOS-Safari); R8-Trennung nachgewiesen; Browserstart lokal bestanden: Start und Neuladen; WASM-Speicher reserviert 239 MB (tatsächlicher Mehrbedarf ≈ 0,3 MB)"
   }
  },
  "archiviert": [
@@ -239,6 +239,24 @@
    "archiv_commit": "117dc5a2d258d25756138058ce9d2fcf59781065",
    "ersetzt_durch": "f1-geraetetest (Build 7b08ebb02e)",
    "grund": "Inhalt ersetzt, Freigabe 11.12.2026 17:10; Vergleichsgrundlage vor der HUD-Korrektur R10"
+  },
+  {
+   "ap": "F1",
+   "datum": "2026-12-11T17:15",
+   "build": "7b08ebb02e",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "b08ca40"
+   },
+   "schutz": "",
+   "titel": "F1 Geräte-Praxistest nach HUD-Korrektur R10 (Einstellungen → Praxistest)",
+   "pruefung": "Projektprüfung 763/763; Zeichen-Wächter 0 Zunahmen; HUD-Bildvergleich pixelgleich; Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter); Ausfallnachweis kopflos 18/18 und Browser 18/18 (Chrome im iPhone-Format, kein echtes iOS-Safari; mit inhaltsgleichem Vorab-Build 540bfc81a9); R8-Trennung nachgewiesen; Browserstart lokal bestanden: Start und Neuladen",
+   "ordner": "f1-geraetetest-7b08ebb02e",
+   "archiviert": "2026-12-11",
+   "archiv_commit": "488816e421a018a84c6d0681f930b7511ab0842a",
+   "ersetzt_durch": "f1-geraetetest (Build 41f67eee53)",
+   "grund": "Inhalt ersetzt, Freigabe 11.12.2026 18:49; Vergleichsstand bisherige R10-Korrektur"
   }
  ]
 }

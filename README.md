@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Archiviert am 2026-12-11: `f1-geraetetest/` mit Build `7b08ebb02e` (F1, Quellstand `entwicklung/ap21-basis` `b08ca40`) im Archivzweig als `f1-geraetetest-7b08ebb02e/` (Archiv-Commit `488816e`) – Inhalt ersetzt durch Build `41f67eee53` (Freigabe 11.12.2026 18:49).
 - Archiviert am 2026-12-11: `f1-geraetetest/` mit Build `08a4f5923e` (F1, Quellstand `entwicklung/ap21-basis` `50915cf`) im Archivzweig als `f1-geraetetest-08a4f5923e/` (Archiv-Commit `117dc5a`) – Inhalt ersetzt durch Build `7b08ebb02e` (Freigabe 11.12.2026 17:10).
 - Archiviert am 2026-12-11: `f1-geraetetest/` mit Build `919ac8cee4` (F1, Quellstand `entwicklung/ap21-basis` `f6bccea`) im Archivzweig als `f1-geraetetest-919ac8cee4/` (Archiv-Commit `14c1485`) – Inhalt ersetzt durch Build `08a4f5923e` (Freigabe 11.12.2026 14:20).
 - Archiviert am 2026-12-11: `f1-geraetetest/` mit Build `2c84a1f069` (F1, Quellstand `entwicklung/ap21-basis` `a456b11`, Archiv-Commit `c0988e0`) – Inhalt des Ordners ersetzt durch Build `919ac8cee4` (Freigabe 11.12.2026 12:28).
@@ -87,17 +88,18 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
-### Aktueller Entwicklungsstand – F1 Geräte-Praxistest nach HUD-Korrektur R10 (11.12.2026)
+### Aktueller Entwicklungsstand – F1 Geräte-Praxistest nach vollständiger HUD-Umsetzung R10 (11.12.2026)
 
-Ordner `f1-geraetetest/` (Build `7b08ebb02e`, Zweig `entwicklung/ap21-basis` `b08ca40`, HUD-Anzeigen nach Regel R10
-überarbeitet, Optik unverändert): Hauptspiel mit dem
+Ordner `f1-geraetetest/` (Build `41f67eee53`, Zweig `entwicklung/ap21-basis` `ffcf925`, HUD-Anzeigen vollständig nach
+Regel R10 in Zeichenebenen, Optik unverändert bis auf 4 Bildpunkte am Lichtpunkt): Hauptspiel mit dem
 automatischen Geräte-Praxistest im Einstellungsmenü (Abschnitt „Praxistest“, nur in dieser Testversion): Schnelltest,
 vollständiger Test, nur Langzeit (mit „Hauptfeld lang“, 20 Minuten) und Einzelner Abschnitt (bis zum Teilschritt); Fortsetzen nach Absturz, Absturzschleifen
 werden übersprungen (nicht vollständig geprüft); Puls- und Messpunkte mit WebGL-Zählern; Protokoll jederzeit, auch ohne
 Spielstart über das Fehlerprotokoll („!“). Eigener Spielstand `user://mobbmobs2/f1_geraetetest.json` (Start aus
 `data/testdaten/f1_praxistest_v4.json`); der Test selbst läuft auf einem isolierten Prüfspielstand. Laufprotokolle der
 Vorversion bleiben lesbar und teilbar (gleicher Speicherort), werden aber nicht fortgesetzt. Vorversionen Build `2c84a1f069`,
-`919ac8cee4` und `08a4f5923e` (Vergleichsgrundlage vor der HUD-Korrektur) im Zweig `archiv`. Bericht: `design/f1_fortsetzung_bericht.md` (Abschnitte 8–10) im privaten Repository.
+`919ac8cee4`, `08a4f5923e` (vor der HUD-Korrektur) und `7b08ebb02e` (bisherige Korrektur) im Zweig `archiv`. Bericht:
+`design/f1_fortsetzung_bericht.md` (Abschnitte 8–11) im privaten Repository.
 Link: https://eddyeasy88.github.io/mobmobbs-play/f1-geraetetest/
 
 ### Aktueller Entwicklungsstand – AP20 Embleme, Testversion zur praktischen Abnahme (03.12.2026)
