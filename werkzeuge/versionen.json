@@ -83,16 +83,16 @@
   },
   "f1-geraetetest": {
    "ap": "F1",
-   "datum": "2026-12-11T14:25",
-   "build": "08a4f5923e",
+   "datum": "2026-12-11T17:15",
+   "build": "7b08ebb02e",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "50915cf"
+    "commit": "b08ca40"
    },
    "schutz": "",
-   "titel": "F1 Geräte-Praxistest mit Absturzdiagnose und „Hauptfeld lang“ (Einstellungen → Praxistest)",
-   "pruefung": "Projektprüfung 760/760; Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter); Ausfallnachweis kopflos 18/18 und Browser 18/18 (Chrome im iPhone-Format, kein echtes iOS-Safari); R8-Trennung nachgewiesen; Browserstart lokal bestanden: Start und Neuladen"
+   "titel": "F1 Geräte-Praxistest nach HUD-Korrektur R10 (Einstellungen → Praxistest)",
+   "pruefung": "Projektprüfung 763/763; Zeichen-Wächter 0 Zunahmen; HUD-Bildvergleich pixelgleich; Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter); Ausfallnachweis kopflos 18/18 und Browser 18/18 (Chrome im iPhone-Format, kein echtes iOS-Safari; mit inhaltsgleichem Vorab-Build 540bfc81a9); R8-Trennung nachgewiesen; Browserstart lokal bestanden: Start und Neuladen"
   }
  },
  "archiviert": [
@@ -221,6 +221,24 @@
    "archiv_commit": "14c148520e876a61d7e307aca62d045ab8182aea",
    "ersetzt_durch": "f1-geraetetest (Build 08a4f5923e)",
    "grund": "Inhalt ersetzt, Freigabe 11.12.2026 14:20"
+  },
+  {
+   "ap": "F1",
+   "datum": "2026-12-11T14:25",
+   "build": "08a4f5923e",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "50915cf"
+   },
+   "schutz": "",
+   "titel": "F1 Geräte-Praxistest mit Absturzdiagnose und „Hauptfeld lang“ (Einstellungen → Praxistest)",
+   "pruefung": "Projektprüfung 760/760; Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter); Ausfallnachweis kopflos 18/18 und Browser 18/18 (Chrome im iPhone-Format, kein echtes iOS-Safari); R8-Trennung nachgewiesen; Browserstart lokal bestanden: Start und Neuladen",
+   "ordner": "f1-geraetetest-08a4f5923e",
+   "archiviert": "2026-12-11",
+   "archiv_commit": "117dc5a2d258d25756138058ce9d2fcf59781065",
+   "ersetzt_durch": "f1-geraetetest (Build 7b08ebb02e)",
+   "grund": "Inhalt ersetzt, Freigabe 11.12.2026 17:10; Vergleichsgrundlage vor der HUD-Korrektur R10"
   }
  ]
 }
