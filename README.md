@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Archiviert am 2026-12-11: `f1-geraetetest/` mit Build `919ac8cee4` (F1, Quellstand `entwicklung/ap21-basis` `f6bccea`) im Archivzweig als `f1-geraetetest-919ac8cee4/` (Archiv-Commit `14c1485`) – Inhalt ersetzt durch Build `08a4f5923e` (Freigabe 11.12.2026 14:20).
 - Archiviert am 2026-12-11: `f1-geraetetest/` mit Build `2c84a1f069` (F1, Quellstand `entwicklung/ap21-basis` `a456b11`, Archiv-Commit `c0988e0`) – Inhalt des Ordners ersetzt durch Build `919ac8cee4` (Freigabe 11.12.2026 12:28).
 - Automatisch archiviert am 2026-12-11: `f1-praxistest/` (Build `e9f1124e7f`, F1, Quellstand `entwicklung/ap21-basis` `97f0853`) – ersetzt durch `f1-geraetetest/` (älter, gleiches Arbeitspaket).
 - Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-vergleichstest/` (Build `f959838ad3`, AP22, Quellstand `prototyp/ausweichmodus` `b117dfc`) – AP22 eingestellt (Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30); Inhalt: Arena-Vergleichstest Weltbaum-Arena / echte Duellarenen über den Testschalter.
@@ -87,14 +88,14 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ### Aktueller Entwicklungsstand – F1 Geräte-Praxistest mit Absturzdiagnose (11.12.2026)
 
-Ordner `f1-geraetetest/` (Build `919ac8cee4`, Zweig `entwicklung/ap21-basis` `f6bccea`): Hauptspiel mit dem
+Ordner `f1-geraetetest/` (Build `08a4f5923e`, Zweig `entwicklung/ap21-basis` `50915cf`): Hauptspiel mit dem
 automatischen Geräte-Praxistest im Einstellungsmenü (Abschnitt „Praxistest“, nur in dieser Testversion): Schnelltest,
-vollständiger Test, nur Langzeit und Einzelner Abschnitt (bis zum Teilschritt); Fortsetzen nach Absturz, Absturzschleifen
+vollständiger Test, nur Langzeit (mit „Hauptfeld lang“, 20 Minuten) und Einzelner Abschnitt (bis zum Teilschritt); Fortsetzen nach Absturz, Absturzschleifen
 werden übersprungen (nicht vollständig geprüft); Puls- und Messpunkte mit WebGL-Zählern; Protokoll jederzeit, auch ohne
 Spielstart über das Fehlerprotokoll („!“). Eigener Spielstand `user://mobbmobs2/f1_geraetetest.json` (Start aus
 `data/testdaten/f1_praxistest_v4.json`); der Test selbst läuft auf einem isolierten Prüfspielstand. Laufprotokolle der
-Vorversion bleiben lesbar und teilbar (gleicher Speicherort), werden aber nicht fortgesetzt. Vorversion Build `2c84a1f069`
-im Zweig `archiv`. Bericht: `design/f1_fortsetzung_bericht.md` (Abschnitt 8) im privaten Repository.
+Vorversion bleiben lesbar und teilbar (gleicher Speicherort), werden aber nicht fortgesetzt. Vorversionen Build `2c84a1f069`
+und `919ac8cee4` im Zweig `archiv`. Bericht: `design/f1_fortsetzung_bericht.md` (Abschnitte 8 und 9) im privaten Repository.
 Link: https://eddyeasy88.github.io/mobmobbs-play/f1-geraetetest/
 
 ### Aktueller Entwicklungsstand – AP20 Embleme, Testversion zur praktischen Abnahme (03.12.2026)

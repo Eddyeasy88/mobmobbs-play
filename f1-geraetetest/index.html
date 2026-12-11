@@ -13,8 +13,8 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
 /* ---------------- Ladebildschirm Mobbmobs 2 (L-1): Cover statt Platzhaltergrafik ---------------- */
 #loader { position: fixed; inset: 0; z-index: 10; overflow: hidden; font-family: "Nunito", system-ui, -apple-system, sans-serif; background: #0b0e26; transition: opacity .7s ease }
 #loader.done { opacity: 0; pointer-events: none }
-#cover { position: absolute; inset: -2%; background: #0b0e26 url("cover_hoch.jpg?v=919ac8cee4") 50% 62% / cover no-repeat; animation: drift 26s ease-in-out infinite alternate; transform-origin: 50% 70% }
-@media (min-aspect-ratio: 4/5) { #cover { background-image: url("cover_quer.jpg?v=919ac8cee4"); background-position: 50% 72% } }
+#cover { position: absolute; inset: -2%; background: #0b0e26 url("cover_hoch.jpg?v=08a4f5923e") 50% 62% / cover no-repeat; animation: drift 26s ease-in-out infinite alternate; transform-origin: 50% 70% }
+@media (min-aspect-ratio: 4/5) { #cover { background-image: url("cover_quer.jpg?v=08a4f5923e"); background-position: 50% 72% } }
 @keyframes drift { from { transform: scale(1.0) } to { transform: scale(1.045) translateY(-0.6%) } }
 #sky { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(8,8,24,.78) 0%, rgba(8,8,24,.35) 9%, rgba(8,8,24,0) 16%) }
 .mote { position: absolute; border-radius: 50%; background: radial-gradient(circle, #fffbe0 0%, rgba(255,240,170,.55) 35%, rgba(255,240,170,0) 70%); animation: float linear infinite; mix-blend-mode: screen }
@@ -47,7 +47,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
   </div>
 </div>
 <script>
-(function () { var B = '919ac8cee4'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+(function () { var B = '08a4f5923e'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
   if (!j || !j.build || j.build === B) return;
   var u = new URL(location.href); if (u.searchParams.get('v') === j.build) return;
   u.searchParams.set('v', j.build); location.replace(u.toString());
@@ -167,7 +167,7 @@ if (typeof module !== 'undefined') module.exports = { m2TaktMaker: m2TaktMaker }
         // ?v=<Build>: jede Veröffentlichung hat eigene Adressen, damit Safari nie alte (oder halb geladene)
         // Spieldateien aus dem Zwischenspeicher mit einer neuen Seite mischt.
         startLog('Lade ' + map[k][0]);
-        return realFetch(map[k][0] + '?v=919ac8cee4', { cache: 'no-cache' }).then(function (r) {
+        return realFetch(map[k][0] + '?v=08a4f5923e', { cache: 'no-cache' }).then(function (r) {
           if (!r.ok) throw new Error('Datei fehlt: ' + map[k][0] + ' (HTTP ' + r.status + ')');
           return new Response(r.body.pipeThrough(new DecompressionStream('gzip')), { status: 200, headers: { 'Content-Type': map[k][1] } });
         });
@@ -275,10 +275,10 @@ window.showStartProblem = function (title, text) {
 // Spielzustand blockiert ist.
 (function () {
   'use strict';
-  var BUILD = '919ac8cee4';
+  var BUILD = '08a4f5923e';
   window.__M2_BUILD = BUILD;
   var FORMAT = 'm2-fehlerbericht/1', VERSION = 'diag-3', KEY = 'm2diag.v1';
-  var MAX_EVENTS = 300, VERLAUF = 40, MAX_BEFUNDE = 60, START_SCHWELLE_MS = 25000, LEBENSZEICHEN_MS = 8000, HAENGT_MS = 20000;
+  var MAX_EVENTS = 300, VERLAUF = 40, MAX_BEFUNDE = 60, MAX_MESSUNGEN = 60, START_SCHWELLE_MS = 25000, LEBENSZEICHEN_MS = 8000, HAENGT_MS = 20000;
   var T0 = Date.now();
   var ui = { update: function () {} };            // Bedienfeld (wird unten gebaut)
   var phase = 'Ladebildschirm', tLoaded = 0, tStarted = 0;
@@ -291,7 +291,7 @@ window.showStartProblem = function (title, text) {
   // Keine dauerhaften Verweise: Objektdaten stehen in einer WeakMap, die gebundenen Objekte werden nur im Augenblick des
   // Hochladens über getParameter erfragt. Zeichenaufrufe und Bindungen werden nicht umhüllt (Aufwand: nur Anlegen,
   // Freigeben, Hochladen). Höchstwerte seit dem letzten Auslesen halten kurze Spitzen fest.
-  var gl = { erfasst: {}, angelegt: 0, freigegeben: 0, bytes: { textur: 0, puffer: 0, renderpuffer: 0 }, max: {}, aufrufe: 0, kosten_ms: 0, aktiv: false };
+  var gl = { neu: {}, erfasst: {}, angelegt: 0, freigegeben: 0, bytes: { textur: 0, puffer: 0, renderpuffer: 0 }, max: {}, aufrufe: 0, kosten_ms: 0, aktiv: false };
   (function () {
     var meta = typeof WeakMap === 'function' ? new WeakMap() : null;
     if (!meta) return;
@@ -315,7 +315,7 @@ window.showStartProblem = function (title, text) {
         var an = proto['create' + n], ab = proto['delete' + n], art = ARTEN[n];
         if (typeof an === 'function') proto['create' + n] = function () {
           var o = an.apply(this, arguments), a = performance.now();
-          if (o) { gl.erfasst[art] = (gl.erfasst[art] || 0) + 1; gl.angelegt++; meta.set(o, { art: art === 'texturen' ? 'textur' : art === 'puffer' ? 'puffer' : art === 'renderpuffer' ? 'renderpuffer' : art, bytes: 0, lebt: true }); spitze(); }
+          if (o) { gl.erfasst[art] = (gl.erfasst[art] || 0) + 1; gl.angelegt++; gl.neu[art] = (gl.neu[art] || 0) + 1; meta.set(o, { art: art === 'texturen' ? 'textur' : art === 'puffer' ? 'puffer' : art === 'renderpuffer' ? 'renderpuffer' : art, bytes: 0, lebt: true }); spitze(); }
           gl.aufrufe++; gl.kosten_ms += performance.now() - a; return o;
         };
         if (typeof ab === 'function') proto['delete' + n] = function (o) {
@@ -324,6 +324,13 @@ window.showStartProblem = function (title, text) {
           gl.aufrufe++; gl.kosten_ms += performance.now() - a; return ab.apply(this, arguments);
         };
       });
+      // Sync-Objekte entstehen über fenceSync (kein createSync)
+      var fs = proto.fenceSync;
+      if (typeof fs === 'function') proto.fenceSync = function () {
+        var o = fs.apply(this, arguments), a = performance.now();
+        if (o) { gl.erfasst.sync = (gl.erfasst.sync || 0) + 1; gl.angelegt++; gl.neu.sync = (gl.neu.sync || 0) + 1; meta.set(o, { art: 'sync', bytes: 0, lebt: true }); }
+        gl.aufrufe++; gl.kosten_ms += performance.now() - a; return o;
+      };
       function upload(name, rechne) {
         var f = proto[name]; if (typeof f !== 'function') return;
         proto[name] = function () {
@@ -370,6 +377,8 @@ window.showStartProblem = function (title, text) {
       gl_texturen_max: Math.max(gl.max.texturen || 0, gl.erfasst.texturen || 0), gl_textur_max_mb_geschaetzt: mb(Math.max(gl.max.textur_bytes || 0, gl.bytes.textur)),
       gl_puffer_max_mb_geschaetzt: mb(Math.max(gl.max.puffer_bytes || 0, gl.bytes.puffer)),
       gl_messaufrufe: gl.aufrufe, gl_messkosten_ms: Math.round(gl.kosten_ms * 10) / 10 };
+    // Durchsatz je Objektart (angelegt seit dem Seitenstart; Differenz zweier Punkte = Durchsatz)
+    for (var a in gl.neu) r['gl_neu_' + a] = gl.neu[a];
     if (zuruecksetzen) gl.max = {};
     return r;
   };
@@ -521,7 +530,13 @@ window.showStartProblem = function (title, text) {
         bald(); ui.update(); return a;
       }
     }
-    if (!istMessung(b) && fehlerZahl(cur) >= MAX_BEFUNDE) return null;   // Messungen begrenzt das Spiel selbst (höchstens 30)
+    if (!istMessung(b) && fehlerZahl(cur) >= MAX_BEFUNDE) return null;
+    if (istMessung(b)) {   // Messungen rollierend (F1 11.12.): die jüngsten bleiben, Umfang begrenzt (wie im Spiel)
+      var mz = cur.befunde.length - fehlerZahl(cur);
+      for (var j = 0; j < cur.befunde.length && mz >= MAX_MESSUNGEN; ) {
+        if (istMessung(cur.befunde[j])) { cur.befunde.splice(j, 1); mz--; cur.verdraengt = (cur.verdraengt || 0) + 1; } else j++;
+      }
+    }
     cur.befunde.push(b);
     if (!ausSpiel) ev('BEFUND ' + b.schweregrad + ': ' + b.titel);   // Befunde des Spiels hat es selbst schon vermerkt
     speichern(); ui.update();
@@ -733,7 +748,8 @@ window.showStartProblem = function (title, text) {
     var g = s.state || {};
     var h = ['Fehlerprotokoll ' + VERSION + ': Browser ' + cost.toFixed(0) + ' ms gesamt'];
     if (g.frames) h.push('Fehlerprotokoll im Spiel: ' + (g.usec / Math.max(1, g.frames)).toFixed(1) + ' µs je Bild, höchstens ' + (g.max_usec / 1000).toFixed(1) + ' ms');
-    if (s.befunde.length > fehlerZahl(s)) h.push((s.befunde.length - fehlerZahl(s)) + ' Messungen (Bildraten-Statistik und Messwerte; keine Fehler, nicht in der Befundzahl)');
+    if (s.befunde.length > fehlerZahl(s)) h.push((s.befunde.length - fehlerZahl(s)) + ' Messungen (Bildraten-Statistik und Messwerte; keine Fehler, nicht in der Befundzahl)'
+      + (s.verdraengt ? ', ' + s.verdraengt + ' ältere verdrängt (rollierend, höchstens ' + MAX_MESSUNGEN + ')' : ''));
     if (s !== cur && !s.closed) h.push('Sitzung endete ohne Abmeldung (Absturz, Neuladen oder vom System beendet)');
     if (s.speicher && s.speicher.max_mb > 0) {
       var b = s.speicher.bereiche || {}, teile = [];
@@ -931,11 +947,31 @@ window.showStartProblem = function (title, text) {
   // halten (Wake Lock), Unterbrechungen (Seite im Hintergrund) und Teilen mit einem Knopf.
   var PX = 'm2praxis:';
   var wake = null, wachWunsch = false, unterbr = [], hiddenSeit = 0;
-  function wachAnfordern() {
-    if (!wachWunsch || !navigator.wakeLock || document.hidden) return;
-    navigator.wakeLock.request('screen').then(function (w) { wake = w; w.addEventListener('release', function () { wake = null; }); },
-      function (e) { unterbr.push({ zeit: iso(Date.now()), grund: 'Bildschirm wach halten abgelehnt: ' + (e && e.name || '?') }); });
+  // Safari verlangt für das Wachhalten eine Berührung des Nutzers (F1 11.12.: Start über die Adresse wurde abgelehnt).
+  // Abgelehnt → Hinweisknopf „Bildschirm wach halten“; der nächste Tipp (Knopf oder irgendwo) holt die Anfrage nach.
+  var wachMeldung = false;
+  function wachAnfordern(ausTipp) {
+    if (!wachWunsch || !navigator.wakeLock || document.hidden || wake) return;
+    navigator.wakeLock.request('screen').then(function (w) {
+      wake = w; wachKnopf(false); w.addEventListener('release', function () { wake = null; });
+    }, function (e) {
+      if (!wachMeldung || ausTipp) unterbr.push({ zeit: iso(Date.now()), grund: 'Bildschirm wach halten abgelehnt: ' + (e && e.name || '?') + (ausTipp ? ' (nach Tipp)' : ' – wartet auf einen Tipp') });
+      wachMeldung = true;
+      if (e && e.name === 'NotAllowedError') wachKnopf(true);
+    });
   }
+  function wachKnopf(zeigen) {
+    var k = document.getElementById('m2px-wach');
+    if (!zeigen) { if (k) k.remove(); return; }
+    if (k) return;
+    k = document.createElement('button'); k.id = 'm2px-wach'; k.type = 'button';
+    k.textContent = 'Praxistest: hier tippen, damit der Bildschirm wach bleibt';
+    k.style.cssText = 'position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99998;font-size:16px;padding:12px 16px;border-radius:12px;border:0;background:#2a1f4a;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)';
+    k.addEventListener('click', function (ev) { ev.stopPropagation(); wachAnfordern(true); });
+    document.body.appendChild(k);
+  }
+  // jeder Tipp ist eine Nutzerberührung: ausstehende Anfrage nachholen (ändert am Spiel nichts)
+  document.addEventListener('pointerup', function () { if (wachWunsch && !wake && wachMeldung) wachAnfordern(true); }, true);
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) hiddenSeit = Date.now();
     else {
@@ -1122,7 +1158,7 @@ window.showStartProblem = function (title, text) {
         cb(notfallText(id, abgleichen(q, id), datei !== null));
       });
     },
-    wachhalten: function (an) { wachWunsch = !!an; if (an) wachAnfordern(); else if (wake) { wake.release(); wake = null; } return !!navigator.wakeLock; },
+    wachhalten: function (an) { wachWunsch = !!an; if (an) wachAnfordern(); else { wachKnopf(false); if (wake) { wake.release(); wake = null; } } return !!navigator.wakeLock; },
     wach: function () { return !!wake; },
     unterbrechungen: function () { var u = unterbr; unterbr = []; return JSON.stringify(u); },
     // Ein Knopf: Teilen (Datei mit Text), sonst Kopieren, sonst Datei. Lehnt Safari das Teilen ab, weil der Tipp im
@@ -1146,10 +1182,10 @@ window.showStartProblem = function (title, text) {
   };
 })();
 </script>
-<script src="tilt_bridge.js?v=919ac8cee4"></script>
-<script src="index.js?v=919ac8cee4"></script>
+<script src="tilt_bridge.js?v=08a4f5923e"></script>
+<script src="index.js?v=08a4f5923e"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":82131232,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":82137184,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const engine = new Engine(GODOT_CONFIG);
 // AP-13 (E-13.4) – nur im Testbuild (M2_SPEICHERANZEIGE=1): merkt sich die laufende Engine, damit die Speicheranzeige
 // im Spiel die Größe des WebAssembly-Speichers lesen kann. Dieser Speicher wächst nur, nie zurück – seine Größe ist
@@ -1213,7 +1249,7 @@ if (missing.length) {
       showStartProblem(mobbText('web.start_lange.titel'), mobbText('web.start_lange.text'));
     }
   }, 1000);
-  startLog('Build 919ac8cee4');
+  startLog('Build 08a4f5923e');
   engine.startGame({
     onProgress: function (cur, total) {
       if (total > 0) {

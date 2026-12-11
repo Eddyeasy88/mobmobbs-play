@@ -83,16 +83,16 @@
   },
   "f1-geraetetest": {
    "ap": "F1",
-   "datum": "2026-12-11T12:45",
-   "build": "919ac8cee4",
+   "datum": "2026-12-11T14:25",
+   "build": "08a4f5923e",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "f6bccea"
+    "commit": "50915cf"
    },
    "schutz": "",
-   "titel": "F1 Geräte-Praxistest mit Absturzdiagnose (Einstellungen → Praxistest → Einzelner Abschnitt)",
-   "pruefung": "Projektprüfung 756/756; Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter); Ausfallnachweis kopflos 18/18 und Browser 17/17 (Chrome im iPhone-Format, kein echtes iOS-Safari); R8-Trennung nachgewiesen; Browserstart lokal bestanden: Start und Neuladen"
+   "titel": "F1 Geräte-Praxistest mit Absturzdiagnose und „Hauptfeld lang“ (Einstellungen → Praxistest)",
+   "pruefung": "Projektprüfung 760/760; Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter); Ausfallnachweis kopflos 18/18 und Browser 18/18 (Chrome im iPhone-Format, kein echtes iOS-Safari); R8-Trennung nachgewiesen; Browserstart lokal bestanden: Start und Neuladen"
   }
  },
  "archiviert": [
@@ -203,6 +203,24 @@
    "archiv_commit": "c0988e0624ff5554ff51fe6c85bcde4b08cdab1f",
    "ersetzt_durch": "f1-geraetetest (Build 919ac8cee4)",
    "grund": "Inhalt ersetzt, Freigabe 11.12.2026 12:28"
+  },
+  {
+   "ap": "F1",
+   "datum": "2026-12-11T12:45",
+   "build": "919ac8cee4",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "f6bccea"
+   },
+   "schutz": "",
+   "titel": "F1 Geräte-Praxistest mit Absturzdiagnose (Einstellungen → Praxistest → Einzelner Abschnitt)",
+   "pruefung": "Projektprüfung 756/756; Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter); Ausfallnachweis kopflos 18/18 und Browser 17/17 (Chrome im iPhone-Format, kein echtes iOS-Safari); R8-Trennung nachgewiesen; Browserstart lokal bestanden: Start und Neuladen",
+   "ordner": "f1-geraetetest-919ac8cee4",
+   "archiviert": "2026-12-11",
+   "archiv_commit": "14c148520e876a61d7e307aca62d045ab8182aea",
+   "ersetzt_durch": "f1-geraetetest (Build 08a4f5923e)",
+   "grund": "Inhalt ersetzt, Freigabe 11.12.2026 14:20"
   }
  ]
 }
