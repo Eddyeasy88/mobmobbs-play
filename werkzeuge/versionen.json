@@ -81,19 +81,6 @@
    "titel": "AP21 Sternenportal Fassung 3 (Vergleich vor der Qualitätsrunde)",
    "pruefung": "vor dem 09.12.2026 veröffentlicht"
   },
-  "f1-praxistest": {
-   "ap": "F1",
-   "datum": "2026-12-10T14:00",
-   "build": "e9f1124e7f",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ap21-basis",
-    "commit": "97f0853"
-   },
-   "schutz": "",
-   "titel": "F1 iPhone-Praxistest – Exemplare in allen Modi, Sternengürtel-Zugang, Speichermessung",
-   "pruefung": "Projektprüfung 740/0 und Referenzprüfung ohne neue Befunde (Mobmobbs 543dcbc, Code gleich 97f0853 außer Testspielstand); Web-Export Profil spiel ohne Fehler; Browserstart lokal bestanden (Chrome im iPhone-Format, kein echtes iOS-Safari): Start und Neuladen mit Testspielstand"
-  },
   "f1-geraetetest": {
    "ap": "F1",
    "datum": "2026-12-11T05:00",
@@ -180,6 +167,24 @@
    "archiv_commit": "d4367e228c2b7a31cbd67d2badc15bb8472cd6ec",
    "eingestellt": "Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30",
    "grund": "Arbeitspaket eingestellt"
+  },
+  {
+   "ap": "F1",
+   "datum": "2026-12-10T14:00",
+   "build": "e9f1124e7f",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "97f0853"
+   },
+   "schutz": "",
+   "titel": "F1 iPhone-Praxistest – Exemplare in allen Modi, Sternengürtel-Zugang, Speichermessung",
+   "pruefung": "Projektprüfung 740/0 und Referenzprüfung ohne neue Befunde (Mobmobbs 543dcbc, Code gleich 97f0853 außer Testspielstand); Web-Export Profil spiel ohne Fehler; Browserstart lokal bestanden (Chrome im iPhone-Format, kein echtes iOS-Safari): Start und Neuladen mit Testspielstand",
+   "ordner": "f1-praxistest",
+   "archiviert": "2026-12-11",
+   "archiv_commit": "156c3d5b06f3966cf05599334aa0b1ae6c911500",
+   "ersetzt_durch": "f1-geraetetest",
+   "grund": "älter, gleiches Arbeitspaket"
   }
  ]
 }

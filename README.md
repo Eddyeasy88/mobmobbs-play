@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-11: `f1-praxistest/` (Build `e9f1124e7f`, F1, Quellstand `entwicklung/ap21-basis` `97f0853`) – ersetzt durch `f1-geraetetest/` (älter, gleiches Arbeitspaket).
 - Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-vergleichstest/` (Build `f959838ad3`, AP22, Quellstand `prototyp/ausweichmodus` `b117dfc`) – AP22 eingestellt (Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30); Inhalt: Arena-Vergleichstest Weltbaum-Arena / echte Duellarenen über den Testschalter.
 - Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-praxistest-2/` (Build `5fed7456df`, AP22, Quellstand `prototyp/ausweichmodus` `1b9b6a3`) – AP22 eingestellt (Entwicklungsabbruch und Archivierung, Auftrag 09.12.2026 18:30); Inhalt: iPhone-Praxistest 2 (Bewegungsgefühl wie im Kugelduell, physische Käfer).
 - Automatisch archiviert am 2026-12-09: `ausweichmodus-ap22-praxistest/` (Build `c36832b3a6`, AP22, Quellstand `prototyp/ausweichmodus` `e95f605`) – ersetzt durch `ausweichmodus-ap22-vergleichstest/` (älter, gleiches Arbeitspaket); Inhalt: iPhone-Praxistest 1 auf der Weltbaum-Arena (Zwischenstand 3) mit Testschalter, Leistungsanzeige und Protokoll.
