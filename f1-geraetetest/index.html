@@ -13,8 +13,8 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
 /* ---------------- Ladebildschirm Mobbmobs 2 (L-1): Cover statt Platzhaltergrafik ---------------- */
 #loader { position: fixed; inset: 0; z-index: 10; overflow: hidden; font-family: "Nunito", system-ui, -apple-system, sans-serif; background: #0b0e26; transition: opacity .7s ease }
 #loader.done { opacity: 0; pointer-events: none }
-#cover { position: absolute; inset: -2%; background: #0b0e26 url("cover_hoch.jpg?v=2c84a1f069") 50% 62% / cover no-repeat; animation: drift 26s ease-in-out infinite alternate; transform-origin: 50% 70% }
-@media (min-aspect-ratio: 4/5) { #cover { background-image: url("cover_quer.jpg?v=2c84a1f069"); background-position: 50% 72% } }
+#cover { position: absolute; inset: -2%; background: #0b0e26 url("cover_hoch.jpg?v=919ac8cee4") 50% 62% / cover no-repeat; animation: drift 26s ease-in-out infinite alternate; transform-origin: 50% 70% }
+@media (min-aspect-ratio: 4/5) { #cover { background-image: url("cover_quer.jpg?v=919ac8cee4"); background-position: 50% 72% } }
 @keyframes drift { from { transform: scale(1.0) } to { transform: scale(1.045) translateY(-0.6%) } }
 #sky { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(8,8,24,.78) 0%, rgba(8,8,24,.35) 9%, rgba(8,8,24,0) 16%) }
 .mote { position: absolute; border-radius: 50%; background: radial-gradient(circle, #fffbe0 0%, rgba(255,240,170,.55) 35%, rgba(255,240,170,0) 70%); animation: float linear infinite; mix-blend-mode: screen }
@@ -47,7 +47,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
   </div>
 </div>
 <script>
-(function () { var B = '2c84a1f069'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+(function () { var B = '919ac8cee4'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
   if (!j || !j.build || j.build === B) return;
   var u = new URL(location.href); if (u.searchParams.get('v') === j.build) return;
   u.searchParams.set('v', j.build); location.replace(u.toString());
@@ -167,7 +167,7 @@ if (typeof module !== 'undefined') module.exports = { m2TaktMaker: m2TaktMaker }
         // ?v=<Build>: jede Veröffentlichung hat eigene Adressen, damit Safari nie alte (oder halb geladene)
         // Spieldateien aus dem Zwischenspeicher mit einer neuen Seite mischt.
         startLog('Lade ' + map[k][0]);
-        return realFetch(map[k][0] + '?v=2c84a1f069', { cache: 'no-cache' }).then(function (r) {
+        return realFetch(map[k][0] + '?v=919ac8cee4', { cache: 'no-cache' }).then(function (r) {
           if (!r.ok) throw new Error('Datei fehlt: ' + map[k][0] + ' (HTTP ' + r.status + ')');
           return new Response(r.body.pipeThrough(new DecompressionStream('gzip')), { status: 200, headers: { 'Content-Type': map[k][1] } });
         });
@@ -275,7 +275,7 @@ window.showStartProblem = function (title, text) {
 // Spielzustand blockiert ist.
 (function () {
   'use strict';
-  var BUILD = '2c84a1f069';
+  var BUILD = '919ac8cee4';
   window.__M2_BUILD = BUILD;
   var FORMAT = 'm2-fehlerbericht/1', VERSION = 'diag-3', KEY = 'm2diag.v1';
   var MAX_EVENTS = 300, VERLAUF = 40, MAX_BEFUNDE = 60, START_SCHWELLE_MS = 25000, LEBENSZEICHEN_MS = 8000, HAENGT_MS = 20000;
@@ -284,6 +284,95 @@ window.showStartProblem = function (title, text) {
   var phase = 'Ladebildschirm', tLoaded = 0, tStarted = 0;
   var cost = 0;                                   // eigene Rechenzeit in ms
   function timed(fn) { return function () { var a = performance.now(); try { return fn.apply(this, arguments); } finally { cost += performance.now() - a; } }; }
+
+  // ------------------------------------------------------------ F1: WebGL-Zähler (nur Testversion, nur Messung)
+  // Zählt die vom Spiel angelegten und freigegebenen WebGL-Objekte (erfasst) und schätzt den Speicherbedarf der
+  // Texturen, Puffer und Renderpuffer aus den Hochladeaufrufen (geschätzt: Format × Größe, Mip-Stufen pauschal 4/3).
+  // Keine dauerhaften Verweise: Objektdaten stehen in einer WeakMap, die gebundenen Objekte werden nur im Augenblick des
+  // Hochladens über getParameter erfragt. Zeichenaufrufe und Bindungen werden nicht umhüllt (Aufwand: nur Anlegen,
+  // Freigeben, Hochladen). Höchstwerte seit dem letzten Auslesen halten kurze Spitzen fest.
+  var gl = { erfasst: {}, angelegt: 0, freigegeben: 0, bytes: { textur: 0, puffer: 0, renderpuffer: 0 }, max: {}, aufrufe: 0, kosten_ms: 0, aktiv: false };
+  (function () {
+    var meta = typeof WeakMap === 'function' ? new WeakMap() : null;
+    if (!meta) return;
+    var ARTEN = { Texture: 'texturen', Buffer: 'puffer', Program: 'programme', Shader: 'shader', Framebuffer: 'framebuffer', Renderbuffer: 'renderpuffer', VertexArray: 'vertexarrays', Query: 'abfragen', Sampler: 'sampler', Sync: 'sync' };
+    var BPP = { 0x8058: 4, 0x8C43: 4, 0x1908: 4, 0x1907: 3, 0x8051: 3, 0x8229: 1, 0x822B: 2, 0x1909: 1, 0x190A: 2, 0x1906: 1, 0x881A: 8, 0x8814: 16, 0x822D: 2, 0x822F: 4, 0x822E: 4, 0x8230: 8,
+      0x8C3A: 4, 0x8C3D: 4, 0x8059: 4, 0x81A5: 2, 0x81A6: 3, 0x8CAC: 4, 0x88F0: 4, 0x8CAD: 8, 0x8D62: 2, 0x8056: 2, 0x8057: 2, 0x8D48: 1, 0x8815: 12, 0x881B: 6 };
+    function bpp(f) { return BPP[f] || 4; }
+    function spitze() { for (var k in gl.erfasst) gl.max[k] = Math.max(gl.max[k] || 0, gl.erfasst[k]); var b = gl.bytes; ['textur', 'puffer', 'renderpuffer'].forEach(function (k) { gl.max[k + '_bytes'] = Math.max(gl.max[k + '_bytes'] || 0, b[k]); }); }
+    function setzeBytes(o, art, n) { if (!o) return; var m = meta.get(o); if (!m) { m = { art: art, bytes: 0, lebt: true }; meta.set(o, m); } if (!m.lebt) return; gl.bytes[art] += n - m.bytes; m.bytes = n; }
+    function bindung(g, ziel, art) {
+      var q = art === 'textur' ? ({ 0x0DE1: 0x8069, 0x8513: 0x8514, 0x8C1A: 0x8C1D, 0x806F: 0x806A })[ziel] || (ziel >= 0x8515 && ziel <= 0x851A ? 0x8514 : 0)
+        : art === 'puffer' ? ({ 0x8892: 0x8894, 0x8893: 0x8895, 0x8A11: 0x8A28, 0x8F36: 0x8F36, 0x8F37: 0x8F37, 0x88EB: 0x88ED, 0x88EC: 0x88EF, 0x8C8E: 0x8C8F })[ziel] || 0
+        : 0x8CA7;
+      try { return q ? g.getParameter(q) : null; } catch (e) { return null; }
+    }
+    function huelle(proto) {
+      if (!proto || proto.__m2gl) return;
+      proto.__m2gl = true;
+      gl.aktiv = true;
+      Object.keys(ARTEN).forEach(function (n) {
+        var an = proto['create' + n], ab = proto['delete' + n], art = ARTEN[n];
+        if (typeof an === 'function') proto['create' + n] = function () {
+          var o = an.apply(this, arguments), a = performance.now();
+          if (o) { gl.erfasst[art] = (gl.erfasst[art] || 0) + 1; gl.angelegt++; meta.set(o, { art: art === 'texturen' ? 'textur' : art === 'puffer' ? 'puffer' : art === 'renderpuffer' ? 'renderpuffer' : art, bytes: 0, lebt: true }); spitze(); }
+          gl.aufrufe++; gl.kosten_ms += performance.now() - a; return o;
+        };
+        if (typeof ab === 'function') proto['delete' + n] = function (o) {
+          var a = performance.now(), m = o ? meta.get(o) : null;
+          if (m && m.lebt) { m.lebt = false; gl.erfasst[art] = (gl.erfasst[art] || 0) - 1; gl.freigegeben++; if (gl.bytes[m.art] !== undefined) gl.bytes[m.art] -= m.bytes; m.bytes = 0; }
+          gl.aufrufe++; gl.kosten_ms += performance.now() - a; return ab.apply(this, arguments);
+        };
+      });
+      function upload(name, rechne) {
+        var f = proto[name]; if (typeof f !== 'function') return;
+        proto[name] = function () {
+          var r = f.apply(this, arguments), a = performance.now();
+          try { rechne(this, arguments); spitze(); } catch (e) {}
+          gl.aufrufe++; gl.kosten_ms += performance.now() - a; return r;
+        };
+      }
+      function textur(g, ziel, stufen, n) {
+        var o = bindung(g, ziel, 'textur'); if (!o) return;
+        var m = meta.get(o) || { bytes: 0 }, flaechen = (ziel >= 0x8515 && ziel <= 0x851A) ? 6 : 1;
+        var neu = Math.round(n * flaechen * (stufen > 1 ? 4 / 3 : 1));
+        setzeBytes(o, 'textur', (ziel >= 0x8515 && ziel <= 0x851A) ? Math.max(m.bytes || 0, neu) : neu);
+      }
+      upload('texStorage2D', function (g, a) { textur(g, a[0], a[1], a[3] * a[4] * bpp(a[2])); });
+      upload('texStorage3D', function (g, a) { textur(g, a[0], a[1], a[3] * a[4] * a[5] * bpp(a[2])); });
+      upload('texImage2D', function (g, a) { if (a[1] === 0 && typeof a[3] === 'number' && typeof a[4] === 'number') textur(g, a[0], 2, a[3] * a[4] * bpp(a[2])); });
+      upload('texImage3D', function (g, a) { if (a[1] === 0) textur(g, a[0], 2, a[3] * a[4] * a[5] * bpp(a[2])); });
+      // WebGL2 (Emscripten): Daten kommen als ganzer WebAssembly-Speicher (HEAPU8) mit Versatz und Länge – zählen darf
+      // nur die angegebene Länge, nicht der ganze Speicher
+      function laenge(d, versatz, n) {
+        if (typeof d === 'number') return d;
+        if (!d) return 0;
+        var e = d.BYTES_PER_ELEMENT || 1;
+        if (typeof n === 'number') return n * e;
+        return Math.max(0, (d.byteLength || 0) - (typeof versatz === 'number' ? versatz * e : 0));
+      }
+      upload('compressedTexImage2D', function (g, a) { if (a[1] === 0) textur(g, a[0], 2, laenge(a[6], a[7], a[8])); });
+      upload('bufferData', function (g, a) { setzeBytes(bindung(g, a[0], 'puffer'), 'puffer', laenge(a[1], a[3], a[4])); });
+      upload('renderbufferStorage', function (g, a) { setzeBytes(bindung(g, a[0], 'renderpuffer'), 'renderpuffer', a[2] * a[3] * bpp(a[1])); });
+      upload('renderbufferStorageMultisample', function (g, a) { setzeBytes(bindung(g, a[0], 'renderpuffer'), 'renderpuffer', a[3] * a[4] * bpp(a[2]) * Math.max(1, a[1])); });
+    }
+    try { if (window.WebGL2RenderingContext) huelle(WebGL2RenderingContext.prototype); if (window.WebGLRenderingContext) huelle(WebGLRenderingContext.prototype); } catch (e) {}
+  })();
+  // Auslesen für das Spiel (Puls und Messpunkte): erfasste Objektzahlen getrennt vom geschätzten Speicher; zuruecksetzen:
+  // Höchstwerte danach neu sammeln
+  window.__m2_webgl = function (zuruecksetzen) {
+    var mb = function (b) { return Math.round(b / 104857.6) / 10; };
+    var r = { gl_aktiv: gl.aktiv, gl_texturen: gl.erfasst.texturen || 0, gl_puffer: gl.erfasst.puffer || 0, gl_programme: gl.erfasst.programme || 0,
+      gl_shader: gl.erfasst.shader || 0, gl_framebuffer: gl.erfasst.framebuffer || 0, gl_renderpuffer: gl.erfasst.renderpuffer || 0, gl_vertexarrays: gl.erfasst.vertexarrays || 0,
+      gl_angelegt: gl.angelegt, gl_freigegeben: gl.freigegeben,
+      gl_textur_mb_geschaetzt: mb(gl.bytes.textur), gl_puffer_mb_geschaetzt: mb(gl.bytes.puffer), gl_renderpuffer_mb_geschaetzt: mb(gl.bytes.renderpuffer),
+      // Höchstwert seit dem letzten Auslesen, mindestens der aktuelle Wert
+      gl_texturen_max: Math.max(gl.max.texturen || 0, gl.erfasst.texturen || 0), gl_textur_max_mb_geschaetzt: mb(Math.max(gl.max.textur_bytes || 0, gl.bytes.textur)),
+      gl_puffer_max_mb_geschaetzt: mb(Math.max(gl.max.puffer_bytes || 0, gl.bytes.puffer)),
+      gl_messaufrufe: gl.aufrufe, gl_messkosten_ms: Math.round(gl.kosten_ms * 10) / 10 };
+    if (zuruecksetzen) gl.max = {};
+    return r;
+  };
 
   // ------------------------------------------------------------ Datenschutz (wie fehlerbericht_format.json)
   var MUSTER = [
@@ -369,16 +458,31 @@ window.showStartProblem = function (title, text) {
   var LAUF_ID = 'geraet-' + iso(T0).replace(/[-:]/g, '') + '-' + BUILD;
   var cur = { lauf: { format: FORMAT, art: 'lauf', lauf_id: LAUF_ID, quelle: 'geraet', build: BUILD, start: iso(T0), umgebung: umgebung() },
               befunde: [], events: [], state: null, closed: false, saved: T0 };
-  var prev = (store.sessions || [])[0] || null;
-  store.sessions = [cur].concat(prev ? [prev] : []);
+  // F1 (11.12.2026): Frühere Sitzungen (bis zu ALT_MAX) liegen unverändert unter eigenem Schlüssel und werden nur beim
+  // Start einmal geschrieben; laufend gespeichert wird nur die aktuelle Sitzung. Ein Absturz geht so nicht verloren,
+  // wenn danach mehrmals neu gestartet wird (iPhone-Praxistest 11.12.: nur die letzte Sitzung war noch da).
+  var KEY_ALT = KEY + '.alt', ALT_MAX = 4;
+  var alte = [];
+  try { alte = JSON.parse(localStorage.getItem(KEY_ALT) || '[]') || []; } catch (e) { alte = []; }
+  alte = (store.sessions || []).concat(alte).filter(function (s) { return s && s.lauf; }).slice(0, ALT_MAX);
+  var prev = alte[0] || null;
+  store.sessions = [cur];
+  function altSpeichern() {
+    for (var n = alte.length; n >= 0; n--) {
+      try { localStorage.setItem(KEY_ALT, JSON.stringify(alte.slice(0, n))); return; }
+      catch (e) {}                                // Speicher voll: älteste Sitzung zuerst opfern
+    }
+  }
+  altSpeichern();
   var saveTimer = 0;
   function speichern() {
     clearTimeout(saveTimer); saveTimer = 0;
     var a = performance.now();
     cur.saved = Date.now();
     try { localStorage.setItem(KEY, JSON.stringify(store)); }
-    catch (e) {                                   // Speicher voll: ältere Ereignisse kürzen, vorherige Sitzung opfern
-      cur.events = cur.events.slice(-120); store.sessions = [cur];
+    catch (e) {                                   // Speicher voll: ältere Ereignisse kürzen, älteste frühere Sitzung opfern
+      cur.events = cur.events.slice(-120);
+      if (alte.length) { alte.pop(); altSpeichern(); }
       try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e2) {}
     }
     cost += performance.now() - a;
@@ -612,7 +716,7 @@ window.showStartProblem = function (title, text) {
     befund: befund,                               // für Tests und Beobachtungen
     bericht: function (s) { return jsonl(s || cur); },
     kurz: function (s) { return kurzAlle(s || cur); },
-    sessions: function () { return store.sessions; },
+    sessions: function () { return [cur].concat(alte); },
     cost: function () { return cost; },
     speicherMB: function () { return window.__m2_wasm_mb ? window.__m2_wasm_mb() : -1; },
     parseUA: parseUA                              // für Tests
@@ -678,7 +782,13 @@ window.showStartProblem = function (title, text) {
     z.push(['Build ' + b.build, g, b.zeit.slice(11, 19)].filter(Boolean).join(' · ') + ' · ID ' + (b.befund_id || befundId(b)));
     return z.join('\n');
   }
-  function kurzAlle(s) { return s.befunde.map(function (b) { return kurz(b, s.lauf); }).join('\n\n'); }
+  // Bei einer Sitzung, die ohne Abmeldung endete, gehört der vollständige Ereignisverlauf bis zum Abbruch in den Bericht
+  // (nur in der Kurzform: das Format m2-fehlerbericht/1 kennt dafür keine Zeile)
+  function verlaufText(s) {
+    if (s === cur || s.closed || !s.events || !s.events.length) return '';
+    return '\n\nVERLAUF BIS ZUM ABBRUCH (' + s.events.length + ' Ereignisse, zuletzt gespeichert ' + uhr(s.saved) + ')\n' + s.events.join('\n');
+  }
+  function kurzAlle(s) { return s.befunde.map(function (b) { return kurz(b, s.lauf); }).join('\n\n') + verlaufText(s); }
 
   // ------------------------------------------------------------ Bedienfeld
   function baueUI() {
@@ -706,6 +816,7 @@ window.showStartProblem = function (title, text) {
       '<div id="m2d-obs" hidden><b>Beobachtung hinzufügen</b><div class="row sgs"></div><input id="m2d-text" maxlength="110" placeholder="Was ist passiert? (kurz, ohne Namen)">' +
       '<div class="row"><button id="m2d-obs-ok" class="pri">Hinzufügen</button><button id="m2d-obs-no">Abbrechen</button></div></div>' +
       '<div class="row"><button id="m2d-share" class="pri">Fehlerbericht teilen</button><button id="m2d-copy">Text kopieren</button></div>' +
+      '<div id="m2d-px" hidden><b>Praxistest-Protokolle</b> <small>(auch ohne gestartetes Spiel)</small><div class="row" id="m2d-px-liste"></div></div>' +
       '<div class="row"><button id="m2d-add">Beobachtung hinzufügen</button><button id="m2d-clear" class="warn">Protokoll löschen</button><button id="m2d-close">Schließen</button></div>' +
       '<div id="m2d-msg"></div><div class="foot">Das Protokoll bleibt auf diesem Gerät. Es wird nur weitergegeben, wenn du „Fehlerbericht teilen“ oder „Text kopieren“ tippst. Keine Namen, keine Eingaben, keine Geräte- oder Ortskennungen.</div></div>';
     document.body.appendChild(btn); document.body.appendChild(panel);
@@ -719,7 +830,7 @@ window.showStartProblem = function (title, text) {
       btn.className = n ? 'has' : (lz ? 'hint' : ''); btn.innerHTML = '!' + (n ? '<b>' + n + '</b>' : '') + (lz ? '<i>' + lz + '</i>' : '');
       if (panel.hidden) return;
       var tabs = $('m2d-tabs'); tabs.innerHTML = '';
-      if (prev) [[cur, 'Diese Sitzung'], [prev, 'Vorherige Sitzung']].forEach(function (p) {
+      if (alte.length) [[cur, 'Diese Sitzung']].concat(alte.map(function (s, i) { return [s, (i ? 'Davor ' + (i + 1) : 'Vorherige') + (s.closed ? '' : ' (Abbruch)') + ' ' + uhr(s.saved)]; })).forEach(function (p) {
         var b = document.createElement('button'); b.textContent = p[1] + ' (' + fehlerZahl(p[0]) + ')'; if (p[0] === view) b.className = 'pri';
         b.onclick = function () { view = p[0]; render(); }; tabs.appendChild(b);
       });
@@ -733,9 +844,25 @@ window.showStartProblem = function (title, text) {
         var sm = document.createElement('small'); sm.textContent = uhr(Date.parse(b.zeit)) + ' · ' + b.bereich; li.appendChild(sm);
         ul.appendChild(li);
       });
-      $('m2d-share').disabled = !view.befunde.length; $('m2d-copy').disabled = !view.befunde.length;
+      $('m2d-share').disabled = !view.befunde.length && !verlaufText(view); $('m2d-copy').disabled = !view.befunde.length && !verlaufText(view);
+      praxisRender();
     }
     ui.update = render;
+    // F1: Gesamtprotokolle des Praxistests direkt aus dem Browser (Browserkopie und IndexedDB-Datei, abgeglichen)
+    function praxisRender() {
+      var liste = window.m2praxis ? window.m2praxis.laeufe() : [];
+      $('m2d-px').hidden = !liste.length;
+      var box = $('m2d-px-liste'); box.innerHTML = '';
+      liste.slice(0, 4).forEach(function (id, i) {
+        var b = document.createElement('button'); b.textContent = (i ? 'Älterer Lauf ' : 'Letzter Lauf ') + kurzId(id); if (!i) b.className = 'pri';
+        b.onclick = function () {
+          msg('Protokoll wird zusammengestellt …');
+          window.m2praxis.protokollText(id, function (text) { window.m2praxis.teilen(text, 'mobbmobs-praxistest-' + id + '.txt', true); msg('Praxistest-Protokoll bereit (' + Math.round(text.length / 1024) + ' KB).'); });
+        };
+        box.appendChild(b);
+      });
+    }
+    function kurzId(id) { var m = /-(\d{8})T(\d{4})/.exec(id) || []; return m[1] ? m[1].slice(6, 8) + '.' + m[1].slice(4, 6) + '. ' + m[2].slice(0, 2) + ':' + m[2].slice(2) : id; }
     // Verschiebbar (falls er etwas verdeckt): ziehen = verschieben, tippen = öffnen. Lage bleibt auf dem Gerät gespeichert.
     try { var pos = JSON.parse(localStorage.getItem('m2diag.pos') || 'null'); if (pos) { btn.style.left = (pos[0] * 100) + 'vw'; btn.style.top = (pos[1] * 100) + 'vh'; } } catch (e) {}
     var drag = null;
@@ -792,7 +919,7 @@ window.showStartProblem = function (title, text) {
     };
     $('m2d-clear').onclick = function () {
       if (!clearArmed) { clearArmed = true; $('m2d-clear').textContent = 'Wirklich löschen?'; return; }
-      cur.befunde = []; cur.events = []; prev = null; store.sessions = [cur]; view = cur; speichern();
+      cur.befunde = []; cur.events = []; prev = null; alte = []; altSpeichern(); store.sessions = [cur]; view = cur; speichern();
       clearArmed = false; $('m2d-clear').textContent = 'Protokoll löschen'; msg('Protokoll gelöscht.'); render();
     };
     render();
@@ -830,13 +957,171 @@ window.showStartProblem = function (title, text) {
     z.onclick = function () { o.remove(); };
     o.appendChild(b); o.appendChild(z);
   }
+  // Abgleich mehrerer Fassungen eines Protokolls – dieselbe Regel wie MobbPraxistestProtokoll.abgleichen (GDScript);
+  // beide prüfen dieselben Fälle (tests/daten/praxistest_abgleich.json). Schlüssel: lauf_id und nr, Zeilen ohne nr
+  // (Format /1) über ihren genauen Text. Reihenfolge der Quellen = Vorrang bei Widerspruch.
+  function abgleichen(quellen, id) {
+    var eintraege = {}, reihe = [], pos = 0;
+    var bericht = { quellen: {}, beschaedigt: [], duplikate: 0, widersprueche: [], fehlende_nr: [], nur: {} };
+    quellen.forEach(function (q) {
+      var name = q.name || '?', gesehen = {}, gueltig = 0, zn = 0;
+      String(q.text || '').split('\n').forEach(function (rohv) {
+        if (rohv === '') return;
+        zn++;
+        var roh = rohv.trim(); if (!roh) return;
+        var z = null; try { z = JSON.parse(roh); } catch (e) { z = null; }
+        if (!z || typeof z !== 'object' || Array.isArray(z) || !('art' in z)) { bericht.beschaedigt.push(name + ' Zeile ' + zn); return; }
+        gueltig++;
+        var lid = String(z.lauf_id != null ? z.lauf_id : (id || ''));
+        var key = ('nr' in z) ? lid + '#' + Math.floor(Number(z.nr)) : 'roh:' + roh;
+        if (key in gesehen) {
+          if (gesehen[key] === roh) bericht.duplikate++; else bericht.widersprueche.push(name + ': ' + key + ' doppelt mit anderem Inhalt');
+          return;
+        }
+        gesehen[key] = roh;
+        if (key in eintraege) {
+          var e = eintraege[key]; e.quellen.push(name);
+          if (e.roh !== roh) bericht.widersprueche.push(name + ': ' + key + ' weicht von ' + e.quellen[0] + ' ab');
+          return;
+        }
+        pos++;
+        eintraege[key] = { zeile: z, roh: roh, quellen: [name], pos: pos, nr: ('nr' in z) ? Math.floor(Number(z.nr)) : -1 };
+        reihe.push(key);
+      });
+      bericht.quellen[name] = gueltig;
+    });
+    var alt = reihe.filter(function (k) { return eintraege[k].nr < 0; });
+    var num = reihe.filter(function (k) { return eintraege[k].nr >= 0; }).sort(function (a, b) { return eintraege[a].nr - eintraege[b].nr; });
+    var zeilen = [], roh = [], hoechste = 0, vorhanden = {};
+    alt.concat(num).forEach(function (k) {
+      zeilen.push(eintraege[k].zeile); roh.push(eintraege[k].roh);
+      if (eintraege[k].nr >= 0) { hoechste = Math.max(hoechste, eintraege[k].nr); vorhanden[eintraege[k].nr] = true; }
+    });
+    for (var n = 1; n <= hoechste; n++) if (!vorhanden[n]) bericht.fehlende_nr.push(n);
+    if (quellen.length > 1) quellen.forEach(function (q) {
+      var name = q.name || '?', nur = 0;
+      reihe.forEach(function (k) { if (eintraege[k].quellen.length === 1 && eintraege[k].quellen[0] === name) nur++; });
+      bericht.nur[name] = nur;
+    });
+    bericht.zeilen = zeilen.length;
+    bericht.ok = !bericht.beschaedigt.length && !bericht.duplikate && !bericht.widersprueche.length && !bericht.fehlende_nr.length;
+    return { zeilen: zeilen, roh: roh, bericht: bericht };
+  }
+  // Notfassung des Gesamtprotokolls ohne Spiel: Kopf, Abgleich, Schritte, Unterbrechungen, letzte Messpunkte, alle Zeilen
+  function notfallText(id, e, mitDatei) {
+    var b = e.bericht, z = e.zeilen, kopf = z.filter(function (x) { return x.art === 'kopf'; })[0] || {};
+    var t = ['AUTOMATISCHER GERÄTE-PRAXISTEST · Notfassung aus dem Browser (ohne Spielstart)',
+      'Lauf ' + id + ' · Build ' + (kopf.build || '?') + ' · Commit ' + (kopf.commit || '?') + ' · Variante ' + (kopf.variante_name || kopf.variante || '?'),
+      'Erstellt ' + iso(Date.now()) + ' · Fehlerprotokoll ' + VERSION, '', 'PROTOKOLLABGLEICH',
+      '- Quellen: ' + Object.keys(b.quellen).map(function (k) { return k + ' ' + b.quellen[k]; }).join(', ') + (mitDatei ? '' : ' (Datei des Spiels nicht lesbar)') + ' · zusammengeführt ' + b.zeilen + ' Zeilen' + (b.ok ? ' · ohne Abweichung' : '')];
+    Object.keys(b.nur).forEach(function (k) { if (b.nur[k]) t.push('- nur in ' + k + ': ' + b.nur[k] + ' Zeilen'); });
+    if (b.duplikate) t.push('- doppelte Zeilen: ' + b.duplikate + ' (einmal gewertet)');
+    b.widersprueche.forEach(function (w) { t.push('- WIDERSPRUCH: ' + w); });
+    if (b.beschaedigt.length) t.push('- beschädigte Zeilen: ' + b.beschaedigt.join(', '));
+    if (b.fehlende_nr.length) t.push('- FEHLENDE Ereignisnummern: ' + b.fehlende_nr.slice(0, 20).join(', ') + (b.fehlende_nr.length > 20 ? ' …' : ''));
+    var ende = z.filter(function (x) { return x.art === 'ende'; })[0];
+    t.push('', 'Gesamtbewertung: ' + (ende ? ende.gesamt : 'Nicht vollständig geprüft (Lauf nicht abgeschlossen)'), '', 'SCHRITTE');
+    z.forEach(function (x) {
+      if (x.art === 'schritt') t.push('- [' + (x.abschnitt || '') + '] ' + (x.name || x.id) + ': ' + x.status + (x.grund ? ' – ' + x.grund : '') + (x.sitzung ? ' (Sitzung ' + x.sitzung + ')' : ''));
+      else if (x.art === 'unterbrechung') t.push('  ! ' + (x.zeit || '') + ' Unterbrechung' + (x.typ ? ' (' + x.typ + ')' : '') + ': ' + (x.grund || ''));
+      else if (x.art === 'sitzung') t.push('  · Sitzung ' + (x.sitzung || x.nr) + ' ' + (x.zeit || '') + (x.fortgesetzt ? ' (fortgesetzt)' : ''));
+    });
+    var letzte = z.filter(function (x) { return x.art === 'puls' || x.art === 'messpunkt' || x.art === 'langzeit_wert'; }).slice(-15);
+    if (letzte.length) {
+      t.push('', 'LETZTE MESSPUNKTE');
+      letzte.forEach(function (x) { var w = x.werte || {}; t.push('- ' + String(x.zeit || '').slice(11, 19) + ' ' + (x.punkt || x.art) + ' ' + Object.keys(w).filter(function (k) { return typeof w[k] !== 'object'; }).map(function (k) { return k + ' ' + w[k]; }).join(' · ')); });
+    }
+    t.push('', '--- Maschinenlesbar (mobbmobs-praxistest, abgeglichen) ---');
+    return t.join('\n') + '\n' + e.roh.join('\n') + '\n';
+  }
   window.m2praxis = {
-    anhaengen: function (id, zeile) {
-      try { localStorage.setItem(PX + id, (localStorage.getItem(PX + id) || '') + zeile + '\n'); localStorage.setItem(PX + 'letzter', id); return true; }
-      catch (e) { unterbr.push({ zeit: iso(Date.now()), grund: 'Spiegel im Browser voll: ' + (e && e.name || '?') }); return false; }
+    // je Sitzung ein Schlüssel (m2praxis:<lauf>#<sitzung>): jede Zeile kopiert nur die Zeilen dieser Sitzung
+    anhaengen: function (id, zeile, sitzung) {
+      var k = PX + id + (sitzung ? '#' + sitzung : '');
+      for (var versuch = 0; versuch < 8; versuch++) {
+        try { localStorage.setItem(k, (localStorage.getItem(k) || '') + zeile + '\n'); localStorage.setItem(PX + 'letzter', id); return true; }
+        catch (e) {
+          // Speicher voll: ältere Läufe entfernen (der laufende und der jüngste frühere Lauf bleiben immer erhalten)
+          var alt = window.m2praxis.laeufe().filter(function (x) { return x !== id; });
+          if (alt.length < 2) { unterbr.push({ zeit: iso(Date.now()), grund: 'Spiegel im Browser voll: ' + (e && e.name || '?') }); return false; }
+          var weg = alt[alt.length - 1];
+          for (var i = localStorage.length - 1; i >= 0; i--) { var kk = localStorage.key(i); if (kk === PX + weg || (kk && kk.indexOf(PX + weg + '#') === 0)) localStorage.removeItem(kk); }
+          unterbr.push({ zeit: iso(Date.now()), grund: 'Spiegel im Browser voll: älteren Lauf ' + weg + ' aus der Browserkopie entfernt' });
+        }
+      }
+      return false;
     },
-    lesen: function (id) { try { return localStorage.getItem(PX + id) || ''; } catch (e) { return ''; } },
+    lesen: function (id) {
+      try {
+        var t = localStorage.getItem(PX + id) || '', teile = [];
+        for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(PX + id + '#') === 0) teile.push(+k.slice((PX + id + '#').length)); }
+        teile.sort(function (a, b) { return a - b; }).forEach(function (n) { var s = localStorage.getItem(PX + id + '#' + n) || ''; t += s && s.slice(-1) !== '\n' ? s + '\n' : s; });
+        return t;
+      } catch (e) { return ''; }
+    },
     letzter: function () { try { return localStorage.getItem(PX + 'letzter') || ''; } catch (e) { return ''; } },
+    // Stand des Laufs (gespiegelt; das Spiel schreibt ihn atomar als Datei)
+    stand_setzen: function (text) { try { localStorage.setItem(PX + 'stand', text); return true; } catch (e) { return false; } },
+    stand: function () { try { return localStorage.getItem(PX + 'stand') || ''; } catch (e) { return ''; } },
+    // Alle Läufe mit Browserkopie, neueste zuerst
+    laeufe: function () {
+      var out = [];
+      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(PX + 'praxis-') === 0) { var id = k.slice(PX.length).split('#')[0]; if (out.indexOf(id) < 0) out.push(id); } } } catch (e) {}
+      return out.sort().reverse();
+    },
+    abgleichen: abgleichen,
+    // Datei des Spiels aus IndexedDB (Godot: Datenbank „/userfs“, Tabelle FILE_DATA) – ohne das Spiel zu starten
+    dateiLesen: function (id, cb) {
+      var fertig = false, ende = function (t) { if (!fertig) { fertig = true; cb(t); } };
+      setTimeout(function () { ende(null); }, 10000);
+      try {
+        var oeffnen = function () {
+          var req = indexedDB.open('/userfs');
+          req.onupgradeneeded = function (e) { e.target.transaction.abort(); ende(null); };   // keine Datenbank anlegen
+          req.onerror = function () { ende(null); };
+          req.onsuccess = function () {
+            var db = req.result;
+            if (!db.objectStoreNames.contains('FILE_DATA')) { db.close(); return ende(null); }
+            var tx = db.transaction('FILE_DATA', 'readonly'), st = tx.objectStore('FILE_DATA'), teile = {}, gefunden = false;
+            var muster = new RegExp('/praxistest/' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\.s(\\d+))?\\.jsonl$');
+            var fertigLesen = function () {
+              db.close();
+              if (!gefunden) return ende(null);
+              var t = '';
+              Object.keys(teile).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) { var s = teile[n]; t += s && s.slice(-1) !== '\n' ? s + '\n' : s; });
+              ende(t);
+            };
+            // nur die Schlüssel durchsuchen, dann gezielt lesen: der Speicher enthält auch große Dateien (Spielstände),
+            // deren Inhalt beim Durchlaufen sonst mitgeladen würde
+            var keys = st.getAllKeys();
+            keys.onsuccess = function () {
+              var treffer = (keys.result || []).filter(function (k) { return muster.test(String(k)); }), offen = treffer.length;
+              if (!offen) return fertigLesen();
+              treffer.forEach(function (k) {
+                var g = st.get(k);
+                g.onsuccess = function () {
+                  var m = muster.exec(String(k)), v = g.result;
+                  if (v && v.contents) { try { teile[m[1] ? +m[1] : 0] = new TextDecoder().decode(v.contents); gefunden = true; } catch (x) {} }
+                  if (--offen === 0) fertigLesen();
+                };
+                g.onerror = function () { if (--offen === 0) fertigLesen(); };
+              });
+            };
+            keys.onerror = fertigLesen;
+          };
+        };
+        oeffnen();
+      } catch (e) { ende(null); }
+    },
+    // Gesamtprotokoll ohne Spiel: Datei und Browserkopie abgleichen, kurze Übersicht und alle Zeilen
+    protokollText: function (id, cb) {
+      window.m2praxis.dateiLesen(id, function (datei) {
+        var q = [];
+        if (datei !== null) q.push({ name: 'datei', text: datei });
+        q.push({ name: 'browserkopie', text: window.m2praxis.lesen(id) });
+        cb(notfallText(id, abgleichen(q, id), datei !== null));
+      });
+    },
     wachhalten: function (an) { wachWunsch = !!an; if (an) wachAnfordern(); else if (wake) { wake.release(); wake = null; } return !!navigator.wakeLock; },
     wach: function () { return !!wake; },
     unterbrechungen: function () { var u = unterbr; unterbr = []; return JSON.stringify(u); },
@@ -861,10 +1146,10 @@ window.showStartProblem = function (title, text) {
   };
 })();
 </script>
-<script src="tilt_bridge.js?v=2c84a1f069"></script>
-<script src="index.js?v=2c84a1f069"></script>
+<script src="tilt_bridge.js?v=919ac8cee4"></script>
+<script src="index.js?v=919ac8cee4"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":81460208,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":82131232,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const engine = new Engine(GODOT_CONFIG);
 // AP-13 (E-13.4) – nur im Testbuild (M2_SPEICHERANZEIGE=1): merkt sich die laufende Engine, damit die Speicheranzeige
 // im Spiel die Größe des WebAssembly-Speichers lesen kann. Dieser Speicher wächst nur, nie zurück – seine Größe ist
@@ -928,7 +1213,7 @@ if (missing.length) {
       showStartProblem(mobbText('web.start_lange.titel'), mobbText('web.start_lange.text'));
     }
   }, 1000);
-  startLog('Build 2c84a1f069');
+  startLog('Build 919ac8cee4');
   engine.startGame({
     onProgress: function (cur, total) {
       if (total > 0) {

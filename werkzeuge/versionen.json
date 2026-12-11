@@ -83,16 +83,16 @@
   },
   "f1-geraetetest": {
    "ap": "F1",
-   "datum": "2026-12-11T05:00",
-   "build": "2c84a1f069",
+   "datum": "2026-12-11T12:45",
+   "build": "919ac8cee4",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "a456b11"
+    "commit": "f6bccea"
    },
    "schutz": "",
-   "titel": "F1 automatischer Geräte-Praxistest (Einstellungen → Praxistest)",
-   "pruefung": "Projektprüfung 747/0; Schnelltest 23/23, Volltest mit Langzeit 37/37 (3 in Folge), Langzeit 6/6, Unterbrechen/Fortsetzen und Protokollvollständigkeit bestanden (Rechner, Mobmobbs a456b11); Speicherwächter 0 Befunde, Gegenprobe rot; Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter, beide vor F1); R8-Trennung nachgewiesen; Browserstart lokal bestanden (Chrome im iPhone-Format, kein echtes iOS-Safari): Start und Neuladen, Praxistest-Baustein vorhanden"
+   "titel": "F1 Geräte-Praxistest mit Absturzdiagnose (Einstellungen → Praxistest → Einzelner Abschnitt)",
+   "pruefung": "Projektprüfung 756/756; Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter); Ausfallnachweis kopflos 18/18 und Browser 17/17 (Chrome im iPhone-Format, kein echtes iOS-Safari); R8-Trennung nachgewiesen; Browserstart lokal bestanden: Start und Neuladen"
   }
  },
  "archiviert": [
@@ -185,6 +185,24 @@
    "archiv_commit": "156c3d5b06f3966cf05599334aa0b1ae6c911500",
    "ersetzt_durch": "f1-geraetetest",
    "grund": "älter, gleiches Arbeitspaket"
+  },
+  {
+   "ap": "F1",
+   "datum": "2026-12-11T05:00",
+   "build": "2c84a1f069",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "a456b11"
+   },
+   "schutz": "",
+   "titel": "F1 automatischer Geräte-Praxistest (Einstellungen → Praxistest)",
+   "pruefung": "Projektprüfung 747/0; Schnelltest 23/23, Volltest mit Langzeit 37/37 (3 in Folge), Langzeit 6/6, Unterbrechen/Fortsetzen und Protokollvollständigkeit bestanden (Rechner, Mobmobbs a456b11); Speicherwächter 0 Befunde, Gegenprobe rot; Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter, beide vor F1); R8-Trennung nachgewiesen; Browserstart lokal bestanden (Chrome im iPhone-Format, kein echtes iOS-Safari): Start und Neuladen, Praxistest-Baustein vorhanden",
+   "ordner": "f1-geraetetest",
+   "archiviert": "2026-12-11",
+   "archiv_commit": "c0988e0624ff5554ff51fe6c85bcde4b08cdab1f",
+   "ersetzt_durch": "f1-geraetetest (Build 919ac8cee4)",
+   "grund": "Inhalt ersetzt, Freigabe 11.12.2026 12:28"
   }
  ]
 }
