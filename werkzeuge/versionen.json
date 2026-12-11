@@ -55,45 +55,6 @@
    "titel": "Sternengürtel-Zugang am Weltbaum – funktional abgenommen",
    "pruefung": "vor dem 09.12.2026 veröffentlicht"
   },
-  "sternenguertel-ap25-sicherung": {
-   "ap": "AP25",
-   "datum": "2026-12-08",
-   "build": "06bbc91ba7",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/sternenorbit",
-    "commit": "5746901"
-   },
-   "schutz": "",
-   "titel": "Prüfbuild der Sicherung des Sternengürtel-Zugangs",
-   "pruefung": "vor dem 09.12.2026 veröffentlicht"
-  },
-  "sternenorbit-ap21": {
-   "ap": "AP21",
-   "datum": "2026-12-04",
-   "build": "691ee71e4b",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/sternenorbit",
-    "commit": "4b84461"
-   },
-   "schutz": "",
-   "titel": "AP21 Sternenportal Fassung 3 (Vergleich vor der Qualitätsrunde)",
-   "pruefung": "vor dem 09.12.2026 veröffentlicht"
-  },
-  "f1-geraetetest": {
-   "ap": "F1",
-   "datum": "2026-12-11T18:55",
-   "build": "41f67eee53",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ap21-basis",
-    "commit": "ffcf925"
-   },
-   "schutz": "",
-   "titel": "F1 Geräte-Praxistest nach vollständiger HUD-Umsetzung R10 (Einstellungen → Praxistest)",
-   "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen (Z1–Z4); HUD-Bildvergleich gleich bis auf 4 Bildpunkte am Lichtpunkt (akzeptiert); Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter); Ausfallnachweis kopflos 18/18 und Browser 18/18 (Chrome im iPhone-Format, kein echtes iOS-Safari); R8-Trennung nachgewiesen; Browserstart lokal bestanden: Start und Neuladen; WASM-Speicher reserviert 239 MB (tatsächlicher Mehrbedarf ≈ 0,3 MB)"
-  },
   "f1-ohne-klang": {
    "ap": "F1",
    "datum": "2026-12-11T23:55:01",
@@ -296,6 +257,61 @@
    "archiv_commit": "488816e421a018a84c6d0681f930b7511ab0842a",
    "ersetzt_durch": "f1-geraetetest (Build 41f67eee53)",
    "grund": "Inhalt ersetzt, Freigabe 11.12.2026 18:49; Vergleichsstand bisherige R10-Korrektur"
+  },
+  {
+   "ap": "F1",
+   "datum": "2026-12-11T18:55",
+   "build": "41f67eee53",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "ffcf925"
+   },
+   "schutz": "",
+   "titel": "F1 Geräte-Praxistest nach vollständiger HUD-Umsetzung R10 (Einstellungen → Praxistest)",
+   "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen (Z1–Z4); HUD-Bildvergleich gleich bis auf 4 Bildpunkte am Lichtpunkt (akzeptiert); Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter); Ausfallnachweis kopflos 18/18 und Browser 18/18 (Chrome im iPhone-Format, kein echtes iOS-Safari); R8-Trennung nachgewiesen; Browserstart lokal bestanden: Start und Neuladen; WASM-Speicher reserviert 239 MB (tatsächlicher Mehrbedarf ≈ 0,3 MB)",
+   "ordner": "f1-geraetetest",
+   "archiviert": "2026-12-11",
+   "archiv_commit": "15cc53454f4d60c1f822b0501890304773cd5b8d",
+   "ersetzt_durch": "f1-ohne-klang, f1-klang-sample, f1-klang-stream",
+   "grund": "älter, gleiches Arbeitspaket",
+   "archiv_ordner": "f1-geraetetest-41f67eee53"
+  },
+  {
+   "ap": "AP21",
+   "datum": "2026-12-04",
+   "build": "691ee71e4b",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "prototyp/sternenorbit",
+    "commit": "4b84461"
+   },
+   "schutz": "",
+   "titel": "AP21 Sternenportal Fassung 3 (Vergleich vor der Qualitätsrunde)",
+   "pruefung": "vor dem 09.12.2026 veröffentlicht",
+   "ordner": "sternenorbit-ap21",
+   "archiviert": "2026-12-11",
+   "archiv_commit": "6a58504aa97263f2d6faf3ee843e7e17d0d8c16d",
+   "ersetzt_durch": "f1-ohne-klang, f1-klang-sample, f1-klang-stream",
+   "grund": "älteste ungeschützte Version"
+  },
+  {
+   "ap": "AP25",
+   "datum": "2026-12-08",
+   "build": "06bbc91ba7",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "prototyp/sternenorbit",
+    "commit": "5746901"
+   },
+   "schutz": "",
+   "titel": "Prüfbuild der Sicherung des Sternengürtel-Zugangs",
+   "pruefung": "vor dem 09.12.2026 veröffentlicht",
+   "ordner": "sternenguertel-ap25-sicherung",
+   "archiviert": "2026-12-11",
+   "archiv_commit": "246265f40bdedce4857cd6d96b89109d1361461e",
+   "ersetzt_durch": "f1-ohne-klang, f1-klang-sample, f1-klang-stream",
+   "grund": "älteste ungeschützte Version"
   }
  ]
 }

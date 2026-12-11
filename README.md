@@ -57,6 +57,9 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-11: `sternenguertel-ap25-sicherung/` (Build `06bbc91ba7`, AP25, Quellstand `prototyp/sternenorbit` `5746901`) – ersetzt durch `f1-ohne-klang/`, `f1-klang-sample/`, `f1-klang-stream/` (älteste ungeschützte Version).
+- Automatisch archiviert am 2026-12-11: `sternenorbit-ap21/` (Build `691ee71e4b`, AP21, Quellstand `prototyp/sternenorbit` `4b84461`) – ersetzt durch `f1-ohne-klang/`, `f1-klang-sample/`, `f1-klang-stream/` (älteste ungeschützte Version).
+- Automatisch archiviert am 2026-12-11: `f1-geraetetest/` (Build `41f67eee53`, F1, Quellstand `entwicklung/ap21-basis` `ffcf925`) – ersetzt durch `f1-ohne-klang/`, `f1-klang-sample/`, `f1-klang-stream/` (älter, gleiches Arbeitspaket).
 - Archiviert am 2026-12-11: `f1-geraetetest/` mit Build `7b08ebb02e` (F1, Quellstand `entwicklung/ap21-basis` `b08ca40`) im Archivzweig als `f1-geraetetest-7b08ebb02e/` (Archiv-Commit `488816e`) – Inhalt ersetzt durch Build `41f67eee53` (Freigabe 11.12.2026 18:49).
 - Archiviert am 2026-12-11: `f1-geraetetest/` mit Build `08a4f5923e` (F1, Quellstand `entwicklung/ap21-basis` `50915cf`) im Archivzweig als `f1-geraetetest-08a4f5923e/` (Archiv-Commit `117dc5a`) – Inhalt ersetzt durch Build `7b08ebb02e` (Freigabe 11.12.2026 17:10).
 - Archiviert am 2026-12-11: `f1-geraetetest/` mit Build `919ac8cee4` (F1, Quellstand `entwicklung/ap21-basis` `f6bccea`) im Archivzweig als `f1-geraetetest-919ac8cee4/` (Archiv-Commit `14c1485`) – Inhalt ersetzt durch Build `08a4f5923e` (Freigabe 11.12.2026 14:20).
