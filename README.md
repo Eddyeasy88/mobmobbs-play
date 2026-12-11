@@ -83,6 +83,16 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
+### Aktueller Entwicklungsstand – F1 automatischer Geräte-Praxistest (11.12.2026)
+
+Ordner `f1-geraetetest/` (Build `2c84a1f069`, Zweig `entwicklung/ap21-basis` `a456b11`): Hauptspiel mit dem
+automatischen Geräte-Praxistest im Einstellungsmenü (Abschnitt „Praxistest“, nur in dieser Testversion): Schnelltest,
+vollständiger Test mit integrierter Langzeitprüfung, nur Langzeit; Fortsetzen nach Unterbrechung, ein kopierbares
+Gesamtprotokoll. Eigener Spielstand `user://mobbmobs2/f1_geraetetest.json` (Start aus
+`data/testdaten/f1_praxistest_v4.json`); der Test selbst läuft auf einem isolierten Prüfspielstand. Fehlerprotokoll
+(Knopf „!“), Leistungs- und Speicheranzeige. Bericht: `design/f1_fortsetzung_bericht.md` im privaten Repository.
+Link: https://eddyeasy88.github.io/mobmobbs-play/f1-geraetetest/
+
 ### Aktueller Entwicklungsstand – F1 iPhone-Praxistest (10.12.2026)
 
 Ordner `f1-praxistest/` (Build `e9f1124e7f`, Zweig `entwicklung/ap21-basis` `97f0853`): Hauptspiel mit gemeinsamer
