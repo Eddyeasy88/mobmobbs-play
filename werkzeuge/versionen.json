@@ -93,6 +93,45 @@
    "schutz": "",
    "titel": "F1 Geräte-Praxistest nach vollständiger HUD-Umsetzung R10 (Einstellungen → Praxistest)",
    "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen (Z1–Z4); HUD-Bildvergleich gleich bis auf 4 Bildpunkte am Lichtpunkt (akzeptiert); Referenzprüfung nur Altbefunde (Literal-Wächter, menue_reiter); Ausfallnachweis kopflos 18/18 und Browser 18/18 (Chrome im iPhone-Format, kein echtes iOS-Safari); R8-Trennung nachgewiesen; Browserstart lokal bestanden: Start und Neuladen; WASM-Speicher reserviert 239 MB (tatsächlicher Mehrbedarf ≈ 0,3 MB)"
+  },
+  "f1-ohne-klang": {
+   "ap": "F1",
+   "datum": "2026-12-11T23:55:01",
+   "build": "cefd9cb7b1",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "0692d0d"
+   },
+   "schutz": "",
+   "titel": "F1 Absturzdiagnose – ohne Klang (Audiotreiber Dummy: kein Audio-Kontext, keine Klangpuffer, keine Worklets)",
+   "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen; Ausfallnachweis kopflos 18/18, Browser 18/18; R8-Trennung nachgewiesen; Browserstart lokal bis Hauptfeld mit richtig erkanntem Klangmodus; Web-Audio-Messung lokal: 0 Audio-Kontexte, 0 Puffer, 0 Worklets"
+  },
+  "f1-klang-sample": {
+   "ap": "F1",
+   "datum": "2026-12-11T23:55:02",
+   "build": "d30144ca6d",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "0692d0d"
+   },
+   "schutz": "",
+   "titel": "F1 Absturzdiagnose – Klang Sample (Godot-Standard im Web) mit erweiterter Web-Audio-Diagnose",
+   "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen; Ausfallnachweis kopflos 18/18, Browser 18/18 (Diagnosegleichstand 116f744); R8-Trennung nachgewiesen; Browserstart lokal bis Hauptfeld mit richtig erkanntem Klangmodus; Web-Audio-Messung lokal: Sample 562 Puffer/598 MB angelegt in 8 Min."
+  },
+  "f1-klang-stream": {
+   "ap": "F1",
+   "datum": "2026-12-11T23:55:03",
+   "build": "7c6b29ed6c",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "0692d0d"
+   },
+   "schutz": "",
+   "titel": "F1 Absturzdiagnose – Klang Stream (ohne Klangkopien) mit identischer Diagnose",
+   "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen; Ausfallnachweis kopflos 18/18, Browser 18/18 (Diagnosegleichstand 116f744); R8-Trennung nachgewiesen; Browserstart lokal bis Hauptfeld mit richtig erkanntem Klangmodus; Web-Audio-Messung lokal: 0 Puffer, 1 Worklet; lokal bei 1–2 Bildern/s nahezu stumm"
   }
  },
  "archiviert": [
