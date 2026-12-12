@@ -100,7 +100,7 @@ Link: https://eddyeasy88.github.io/mobmobbs-play/f2a-praxistest/
 ### F1 Absturzdiagnose Klang (11.12.2026) – zurückgestellt; `f1-ohne-klang/` und `f1-klang-stream/` geschützt (Entscheidung 12.12.2026 00:16)
 
 Drei technisch gleiche Builds aus `entwicklung/ap21-basis` `0692d0d`; einziger Unterschied ist die Klangwiedergabe im Browser (Build-Schalter `M2_KLANGWIEDERGABE`): `f1-ohne-klang/` (Build `cefd9cb7b1`, Audiotreiber Dummy – keine Wiedergabe, kein Audio-Kontext, keine Klangpuffer, keine Worklets), `f1-klang-sample/` (Build `d30144ca6d`, Godot-Standard Sample) und `f1-klang-stream/` (Build `7c6b29ed6c`, Stream). Gleicher Spielstand und Praxistest wie `f1-geraetetest/` (Build `41f67eee53`, archiviert); Laufprotokolle der Vorversionen bleiben lesbar (gleicher Speicherort), jeder Lauf nennt den Build, jede Messzeile den Klangmodus. Erster Gerätetest nur ohne Klang. Bericht: `design/f1_fortsetzung_bericht.md` (Abschnitte 12–14).
-Links: https://eddyeasy88.github.io/mobmobbs-play/f1-ohne-klang/ · https://eddyeasy88.github.io/mobmobbs-play/f1-klang-sample/ · https://eddyeasy88.github.io/mobmobbs-play/f1-klang-stream/
+Links: https://eddyeasy88.github.io/mobmobbs-play/f1-ohne-klang/ (`f1-klang-sample/` am 12.12.2026 archiviert, Auswahl des Auftraggebers) · https://eddyeasy88.github.io/mobmobbs-play/f1-klang-stream/
 
 ### Aktueller Entwicklungsstand – F1 Geräte-Praxistest nach vollständiger HUD-Umsetzung R10 (11.12.2026)
 
