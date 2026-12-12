@@ -1,0 +1,1367 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><link rel="apple-touch-icon" href="loader_moosling.png"></head><body>
+<title>Mobbmobs 2 – Arcade-Labyrinthe 1 (Prototyp)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0e26">
+<style>
+@font-face { font-family: "Baloo 2"; src: url("baloo2.ttf") format("truetype"); font-display: swap }
+@font-face { font-family: "Nunito"; src: url("nunito.ttf") format("truetype"); font-display: swap }
+:root { --bg: #0b0e26; --fg: #f4f6ff; --dim: rgba(225,230,255,.74); --turq: #2fd4c0; --violet: #8b5cf6; --gold: #ffc24a; color-scheme: dark }
+html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none }
+#canvas { display: block; width: 100%; height: 100%; outline: none }
+
+/* ---------------- Ladebildschirm Mobbmobs 2 (L-1): Cover statt Platzhaltergrafik ---------------- */
+#loader { position: fixed; inset: 0; z-index: 10; overflow: hidden; font-family: "Nunito", system-ui, -apple-system, sans-serif; background: #0b0e26; transition: opacity .7s ease }
+#loader.done { opacity: 0; pointer-events: none }
+#cover { position: absolute; inset: -2%; background: #0b0e26 url("cover_hoch.jpg?v=d30144ca6d") 50% 62% / cover no-repeat; animation: drift 26s ease-in-out infinite alternate; transform-origin: 50% 70% }
+@media (min-aspect-ratio: 4/5) { #cover { background-image: url("cover_quer.jpg?v=d30144ca6d"); background-position: 50% 72% } }
+@keyframes drift { from { transform: scale(1.0) } to { transform: scale(1.045) translateY(-0.6%) } }
+#sky { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(8,8,24,.78) 0%, rgba(8,8,24,.35) 9%, rgba(8,8,24,0) 16%) }
+.mote { position: absolute; border-radius: 50%; background: radial-gradient(circle, #fffbe0 0%, rgba(255,240,170,.55) 35%, rgba(255,240,170,0) 70%); animation: float linear infinite; mix-blend-mode: screen }
+@keyframes float { from { transform: translateY(0) } to { transform: translateY(-110vh) } }
+#top { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 6vh); text-align: center; padding: 0 max(16px, env(safe-area-inset-left, 0px)) }
+#top h1 { margin: 0; white-space: nowrap; font: 800 clamp(54px, 16vw, 128px)/.95 "Baloo 2", system-ui, sans-serif; letter-spacing: .005em;
+  background: linear-gradient(180deg, #fffbe8 0%, #ffe28a 38%, #f6b23c 70%, #d9801c 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 3px 0 #6b3008) drop-shadow(0 6px 0 #3a1a06) drop-shadow(0 0 26px rgba(255,214,120,.45)) drop-shadow(0 14px 22px rgba(0,0,0,.55)) }
+#top p { margin: 10px 0 0; font: 800 clamp(14px, 3.6vw, 19px)/1.3 "Nunito", system-ui, sans-serif; color: #f3ecff; letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,.75), 0 0 18px rgba(80,60,160,.6) }
+#bottom { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 2.4vh); display: grid; gap: 8px; justify-items: center; padding: 0 max(16px, env(safe-area-inset-left, 0px)) }
+#bar { position: relative; width: min(360px, 74vw); height: 18px; border-radius: 12px; background: linear-gradient(180deg, #2a1608, #3d220e); box-shadow: inset 0 0 0 2px #8a5a2a, inset 0 2px 0 3px rgba(0,0,0,.35), 0 0 0 2px #2a1608, 0 8px 22px rgba(0,0,0,.55); overflow: hidden }
+#fill { position: absolute; inset: 3px auto 3px 3px; width: 0; border-radius: 8px; background: linear-gradient(90deg, #22b8a6, #7ef0df 55%, #ffe28a); box-shadow: 0 0 14px rgba(126,240,223,.85); transition: width .25s ease }
+#fill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.6) 50%, transparent 70%); animation: shine 1.6s linear infinite }
+@keyframes shine { from { transform: translateX(-100%) } to { transform: translateX(100%) } }
+#state { font: 800 14px/1.2 "Nunito", system-ui, sans-serif; color: #f1ecff; letter-spacing: .06em; text-shadow: 0 2px 8px rgba(0,0,0,.8); font-variant-numeric: tabular-nums }
+#note { color: #ffd2cb; font: 700 15px/1.4 system-ui, sans-serif; max-width: 34ch; text-align: center }
+#loader.problem #note { background: rgba(11,14,38,.92); border: 1.5px solid rgba(255,194,74,.55); border-radius: 18px; padding: 16px 18px; max-height: 60vh; overflow: auto }
+#loader.problem #note b { display: block; color: #ffc24a; font-size: 17px }
+@media (prefers-reduced-motion: reduce) { #cover, .mote, #fill::after { animation: none } }
+</style>
+<canvas id="canvas" tabindex="0" data-t="web.webgl_fehlt">Dein Browser unterstützt kein WebGL 2.</canvas>
+<div id="loader" role="status" aria-live="polite">
+  <div id="cover" role="img" data-t-aria="web.cover_beschreibung" aria-label="Der Weltbaum mit dem Wurzeltor, davor Grollfels, Nibbit, Moosling und Flimm"></div>
+  <div id="sky"></div>
+  <div id="top"><h1>Mobbmobs</h1><p id="sub" data-t="web.untertitel">Die Insel unter dem Weltbaum</p></div>
+  <div id="bottom">
+    <div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+    <div id="state" data-t="web.laedt">Lädt …</div>
+    <div id="note" hidden></div>
+  </div>
+</div>
+<script>
+(function () { var B = 'd30144ca6d'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+  if (!j || !j.build || j.build === B) return;
+  var u = new URL(location.href); if (u.searchParams.get('v') === j.build) return;
+  u.searchParams.set('v', j.build); location.replace(u.toString());
+}).catch(function () {}); } catch (e) {} })();
+</script>
+<script>
+// Mobbmobs 2 – Spieltakt im Browser (20.11.2026): Die Spielschleife läuft mit höchstens 30 Durchläufen je Sekunde.
+//
+// Im Browser gibt requestAnimationFrame den Takt der Engine vor (meist 60/s); eine Obergrenze der Engine greift dort
+// nicht. Dieser Baustein reicht nur so viele Aufrufe weiter, wie der Spieltakt vorsieht. Damit läuft die Spielschleife
+// der Engine 30-mal je Sekunde: Spiellogik und Zeichnen je einmal pro Durchlauf – statt 60-mal zu rechnen und nur
+// jedes zweite Bild zu zeigen.
+// Die Physik bleibt bei 60 festen Schritten je Sekunde (M2FrameRate.PHYSICS_HZ, beabsichtigt): Die Engine rechnet sie
+// innerhalb eines Durchlaufs nach, also zwei Schritte je Durchlauf. Der Baustein ändert nur, wie oft die Schleife läuft.
+// Zeitgesteuert: Auf einem 120-Hz-Bildschirm wird jeder vierte Aufruf weitergereicht, auf einem langsameren Gerät jeder.
+// Abschalten zum Vergleich: ?darstellung=voll (wie die übrigen Sparmaßnahmen).
+//
+// m2TaktMaker(fps, raf, caf) liefert {request, cancel}; getrennt vom Einbau, damit es ohne Browser prüfbar ist.
+function m2TaktMaker(fps, raf, caf) {
+  var period = 1000 / fps, tol = period * 0.25, last = -1e12, next = 1, open = {};
+  function request(cb) {
+    var id = next++;
+    function tick(ts) {
+      if (!(id in open)) return;
+      if (ts - last >= period - tol) {
+        delete open[id];
+        // Rest mitnehmen, damit der Mittelwert stimmt; nach einer Pause nicht nachholen
+        last = (ts - last > 2 * period) ? ts : last + period;
+        cb(ts);
+      } else {
+        open[id] = raf(tick);
+      }
+    }
+    open[id] = raf(tick);
+    return id;
+  }
+  function cancel(id) {
+    if (id in open) { caf(open[id]); delete open[id]; }
+  }
+  return { request: request, cancel: cancel };
+}
+if (typeof window !== 'undefined') {
+  (function () {
+    var voll = /(^|[?&])darstellung=voll(&|$)/.test(window.location.search);
+    window.M2_TAKT = voll ? 0 : 30;
+    if (voll || typeof window.requestAnimationFrame !== 'function') { window.M2_TAKT = 0; return; }
+    // Messung für die Leistungsdiagnose (05.12.2026): Wie lange dauert ein Durchlauf der Spielschleife auf dem
+    // Hauptfaden (n, sum, max in ms), und wie oft ruft der Browser überhaupt auf (roh)? Zwei Zeitabfragen je Durchlauf,
+    // sonst nichts; gelesen und zurückgesetzt wird von der Diagnose des Spiels (window.__m2Arbeit).
+    var z = window.__m2Arbeit = { n: 0, sum: 0, max: 0, roh: 0, t0: performance.now() };
+    var raf0 = window.requestAnimationFrame.bind(window);
+    var t = m2TaktMaker(window.M2_TAKT, function (f) { return raf0(function (ts) { z.roh++; f(ts); }); }, window.cancelAnimationFrame.bind(window));
+    window.requestAnimationFrame = function (cb) {
+      return t.request(function (ts) {
+        var a = performance.now();
+        cb(ts);
+        var d = performance.now() - a;
+        z.n++; z.sum += d; if (d > z.max) z.max = d;
+      });
+    };
+    window.cancelAnimationFrame = t.cancel;
+  })();
+}
+if (typeof module !== 'undefined') module.exports = { m2TaktMaker: m2TaktMaker };
+</script>
+<script>
+// AP17.3 Teil 8: Texte aus dem Sprachkatalog web.csv (beim Bauen eingesetzt: tools/web/web_texte.py).
+// Sprache wie im Spiel (MobbSprache.gewuenschte_sprache): gespeicherte Wahl (vom Spiel gespiegelt), sonst
+// Gerätesprache, sonst Rückfall, sonst Deutsch. Das Startprotokoll bleibt deutsch (Diagnose).
+(function () {
+  const D = {"sprachen": {"de": {"rueckfall": []}, "en": {"rueckfall": []}}, "texte": {"de": {"web.webgl_fehlt": "Dein Browser unterstützt kein WebGL 2.", "web.untertitel": "Die Insel unter dem Weltbaum", "web.laedt": "Lädt …", "web.neu_laden": "Neu laden", "web.startprotokoll": "Startprotokoll", "web.speicher.titel": "Der Speicher deines Browsers antwortet gerade nicht.", "web.speicher.text": "Dein Spielstand ist nicht verloren. Tippe auf „Neu laden“. Hilft das nicht: Safari ganz schließen (im App-Umschalter nach oben wischen) und die Seite neu öffnen.", "web.start_lange.titel": "Der Start dauert ungewöhnlich lange.", "web.start_lange.text": "Dein Spielstand ist nicht verloren. Tippe auf „Neu laden“.", "web.start_fehlgeschlagen": "Start fehlgeschlagen", "web.nicht_unterstuetzt": "Nicht unterstützt: {liste}", "web.decompression": "DecompressionStream (iOS 16.4 oder neuer)", "web.laedt_insel": "Lädt die Insel … {prozent} %", "web.insel_erwacht": "Die Insel erwacht …", "web.cover_beschreibung": "Der Weltbaum mit dem Wurzeltor, davor Grollfels, Nibbit, Moosling und Flimm"}, "en": {"web.webgl_fehlt": "Your browser doesn't support WebGL 2.", "web.untertitel": "The island beneath the World Tree", "web.laedt": "Loading …", "web.neu_laden": "Reload", "web.startprotokoll": "Start log", "web.speicher.titel": "Your browser's storage isn't responding right now.", "web.speicher.text": "Your saved game isn't lost. Tap “Reload”. If that doesn't help, close Safari completely (swipe it up in the app switcher) and open the page again.", "web.start_lange.titel": "Starting is taking unusually long.", "web.start_lange.text": "Your saved game isn't lost. Tap “Reload”.", "web.start_fehlgeschlagen": "Start failed", "web.nicht_unterstuetzt": "Not supported: {liste}", "web.decompression": "DecompressionStream (iOS 16.4 or newer)", "web.laedt_insel": "Loading the island … {prozent} %", "web.insel_erwacht": "The island is waking up …", "web.cover_beschreibung": "The World Tree with the Root Gate, and in front of it Grollfels, Nibbit, Moosling and Flimm"}}};
+  const da = Object.keys(D.texte);
+  let wahl = 'auto';
+  try { wahl = localStorage.getItem('mobbmobs_sprache') || 'auto'; } catch (e) {}
+  let s = 'de';
+  if (wahl !== 'auto' && da.includes(wahl)) s = wahl;
+  else {
+    const g = String(navigator.language || '').toLowerCase().split(/[-_]/)[0];
+    if (da.includes(g)) s = g;
+    else for (const r of ((D.sprachen[g] || {}).rueckfall || [])) { if (da.includes(r)) { s = r; break; } }
+  }
+  const kette = [s].concat((D.sprachen[s] || {}).rueckfall || [], ['de']);
+  window.mobbText = function (k, werte) {
+    let t = k;
+    for (const c of kette) { if (D.texte[c] && D.texte[c][k] !== undefined) { t = D.texte[c][k]; break; } }
+    return t.replace(/\{(\w+)\}/g, function (m, n) { return werte && werte[n] !== undefined ? String(werte[n]) : m; });
+  };
+  document.documentElement.lang = s;
+  if (s !== 'de') {
+    document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = mobbText(el.dataset.t); });
+    document.querySelectorAll('[data-t-aria]').forEach(function (el) { el.setAttribute('aria-label', mobbText(el.dataset.tAria)); });
+  }
+})();
+</script>
+<script>
+// Ladebildschirm (L-1): echte Fortschrittsanzeige (onProgress der Engine), keine künstliche Wartezeit, keine Tipps.
+(function () {
+  const sky = document.getElementById('sky');
+  for (let i = 0; i < 22; i++) {
+    const m = document.createElement('span'); m.className = 'mote';
+    const s = 3 + Math.random() * 6; m.style.width = m.style.height = s + 'px';
+    m.style.left = (Math.random() * 100) + '%'; m.style.top = (55 + Math.random() * 60) + '%';
+    m.style.animationDuration = (12 + Math.random() * 14) + 's'; m.style.animationDelay = (-Math.random() * 24) + 's';
+    m.style.opacity = .3 + Math.random() * .45; sky.appendChild(m);
+  }
+})();
+</script>
+<script>
+// Godot fordert index.wasm und index.pck an; ausgeliefert werden komprimierte Fassungen.
+(function () {
+  const realFetch = window.fetch.bind(window);
+  const map = { 'index.wasm': ['engine.gz.wasm', 'application/wasm'], 'index.pck': ['data.gz.wasm', 'application/octet-stream'] };
+  window.fetch = function (input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    for (const k in map) {
+      if (url.split('?')[0].endsWith(k)) {
+        // ?v=<Build>: jede Veröffentlichung hat eigene Adressen, damit Safari nie alte (oder halb geladene)
+        // Spieldateien aus dem Zwischenspeicher mit einer neuen Seite mischt.
+        startLog('Lade ' + map[k][0]);
+        return realFetch(map[k][0] + '?v=d30144ca6d', { cache: 'no-cache' }).then(function (r) {
+          if (!r.ok) throw new Error('Datei fehlt: ' + map[k][0] + ' (HTTP ' + r.status + ')');
+          return new Response(r.body.pipeThrough(new DecompressionStream('gzip')), { status: 200, headers: { 'Content-Type': map[k][1] } });
+        });
+      }
+    }
+    return realFetch(input, init);
+  };
+})();
+</script>
+<script>
+// ---------------- Startprotokoll und Absicherung des Spielstand-Speichers ----------------
+// Ursache des Start-Hängers (iPhone-Test 12.11.2026): Godot öffnet beim Start die IndexedDB des Browsers (dort liegt
+// user://, also der Spielstand) und wartet ohne Zeitlimit auf die Antwort. iOS-Safari beantwortet diese Anfrage nach
+// dem Zurückkehren aus dem Hintergrund manchmal nie (bekannter WebKit-Fehler: Verbindung zum IndexedDB-Server verloren)
+// – der Ladebildschirm blieb dann für immer bei „Die Insel erwacht …“ stehen.
+// Abhilfe: Jede Öffnungsanfrage bekommt ein Zeitlimit und wird mehrfach neu gestellt; antwortet der Speicher gar nicht,
+// startet das Spiel NICHT ohne Spielstand (sonst sähe es so aus, als wäre er weg), sondern zeigt einen Hinweis mit
+// „Neu laden“. Der gespeicherte Stand wird dabei nie verändert oder gelöscht.
+window.__startLog = [];
+window.startLog = function (msg) {
+  const t = (performance.now() / 1000).toFixed(1);
+  window.__startLog.push(t + ' s  ' + msg);
+  console.log('[Start] ' + msg);
+};
+startLog('Seite geladen (' + navigator.userAgent.replace(/^.*?\(([^)]*)\).*$/, '$1') + ')');
+window.showStartProblem = function (title, text) {
+  document.getElementById('loader').classList.add('problem');
+  const note = document.getElementById('note');
+  note.hidden = false;
+  note.innerHTML = '';
+  const b = document.createElement('b'); b.textContent = title; note.appendChild(b);
+  const p = document.createElement('div'); p.textContent = text; p.style.marginTop = '6px'; note.appendChild(p);
+  const btn = document.createElement('button'); btn.textContent = mobbText('web.neu_laden');
+  btn.style.cssText = 'margin-top:12px;font:800 17px "Nunito",system-ui,sans-serif;padding:12px 26px;border:0;border-radius:14px;background:#ffc24a;color:#3a1d00';
+  btn.onclick = function () { location.reload(); };
+  note.appendChild(btn);
+  const log = document.createElement('details'); log.style.cssText = 'margin-top:10px;text-align:left;color:#cfd5ff;font:12px/1.4 ui-monospace,monospace';
+  const sum = document.createElement('summary'); sum.textContent = mobbText('web.startprotokoll'); log.appendChild(sum);
+  const pre = document.createElement('pre'); pre.style.whiteSpace = 'pre-wrap'; pre.textContent = window.__startLog.join('\n'); log.appendChild(pre);
+  note.appendChild(log);
+};
+(function () {
+  if (typeof indexedDB === 'undefined') return;
+  const realOpen = indexedDB.open.bind(indexedDB);
+  const TRY_MS = 2500, TRIES = 4;
+  indexedDB.open = function (name, version) {
+    // Stellvertreter-Anfrage: Godot (Emscripten IDBFS) setzt onsuccess/onerror/onupgradeneeded darauf.
+    const fake = { result: undefined, error: null, transaction: null, readyState: 'pending', onsuccess: null, onerror: null, onupgradeneeded: null, onblocked: null };
+    let attempt = 0, done = false, timer = null;
+    function ev(target) { return { target: target, preventDefault: function () {}, stopPropagation: function () {} }; }
+    function tryOpen() {
+      attempt++;
+      const mine = attempt;
+      startLog('Spielstand-Speicher öffnen (' + name + ', Versuch ' + mine + ')');
+      let req;
+      try { req = version === undefined ? realOpen(name) : realOpen(name, version); }
+      catch (e) { done = true; fake.error = e; fake.readyState = 'done'; if (fake.onerror) fake.onerror(ev(fake)); return; }
+      req.onupgradeneeded = function (e) {
+        if (done) return;
+        fake.result = req.result; fake.transaction = req.transaction;
+        startLog('Spielstand-Speicher wird eingerichtet');
+        if (fake.onupgradeneeded) fake.onupgradeneeded(ev(fake));
+      };
+      req.onsuccess = function () {
+        if (done) { try { req.result.close(); } catch (e) {} return; }   // verspätete Antwort eines älteren Versuchs
+        done = true; clearTimeout(timer);
+        fake.result = req.result; fake.readyState = 'done';
+        startLog('Spielstand-Speicher bereit (Versuch ' + mine + ')');
+        if (fake.onsuccess) fake.onsuccess(ev(fake));
+      };
+      req.onerror = function (e) {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        fake.error = req.error; fake.readyState = 'done';
+        startLog('Spielstand-Speicher Fehler: ' + (req.error && req.error.message));
+        if (e && e.preventDefault) e.preventDefault();
+        if (fake.onerror) fake.onerror(ev(fake));
+      };
+      req.onblocked = function () { startLog('Spielstand-Speicher blockiert (anderer Tab?)'); };
+      timer = setTimeout(function () {
+        if (done) return;
+        if (attempt < TRIES) { startLog('Spielstand-Speicher antwortet nicht – neuer Versuch'); tryOpen(); return; }
+        startLog('Spielstand-Speicher antwortet nicht – Start angehalten');
+        window.__storageStuck = true;
+        showStartProblem(mobbText('web.speicher.titel'), mobbText('web.speicher.text'));
+      }, TRY_MS);
+    }
+    tryOpen();
+    return fake;
+  };
+})();
+</script>
+<script>
+// Mobbmobs 2 – lokales Fehlerprotokoll im Browser (P3). NUR in Entwicklungs- und Testversionen.
+//
+// Der Web-Bau fügt dieses Skript nur mit M2_DIAG=1 in den Ladebildschirm ein (Arbeitskopie); ohne M2_DIAG ist es nicht
+// im Build. Gegenstück im Spiel: src/mobbmobs2/diag/m2_diag.gd (Zustand, Wächter, Dialog, Tipps).
+//
+// - erfasst JavaScript- und Godot-Fehler (onerror, unhandledrejection, console.error), Warnungen (nur Verlauf),
+//   Ladezeiten und Startprobleme des Ladebildschirms, Sichtbarkeit und das Lebenszeichen des Spiels;
+// - speichert alles NUR lokal (localStorage, diese und die vorherige Sitzung, auch nach Neuladen oder Absturz);
+// - erzeugt Berichte im Format m2-fehlerbericht/1 (JSON Lines) und die Kurzform wie tools/mobbmobs2/test/fehlerbericht.py;
+// - „Fehlerbericht teilen“ über die Teilen-Funktion des Geräts (Web Share), sonst Kopieren oder Datei.
+// Keine automatische Übertragung. Das Bedienfeld ist reines HTML außerhalb des Spiels und funktioniert auch, wenn der
+// Spielzustand blockiert ist.
+(function () {
+  'use strict';
+  var BUILD = 'd30144ca6d';
+  window.__M2_BUILD = BUILD;
+  var FORMAT = 'm2-fehlerbericht/1', VERSION = 'diag-3', KEY = 'm2diag.v1';
+  var MAX_EVENTS = 300, VERLAUF = 40, MAX_BEFUNDE = 60, MAX_MESSUNGEN = 60, START_SCHWELLE_MS = 25000, LEBENSZEICHEN_MS = 8000, HAENGT_MS = 20000;
+  var T0 = Date.now();
+  var ui = { update: function () {} };            // Bedienfeld (wird unten gebaut)
+  var phase = 'Ladebildschirm', tLoaded = 0, tStarted = 0;
+  var cost = 0;                                   // eigene Rechenzeit in ms
+  function timed(fn) { return function () { var a = performance.now(); try { return fn.apply(this, arguments); } finally { cost += performance.now() - a; } }; }
+
+  // ------------------------------------------------------------ F1: WebGL-Zähler (nur Testversion, nur Messung)
+  // Zählt die vom Spiel angelegten und freigegebenen WebGL-Objekte (erfasst) und schätzt den Speicherbedarf der
+  // Texturen, Puffer und Renderpuffer aus den Hochladeaufrufen (geschätzt: Format × Größe, Mip-Stufen pauschal 4/3).
+  // Keine dauerhaften Verweise: Objektdaten stehen in einer WeakMap, die gebundenen Objekte werden nur im Augenblick des
+  // Hochladens über getParameter erfragt. Zeichenaufrufe und Bindungen werden nicht umhüllt (Aufwand: nur Anlegen,
+  // Freigeben, Hochladen). Höchstwerte seit dem letzten Auslesen halten kurze Spitzen fest.
+  var gl = { neu: {}, erfasst: {}, angelegt: 0, freigegeben: 0, bytes: { textur: 0, puffer: 0, renderpuffer: 0 }, max: {}, aufrufe: 0, kosten_ms: 0, aktiv: false };
+  (function () {
+    var meta = typeof WeakMap === 'function' ? new WeakMap() : null;
+    if (!meta) return;
+    var ARTEN = { Texture: 'texturen', Buffer: 'puffer', Program: 'programme', Shader: 'shader', Framebuffer: 'framebuffer', Renderbuffer: 'renderpuffer', VertexArray: 'vertexarrays', Query: 'abfragen', Sampler: 'sampler', Sync: 'sync' };
+    var BPP = { 0x8058: 4, 0x8C43: 4, 0x1908: 4, 0x1907: 3, 0x8051: 3, 0x8229: 1, 0x822B: 2, 0x1909: 1, 0x190A: 2, 0x1906: 1, 0x881A: 8, 0x8814: 16, 0x822D: 2, 0x822F: 4, 0x822E: 4, 0x8230: 8,
+      0x8C3A: 4, 0x8C3D: 4, 0x8059: 4, 0x81A5: 2, 0x81A6: 3, 0x8CAC: 4, 0x88F0: 4, 0x8CAD: 8, 0x8D62: 2, 0x8056: 2, 0x8057: 2, 0x8D48: 1, 0x8815: 12, 0x881B: 6 };
+    function bpp(f) { return BPP[f] || 4; }
+    function spitze() { for (var k in gl.erfasst) gl.max[k] = Math.max(gl.max[k] || 0, gl.erfasst[k]); var b = gl.bytes; ['textur', 'puffer', 'renderpuffer'].forEach(function (k) { gl.max[k + '_bytes'] = Math.max(gl.max[k + '_bytes'] || 0, b[k]); }); }
+    function setzeBytes(o, art, n) { if (!o) return; var m = meta.get(o); if (!m) { m = { art: art, bytes: 0, lebt: true }; meta.set(o, m); } if (!m.lebt) return; gl.bytes[art] += n - m.bytes; m.bytes = n; }
+    function bindung(g, ziel, art) {
+      var q = art === 'textur' ? ({ 0x0DE1: 0x8069, 0x8513: 0x8514, 0x8C1A: 0x8C1D, 0x806F: 0x806A })[ziel] || (ziel >= 0x8515 && ziel <= 0x851A ? 0x8514 : 0)
+        : art === 'puffer' ? ({ 0x8892: 0x8894, 0x8893: 0x8895, 0x8A11: 0x8A28, 0x8F36: 0x8F36, 0x8F37: 0x8F37, 0x88EB: 0x88ED, 0x88EC: 0x88EF, 0x8C8E: 0x8C8F })[ziel] || 0
+        : 0x8CA7;
+      try { return q ? g.getParameter(q) : null; } catch (e) { return null; }
+    }
+    function huelle(proto) {
+      if (!proto || proto.__m2gl) return;
+      proto.__m2gl = true;
+      gl.aktiv = true;
+      Object.keys(ARTEN).forEach(function (n) {
+        var an = proto['create' + n], ab = proto['delete' + n], art = ARTEN[n];
+        if (typeof an === 'function') proto['create' + n] = function () {
+          var o = an.apply(this, arguments), a = performance.now();
+          if (o) { gl.erfasst[art] = (gl.erfasst[art] || 0) + 1; gl.angelegt++; gl.neu[art] = (gl.neu[art] || 0) + 1; meta.set(o, { art: art === 'texturen' ? 'textur' : art === 'puffer' ? 'puffer' : art === 'renderpuffer' ? 'renderpuffer' : art, bytes: 0, lebt: true }); spitze(); }
+          gl.aufrufe++; gl.kosten_ms += performance.now() - a; return o;
+        };
+        if (typeof ab === 'function') proto['delete' + n] = function (o) {
+          var a = performance.now(), m = o ? meta.get(o) : null;
+          if (m && m.lebt) { m.lebt = false; gl.erfasst[art] = (gl.erfasst[art] || 0) - 1; gl.freigegeben++; if (gl.bytes[m.art] !== undefined) gl.bytes[m.art] -= m.bytes; m.bytes = 0; }
+          gl.aufrufe++; gl.kosten_ms += performance.now() - a; return ab.apply(this, arguments);
+        };
+      });
+      // Sync-Objekte entstehen über fenceSync (kein createSync)
+      var fs = proto.fenceSync;
+      if (typeof fs === 'function') proto.fenceSync = function () {
+        var o = fs.apply(this, arguments), a = performance.now();
+        if (o) { gl.erfasst.sync = (gl.erfasst.sync || 0) + 1; gl.angelegt++; gl.neu.sync = (gl.neu.sync || 0) + 1; meta.set(o, { art: 'sync', bytes: 0, lebt: true }); }
+        gl.aufrufe++; gl.kosten_ms += performance.now() - a; return o;
+      };
+      function upload(name, rechne) {
+        var f = proto[name]; if (typeof f !== 'function') return;
+        proto[name] = function () {
+          var r = f.apply(this, arguments), a = performance.now();
+          try { rechne(this, arguments); spitze(); } catch (e) {}
+          gl.aufrufe++; gl.kosten_ms += performance.now() - a; return r;
+        };
+      }
+      function textur(g, ziel, stufen, n) {
+        var o = bindung(g, ziel, 'textur'); if (!o) return;
+        var m = meta.get(o) || { bytes: 0 }, flaechen = (ziel >= 0x8515 && ziel <= 0x851A) ? 6 : 1;
+        var neu = Math.round(n * flaechen * (stufen > 1 ? 4 / 3 : 1));
+        setzeBytes(o, 'textur', (ziel >= 0x8515 && ziel <= 0x851A) ? Math.max(m.bytes || 0, neu) : neu);
+      }
+      upload('texStorage2D', function (g, a) { textur(g, a[0], a[1], a[3] * a[4] * bpp(a[2])); });
+      upload('texStorage3D', function (g, a) { textur(g, a[0], a[1], a[3] * a[4] * a[5] * bpp(a[2])); });
+      upload('texImage2D', function (g, a) { if (a[1] === 0 && typeof a[3] === 'number' && typeof a[4] === 'number') textur(g, a[0], 2, a[3] * a[4] * bpp(a[2])); });
+      upload('texImage3D', function (g, a) { if (a[1] === 0) textur(g, a[0], 2, a[3] * a[4] * a[5] * bpp(a[2])); });
+      // WebGL2 (Emscripten): Daten kommen als ganzer WebAssembly-Speicher (HEAPU8) mit Versatz und Länge – zählen darf
+      // nur die angegebene Länge, nicht der ganze Speicher
+      function laenge(d, versatz, n) {
+        if (typeof d === 'number') return d;
+        if (!d) return 0;
+        var e = d.BYTES_PER_ELEMENT || 1;
+        if (typeof n === 'number') return n * e;
+        return Math.max(0, (d.byteLength || 0) - (typeof versatz === 'number' ? versatz * e : 0));
+      }
+      upload('compressedTexImage2D', function (g, a) { if (a[1] === 0) textur(g, a[0], 2, laenge(a[6], a[7], a[8])); });
+      upload('bufferData', function (g, a) { setzeBytes(bindung(g, a[0], 'puffer'), 'puffer', laenge(a[1], a[3], a[4])); });
+      upload('renderbufferStorage', function (g, a) { setzeBytes(bindung(g, a[0], 'renderpuffer'), 'renderpuffer', a[2] * a[3] * bpp(a[1])); });
+      upload('renderbufferStorageMultisample', function (g, a) { setzeBytes(bindung(g, a[0], 'renderpuffer'), 'renderpuffer', a[3] * a[4] * bpp(a[2]) * Math.max(1, a[1])); });
+    }
+    try { if (window.WebGL2RenderingContext) huelle(WebGL2RenderingContext.prototype); if (window.WebGLRenderingContext) huelle(WebGLRenderingContext.prototype); } catch (e) {}
+  })();
+  // Auslesen für das Spiel (Puls und Messpunkte): erfasste Objektzahlen getrennt vom geschätzten Speicher; zuruecksetzen:
+  // Höchstwerte danach neu sammeln
+  window.__m2_webgl = function (zuruecksetzen) {
+    var mb = function (b) { return Math.round(b / 104857.6) / 10; };
+    var r = { gl_aktiv: gl.aktiv, gl_texturen: gl.erfasst.texturen || 0, gl_puffer: gl.erfasst.puffer || 0, gl_programme: gl.erfasst.programme || 0,
+      gl_shader: gl.erfasst.shader || 0, gl_framebuffer: gl.erfasst.framebuffer || 0, gl_renderpuffer: gl.erfasst.renderpuffer || 0, gl_vertexarrays: gl.erfasst.vertexarrays || 0,
+      gl_angelegt: gl.angelegt, gl_freigegeben: gl.freigegeben,
+      gl_textur_mb_geschaetzt: mb(gl.bytes.textur), gl_puffer_mb_geschaetzt: mb(gl.bytes.puffer), gl_renderpuffer_mb_geschaetzt: mb(gl.bytes.renderpuffer),
+      // Höchstwert seit dem letzten Auslesen, mindestens der aktuelle Wert
+      gl_texturen_max: Math.max(gl.max.texturen || 0, gl.erfasst.texturen || 0), gl_textur_max_mb_geschaetzt: mb(Math.max(gl.max.textur_bytes || 0, gl.bytes.textur)),
+      gl_puffer_max_mb_geschaetzt: mb(Math.max(gl.max.puffer_bytes || 0, gl.bytes.puffer)),
+      gl_messaufrufe: gl.aufrufe, gl_messkosten_ms: Math.round(gl.kosten_ms * 10) / 10 };
+    // Durchsatz je Objektart (angelegt seit dem Seitenstart; Differenz zweier Punkte = Durchsatz)
+    for (var a in gl.neu) r['gl_neu_' + a] = gl.neu[a];
+    if (zuruecksetzen) gl.max = {};
+    return r;
+  };
+
+  // ------------------------------------------------------------ F1 (11.12.2026): Web-Audio-Zähler (nur Testversion, nur Messung)
+  // Die Klangwiedergabe des Spiels (Godot „Sample“) legt Klangpuffer und Audio-Worklets außerhalb des WebAssembly-Speichers
+  // an. Gezählt wird beim Anlegen (gemessen: Anzahl, Größe = Kanäle × Länge × 4 Byte), beim Beenden (gemessen: „ended“ an
+  // Worklets, Ende-Ereignis der Wiedergabe) und bei der Freigabe durch den Browser (gemessen, aber verzögert: Meldung der
+  // Speicherbereinigung über FinalizationRegistry). Gehalten = angelegt − freigemeldet; das überschätzt, solange die
+  // Speicherbereinigung noch nicht gelaufen ist (geschätzt). Nicht erfassbar: interner Speicher des Audiosystems, Kopien in
+  // der Wiedergabe, Puffer der Klangausgabe. Keine Verweise: weder Puffer noch Knoten werden aufbewahrt; die Registry hält
+  // nur Zahlen, die Hüllen hängen am Objekt selbst.
+  var au = { aktiv: false, puffer_neu: 0, puffer_bytes_neu: 0, puffer_frei: 0, puffer_bytes_frei: 0,
+    worklets_neu: 0, worklets_beendet: 0, worklets_frei: 0, wiedergaben_neu: 0, wiedergaben_ende: 0, max_gehalten_bytes: 0, aufrufe: 0, kosten_ms: 0, kontexte: 0 };
+  (function () {
+    var C = window.AudioContext || window.webkitAudioContext, B = window.BaseAudioContext || C;
+    if (!C || !B || !B.prototype || typeof FinalizationRegistry !== 'function') return;
+    var frei = new FinalizationRegistry(function (x) {
+      if (x.art === 'puffer') { au.puffer_frei++; au.puffer_bytes_frei += x.bytes; } else if (x.art === 'worklet') au.worklets_frei++;
+    });
+    function spitze() { var g = au.puffer_bytes_neu - au.puffer_bytes_frei; if (g > au.max_gehalten_bytes) au.max_gehalten_bytes = g; }
+    var cb = B.prototype.createBuffer;
+    if (typeof cb === 'function') B.prototype.createBuffer = function (kanaele, laenge) {
+      var b = cb.apply(this, arguments), a = performance.now();
+      try { var n = (kanaele | 0) * (laenge | 0) * 4; au.puffer_neu++; au.puffer_bytes_neu += n; frei.register(b, { art: 'puffer', bytes: n }); spitze(); } catch (e) {}
+      au.aufrufe++; au.kosten_ms += performance.now() - a; return b;
+    };
+    var cs = B.prototype.createBufferSource;
+    if (typeof cs === 'function') B.prototype.createBufferSource = function () {
+      var q = cs.apply(this, arguments), a = performance.now();
+      try { au.wiedergaben_neu++; q.addEventListener('ended', function () { au.wiedergaben_ende++; }, { once: true }); } catch (e) {}
+      au.aufrufe++; au.kosten_ms += performance.now() - a; return q;
+    };
+    var W = window.AudioWorkletNode;
+    if (typeof W === 'function') {
+      var H = function (ctx, name, opt) {
+        var n = new W(ctx, name, opt), a = performance.now();
+        try {
+          au.worklets_neu++; frei.register(n, { art: 'worklet' });
+          var port = n.port, pm = port.postMessage;
+          port.postMessage = function (m) { if (m && m.type === 'ended') au.worklets_beendet++; return pm.apply(port, arguments); };
+        } catch (e) {}
+        au.aufrufe++; au.kosten_ms += performance.now() - a; return n;
+      };
+      H.prototype = W.prototype;
+      window.AudioWorkletNode = H;
+    }
+    // Angelegte Audio-Kontexte (gemessen; klangfreie Diagnose: 0 = Web Audio wurde nie gestartet)
+    var K = window.AudioContext;
+    if (typeof K === 'function') {
+      var HK = function (opt) { var k = new K(opt); au.kontexte++; return k; };
+      HK.prototype = K.prototype;
+      window.AudioContext = HK;
+      if (window.webkitAudioContext === K) window.webkitAudioContext = HK;
+    }
+    au.aktiv = true;
+  })();
+  // Auslesen für das Spiel (Puls und Messpunkte); zuruecksetzen: Höchstwert danach neu sammeln
+  window.__m2_audio = function (zuruecksetzen) {
+    var mb = function (b) { return Math.round(b / 104857.6) / 10; };
+    var r = { audio_aktiv: au.aktiv, audio_puffer_neu: au.puffer_neu, audio_puffer_mb_neu: mb(au.puffer_bytes_neu),
+      audio_puffer_frei: au.puffer_frei, audio_puffer_mb_frei: mb(au.puffer_bytes_frei),
+      audio_puffer_mb_gehalten_geschaetzt: mb(au.puffer_bytes_neu - au.puffer_bytes_frei), audio_puffer_max_mb_geschaetzt: mb(Math.max(au.max_gehalten_bytes, au.puffer_bytes_neu - au.puffer_bytes_frei)),
+      audio_worklets_neu: au.worklets_neu, audio_worklets_beendet: au.worklets_beendet, audio_worklets_frei: au.worklets_frei,
+      audio_kontexte: au.kontexte, audio_wiedergaben_neu: au.wiedergaben_neu, audio_wiedergaben_aktiv: au.wiedergaben_neu - au.wiedergaben_ende,
+      audio_messkosten_ms: Math.round(au.kosten_ms * 10) / 10 };
+    if (zuruecksetzen) au.max_gehalten_bytes = au.puffer_bytes_neu - au.puffer_bytes_frei;
+    return r;
+  };
+
+  // ------------------------------------------------------------ Datenschutz (wie fehlerbericht_format.json)
+  var MUSTER = [
+    [/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '‹E-Mail›'],
+    [/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, '‹IP›'],
+    [/(?:\/home\/|\/Users\/|\/root\/|[A-Za-z]:\\Users\\)[^\s'")]*/g, '‹Pfad›'],
+    [/Mozilla\/5\.0[^\n]*/g, '‹Browser›']
+  ];
+  var names = [];                                 // vom Spieler vergebene Namen – nur im Speicher, nie gespeichert
+  function esc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function clean(t, n) {
+    t = String(t == null ? '' : t);
+    for (var i = 0; i < MUSTER.length; i++) t = t.replace(MUSTER[i][0], MUSTER[i][1]);
+    for (var j = 0; j < names.length; j++) if (names[j]) t = t.replace(new RegExp(esc(names[j]), 'gi'), '‹Name›');
+    t = t.replace(/https?:\/\/[^\s)'"]+/g, function (u) { return u.split(/[?#]/)[0].replace(/^https?:\/\/[^/]+/, ''); });
+    if (n && t.length > n) t = t.slice(0, n - 1) + '…';
+    return t;
+  }
+  function pad(x) { return (x < 10 ? '0' : '') + x; }
+  function iso(ms) { return new Date(ms).toISOString().replace(/\.\d+Z$/, 'Z'); }
+  function uhr(ms) { var d = new Date(ms || Date.now()); return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); }
+
+  // ------------------------------------------------------------ SHA-1 (Befund-ID wie fehlerbericht.befund_id)
+  function sha1(str) {
+    var b = unescape(encodeURIComponent(str)), n = b.length, w = [], i;
+    for (i = 0; i < n; i++) w[i >> 2] |= b.charCodeAt(i) << (24 - (i % 4) * 8);
+    w[n >> 2] |= 0x80 << (24 - (n % 4) * 8); w[(((n + 8) >> 6) << 4) + 15] = n * 8;
+    var h0 = 0x67452301, h1 = 0xEFCDAB89, h2 = 0x98BADCFE, h3 = 0x10325476, h4 = 0xC3D2E1F0, x = [];
+    for (i = 0; i < w.length; i += 16) {
+      var a = h0, bb = h1, c = h2, d = h3, e = h4;
+      for (var t = 0; t < 80; t++) {
+        x[t] = t < 16 ? (w[i + t] | 0) : ((x[t - 3] ^ x[t - 8] ^ x[t - 14] ^ x[t - 16]) << 1 | (x[t - 3] ^ x[t - 8] ^ x[t - 14] ^ x[t - 16]) >>> 31);
+        var f = t < 20 ? (bb & c | ~bb & d) + 0x5A827999 : t < 40 ? (bb ^ c ^ d) + 0x6ED9EBA1 : t < 60 ? (bb & c | bb & d | c & d) + 0x8F1BBCDC : (bb ^ c ^ d) + 0xCA62C1D6;
+        var tmp = ((a << 5 | a >>> 27) + f + e + x[t]) | 0;
+        e = d; d = c; c = bb << 30 | bb >>> 2; bb = a; a = tmp;
+      }
+      h0 = h0 + a | 0; h1 = h1 + bb | 0; h2 = h2 + c | 0; h3 = h3 + d | 0; h4 = h4 + e | 0;
+    }
+    return [h0, h1, h2, h3, h4].map(function (v) { return ('00000000' + (v >>> 0).toString(16)).slice(-8); }).join('');
+  }
+  function befundId(b) {
+    var fs = b.fundstelle || {};
+    return sha1([b.titel || '', b.bereich || '', fs.datei || '', fs.funktion || '', fs.szenario || '', fs.schritt || ''].join('|')).slice(0, 10);
+  }
+
+  // ------------------------------------------------------------ Gerät (grob)
+  // Gerät grob aus der Browserkennung. iOS-Version und Safari-Version getrennt: Seit iOS 26 meldet Safari in der
+  // Kennung eine eingefrorene System-Version (18_x) bzw. gar keine; die Safari-Hauptversion entspricht dann der
+  // iOS-Hauptversion („iOS 27 (laut Safari)“). Ältere Geräte: Version aus „OS 17_4 like Mac OS X“.
+  function parseUA(ua, touch) {
+    var u = {}, m;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch > 1);
+    if (ios) {
+      var os = (m = ua.match(/OS (\d+)[_.\d]* like Mac/)) ? +m[1] : 0;
+      var saf = (m = ua.match(/Version\/(\d+)(?:\.(\d+))?/)) ? +m[1] : 0;
+      var safVoll = m ? m[1] + (m[2] ? '.' + m[2] : '') : '';
+      if (saf >= 26 && (!os || os < saf)) u.system = 'iOS ' + saf + ' (laut Safari)';
+      else u.system = os ? 'iOS ' + os : (saf ? 'iOS ' + saf + ' (laut Safari)' : 'iOS (Version unbekannt)');
+      if (/CriOS|FxiOS|EdgiOS/.test(ua)) { u.plattform = 'sonstige'; u.browser = /CriOS/.test(ua) ? 'Chrome (iOS)' : 'anderer Browser'; }
+      else { u.plattform = 'ios-safari'; u.browser = safVoll ? 'Safari ' + safVoll : 'Safari (Version unbekannt)'; }
+    } else if (/Android/.test(ua)) {
+      m = ua.match(/Android (\d+)/); u.system = 'Android' + (m ? ' ' + m[1] : '');
+      m = ua.match(/Chrome\/(\d+)/); u.plattform = m ? 'android-chrome' : 'sonstige'; if (m) u.browser = 'Chrome ' + m[1];
+    } else if (/Chrome\/(\d+)/.test(ua) && !/Edg\//.test(ua)) {
+      u.plattform = 'desktop-chrome'; u.browser = 'Chrome ' + ua.match(/Chrome\/(\d+)/)[1];
+      u.system = /Mac OS X/.test(ua) ? 'macOS' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : '';
+    } else if (/Safari\//.test(ua) && /Mac OS X/.test(ua)) {
+      u.plattform = 'desktop-safari'; m = ua.match(/Version\/(\d+)/); u.browser = 'Safari' + (m ? ' ' + m[1] : ''); u.system = 'macOS';
+    } else u.plattform = 'sonstige';
+    return u;
+  }
+  function umgebung() {
+    var u = parseUA(navigator.userAgent, navigator.maxTouchPoints || 0);
+    u.bild = (screen.width | 0) + 'x' + (screen.height | 0);
+    u.ausrichtung = innerWidth > innerHeight ? 'quer' : 'hoch';
+    for (var k in u) if (!u[k]) delete u[k];
+    return u;
+  }
+
+  // ------------------------------------------------------------ Sitzungen (lokal)
+  function laden() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  var store = laden();
+  var LAUF_ID = 'geraet-' + iso(T0).replace(/[-:]/g, '') + '-' + BUILD;
+  var cur = { lauf: { format: FORMAT, art: 'lauf', lauf_id: LAUF_ID, quelle: 'geraet', build: BUILD, start: iso(T0), umgebung: umgebung() },
+              befunde: [], events: [], state: null, closed: false, saved: T0 };
+  // F1 (11.12.2026): Frühere Sitzungen (bis zu ALT_MAX) liegen unverändert unter eigenem Schlüssel und werden nur beim
+  // Start einmal geschrieben; laufend gespeichert wird nur die aktuelle Sitzung. Ein Absturz geht so nicht verloren,
+  // wenn danach mehrmals neu gestartet wird (iPhone-Praxistest 11.12.: nur die letzte Sitzung war noch da).
+  var KEY_ALT = KEY + '.alt', ALT_MAX = 4;
+  var alte = [];
+  try { alte = JSON.parse(localStorage.getItem(KEY_ALT) || '[]') || []; } catch (e) { alte = []; }
+  alte = (store.sessions || []).concat(alte).filter(function (s) { return s && s.lauf; }).slice(0, ALT_MAX);
+  var prev = alte[0] || null;
+  store.sessions = [cur];
+  function altSpeichern() {
+    for (var n = alte.length; n >= 0; n--) {
+      try { localStorage.setItem(KEY_ALT, JSON.stringify(alte.slice(0, n))); return; }
+      catch (e) {}                                // Speicher voll: älteste Sitzung zuerst opfern
+    }
+  }
+  altSpeichern();
+  var saveTimer = 0;
+  function speichern() {
+    clearTimeout(saveTimer); saveTimer = 0;
+    var a = performance.now();
+    cur.saved = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(store)); }
+    catch (e) {                                   // Speicher voll: ältere Ereignisse kürzen, älteste frühere Sitzung opfern
+      cur.events = cur.events.slice(-120);
+      if (alte.length) { alte.pop(); altSpeichern(); }
+      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e2) {}
+    }
+    cost += performance.now() - a;
+  }
+  function bald() { if (!saveTimer) saveTimer = setTimeout(speichern, 1500); }
+
+  function ev(text) {
+    cur.events.push(clean(uhr() + ' ' + text, 158));
+    if (cur.events.length > MAX_EVENTS) cur.events.splice(0, cur.events.length - MAX_EVENTS);
+    bald();
+  }
+
+  // ------------------------------------------------------------ Befunde
+  var TILT = function () { var t = window.mobTilt; return t ? { tilt_permission: String(t.permission), tilt_events: t.count | 0, page_hidden: !!t.hidden } : {}; };
+  function zustand() {
+    var z = {}, s = (cur.state && cur.state.zustand) || {}, k;
+    for (k in s) if (s[k] === null || typeof s[k] !== 'object') z[k] = typeof s[k] === 'string' ? clean(s[k], 120) : s[k];
+    var t = TILT(); for (k in t) z[k] = t[k];    // Neigung immer aktuell aus der Brücke (auch wenn das Spiel steht)
+    return z;
+  }
+  function istMessung(b) {   // Messung, kein Fehler (K06: auch Messwerte der Spielbereiche, erkennbar am Text – gleiche Regel wie m2_diag.gd)
+    return ((b && b.fundstelle) || {}).szenario === 'Bildraten-Statistik' || String(((b && b.fehler) || {}).meldung || '').indexOf('Messung, kein Fehler') === 0;
+  }
+  function fehlerZahl(s) { var n = 0; for (var i = 0; i < s.befunde.length; i++) if (!istMessung(s.befunde[i])) n++; return n; }
+  // Praxistest 07.12.: Leistungshinweise (Bildrate, Ladezeit) sind keine Fehler – sie werden am Knopf getrennt gezählt
+  function leistungZahl(s) { var n = 0; for (var i = 0; i < s.befunde.length; i++) if (!istMessung(s.befunde[i]) && s.befunde[i].schweregrad === 'performance') n++; return n; }
+  function addBefund(b, ausSpiel) {
+    if (!b.befund_id) b.befund_id = befundId(b);
+    for (var i = 0; i < cur.befunde.length; i++) {
+      if (cur.befunde[i].befund_id === b.befund_id) {
+        var a = cur.befunde[i];
+        if (ausSpiel && b.messwerte) {   // P4c: Spiel meldet zusammengefasste Messwerte (Bildzeit-Spitzen) erneut – Werte ersetzen
+          a.messwerte = b.messwerte; if (b.tatsaechlich) a.tatsaechlich = b.tatsaechlich;
+          a.wiederholungen = b.wiederholungen || (a.wiederholungen || 1) + 1;
+        } else a.wiederholungen = (a.wiederholungen || 1) + 1;
+        bald(); ui.update(); return a;
+      }
+    }
+    if (!istMessung(b) && fehlerZahl(cur) >= MAX_BEFUNDE) return null;
+    if (istMessung(b)) {   // Messungen rollierend (F1 11.12.): die jüngsten bleiben, Umfang begrenzt (wie im Spiel)
+      var mz = cur.befunde.length - fehlerZahl(cur);
+      for (var j = 0; j < cur.befunde.length && mz >= MAX_MESSUNGEN; ) {
+        if (istMessung(cur.befunde[j])) { cur.befunde.splice(j, 1); mz--; cur.verdraengt = (cur.verdraengt || 0) + 1; } else j++;
+      }
+    }
+    cur.befunde.push(b);
+    if (!ausSpiel) ev('BEFUND ' + b.schweregrad + ': ' + b.titel);   // Befunde des Spiels hat es selbst schon vermerkt
+    speichern(); ui.update();
+    return b;
+  }
+  function befund(sg, titel, typ, meldung, fund, extra) {
+    var s = cur.state || {};
+    var schritte = ((s.schritte || []).map(function (x) { return clean(x, 160); })).slice(-29);
+    schritte.push('Bereich: ' + clean(s.bereich || phase, 140));
+    var b = { format: FORMAT, art: 'befund', lauf_id: LAUF_ID, zeit: iso(Date.now()), build: BUILD, quelle: 'geraet',
+      schweregrad: sg, titel: clean(titel, 120), fehler: { typ: typ, meldung: clean(meldung, 500) },
+      bereich: clean(s.bereich || phase, 80), zustand: zustand(), letzte_aktion: clean(s.letzte_aktion || '(noch keine Aktion)', 120),
+      schritte: schritte, fundstelle: fund, verlauf: cur.events.slice(-VERLAUF), umgebung: cur.lauf.umgebung };
+    extra = extra || {};
+    for (var k in extra) if (extra[k] !== undefined && extra[k] !== '') b[k] = typeof extra[k] === 'string' ? clean(extra[k], 300) : extra[k];
+    if (b.fehler && extra.stack) { b.fehler.stack = extra.stack; delete b.stack; }
+    return addBefund(b);
+  }
+
+  // ------------------------------------------------------------ Ladebildschirm und Start
+  if (window.startLog) {
+    var origLog = window.startLog;
+    window.startLog = timed(function (msg) {
+      origLog(msg);
+      var m = /^Seite geladen/.test(msg) ? 'Seite geladen' : String(msg);
+      ev('Start: ' + m);
+      var now = Date.now();
+      if (/^Spieldateien geladen/.test(msg)) tLoaded = now;
+      if (/^Spiel gestartet/.test(msg)) {
+        tStarted = now; phase = 'Spielstart';
+        var ms = now - T0;
+        if (ms > START_SCHWELLE_MS) befund('performance', 'Spielstart dauert lange', 'leistung',
+          'Vom Aufruf bis zum Spielstart ' + (ms / 1000).toFixed(1) + ' s (Schwelle ' + START_SCHWELLE_MS / 1000 + ' s).',
+          { datei: 'res://tools/mobbmobs2/web/shell_m2.html', szenario: 'Spielstart' },
+          { messwerte: { ladezeit_ms: ms, download_ms: tLoaded ? tLoaded - T0 : 0, start_ms: tLoaded ? now - tLoaded : 0, schwelle_ms: START_SCHWELLE_MS } });
+      }
+    });
+    origLog.__m2 = true;
+  }
+  if (window.showStartProblem) {
+    var origProblem = window.showStartProblem;
+    window.showStartProblem = function (title, text) {
+      origProblem(title, text);
+      befund('kritisch', 'Start nicht abgeschlossen: ' + title, 'laden', String(title) + ' ' + String(text),
+        { datei: 'res://tools/mobbmobs2/web/shell_m2.html', funktion: 'showStartProblem', szenario: 'Spielstart' },
+        { tatsaechlich: 'Hinweis „' + title + '“ auf dem Ladebildschirm' });
+    };
+  }
+
+  // ------------------------------------------------------------ Fehler und Warnungen
+  var pending = null, pendingTimer = 0;
+  function flush() {
+    clearTimeout(pendingTimer); pendingTimer = 0;
+    var p = pending; pending = null;
+    if (!p) return;
+    if (p.warn) { ev('Warnung: ' + p.msg); return; }
+    var fund = p.at ? { datei: clean(p.at.datei, 160), zeile: p.at.zeile, funktion: clean(p.at.funktion, 80), szenario: 'Laufzeit' } : { szenario: 'Laufzeit' };
+    if (p.kind === 'SCRIPT ERROR') befund('kritisch', 'Skriptfehler: ' + p.msg, 'skriptfehler', p.msg, fund, { stack: p.stack.length ? p.stack : undefined });
+    else befund('funktional', 'Engine-Fehler: ' + p.msg, 'engine-fehler', p.msg, fund, { stack: p.stack.length ? p.stack : undefined });
+  }
+  var AT = /^\s*at:\s*(\S+)\s+\((.+?):(\d+)\)/, ENG = /^(SCRIPT ERROR|USER ERROR|ERROR|SCRIPT WARNING|USER WARNING|WARNING):\s*(.*)$/;
+  function godotLine(line) {
+    var m = AT.exec(line);
+    if (m && pending) {
+      var datei = m[2].replace(/^.*?(\/(?:src|tools|tests|scenes|data|assets)\/)/, 'res:/$1');
+      if (!pending.at) pending.at = { funktion: m[1], datei: datei, zeile: +m[3] };
+      if (pending.stack.length < 20) pending.stack.push(clean(datei + ':' + m[3] + ' ' + m[1], 200));
+      return true;
+    }
+    if (/^\s*(GDScript backtrace|\[\d+\])/.test(line) && pending) return true;
+    m = ENG.exec(line);
+    if (m) {
+      flush();
+      pending = { kind: m[1], msg: clean(m[2], 300), warn: /WARNING/.test(m[1]), at: null, stack: [] };
+      pendingTimer = setTimeout(flush, 300);
+      return true;
+    }
+    return false;
+  }
+  var cErr = console.error, cWarn = console.warn;
+  console.error = function () {
+    cErr.apply(console, arguments);
+    var a = performance.now();
+    try {
+      var line = Array.prototype.map.call(arguments, function (x) { return x && x.message ? x.message : String(x); }).join(' ');
+      if (!godotLine(line)) { flush(); befund('funktional', 'Konsolenfehler: ' + clean(line, 100), 'js-fehler', line, { szenario: 'Konsole' }); }
+    } catch (e) {}
+    cost += performance.now() - a;
+  };
+  console.warn = function () {
+    cWarn.apply(console, arguments);
+    try {
+      var line = Array.prototype.map.call(arguments, String).join(' ');
+      if (!godotLine(line)) ev('Warnung: ' + clean(line, 120));
+    } catch (e) {}
+  };
+  window.addEventListener('error', timed(function (e) {
+    if (!e || (!e.message && !e.error)) return;      // Ladefehler von Ressourcen haben keine Meldung
+    var msg = e.message || String(e.error);
+    var datei = String(e.filename || '').split('/').pop().split('?')[0];
+    var absturz = /RuntimeError|unreachable|abort\(|Aborted|memory access out of bounds/i.test(msg);
+    befund(absturz ? 'kritisch' : 'funktional', (absturz ? 'Spiel abgestürzt: ' : 'JavaScript-Fehler: ') + clean(msg, 90),
+      absturz ? 'absturz' : 'js-fehler', msg, { datei: clean(datei || 'index.html', 160), zeile: e.lineno || undefined, szenario: 'Laufzeit' });
+  }));
+  window.addEventListener('unhandledrejection', timed(function (e) {
+    var r = e && e.reason, msg = r && r.message ? r.message : String(r);
+    befund('funktional', 'Unbehandelte Ablehnung: ' + clean(msg, 90), 'js-fehler', msg, { szenario: 'Laufzeit' });
+  }));
+
+  // ------------------------------------------------------------ Sichtbarkeit und Lebenszeichen
+  var lastShown = 0, lastState = 0, stalled = 0, stallKritisch = false;
+  var teilenOffen = false;   // Teilen-Dialog des Systems offen: der Browser hält das Spiel an, ohne die Seite als verborgen zu melden
+  document.addEventListener('visibilitychange', function () {
+    ev(document.hidden ? 'Seite im Hintergrund' : 'Seite wieder sichtbar');
+    if (!document.hidden) lastShown = Date.now();
+    speichern();
+  });
+  window.addEventListener('pagehide', function () { cur.closed = true; ev('Seite verlassen'); speichern(); });
+  // Lebenszeichen: Das Spiel meldet sich jede Sekunde. Bleibt es aus, obwohl die Seite sichtbar ist und dieses Skript
+  // läuft, steht das Spiel. Kommt es wieder, war es ein Stillstand (Leistung); bleibt es 20 s aus, reagiert das Spiel nicht.
+  // Speicher des Spiels im Browser (08.12.2026): Größe des WebAssembly-Speichers. Er wächst bei Lastspitzen und schrumpft
+  // nie; iOS beendet einen Tab, wenn er zu groß wird. Gemerkt werden letzter Stand, Höchststand und Höchststand je
+  // Bereich – auch über einen Absturz hinweg (im gespeicherten Sitzungsprotokoll). Nur Messung, keine Wirkung aufs Spiel.
+  function speicherMessen() {
+    var mb = window.__m2_wasm_mb ? window.__m2_wasm_mb() : -1;
+    if (!(mb > 0)) return;
+    var sp = cur.speicher || (cur.speicher = { mb: 0, max_mb: 0, max_bereich: '', bereiche: {} });
+    var ber = clean((cur.state && cur.state.bereich) || phase, 60);
+    if (mb > sp.max_mb + 0.5) {
+      if (sp.max_mb > 0) ev('Speicher wächst: ' + sp.max_mb.toFixed(0) + ' → ' + mb.toFixed(0) + ' MB (' + ber + ')');
+      sp.max_mb = mb; sp.max_bereich = ber; bald();
+    }
+    sp.mb = mb;
+    if (!(sp.bereiche[ber] >= mb)) sp.bereiche[ber] = Math.round(mb);
+    if (au.aktiv) {                               // Web Audio (F1): zuletzt und höchstens gehaltene Klangpuffer, Durchsatz
+      var kl = cur.klang || (cur.klang = { mb: 0, max_mb: 0, max_bereich: '' });
+      var g = Math.round((au.puffer_bytes_neu - au.puffer_bytes_frei) / 104857.6) / 10;
+      kl.mb = g; kl.neu_mb = Math.round(au.puffer_bytes_neu / 104857.6) / 10; kl.puffer = au.puffer_neu;
+      kl.worklets = au.worklets_neu; kl.worklets_offen = au.worklets_neu - au.worklets_beendet; kl.aktiv = au.wiedergaben_neu - au.wiedergaben_ende;
+      if (g > kl.max_mb + 50) { if (kl.max_mb > 0) ev('Klangpuffer gehalten (geschätzt): ' + kl.max_mb.toFixed(0) + ' → ' + g.toFixed(0) + ' MB (' + ber + ')'); kl.max_mb = g; kl.max_bereich = ber; bald(); }
+      else if (g > kl.max_mb) { kl.max_mb = g; kl.max_bereich = ber; }
+    }
+  }
+  setInterval(timed(function () {
+    speicherMessen();
+    if (!tStarted || document.hidden || !lastState) return;
+    var still = Date.now() - lastState;
+    if (still > LEBENSZEICHEN_MS && Date.now() - lastShown > LEBENSZEICHEN_MS && !stalled) { stalled = lastState; ev('Spiel meldet sich seit ' + Math.round(still / 1000) + ' s nicht'); }
+    if (stalled && !stallKritisch && still > HAENGT_MS && Date.now() - lastShown > HAENGT_MS) {
+      stallKritisch = true;
+      befund('kritisch', 'Spiel reagiert nicht', 'absturz', 'Seit ' + Math.round(still / 1000) + ' s kein Lebenszeichen des Spiels bei sichtbarer Seite.',
+        { szenario: 'Lebenszeichen', schritt: clean((cur.state && cur.state.bereich) || phase, 120) },
+        { erwartet: 'Spiel meldet sich jede Sekunde', tatsaechlich: 'kein Lebenszeichen seit ' + Math.round(still / 1000) + ' s', messwerte: { stille_ms: still } });
+    }
+  }), 2000);
+
+  // ------------------------------------------------------------ Freigabe-Anfragen der Neigungsbrücke mitzählen
+  // Die Brücke fragt die Freigabe beim Tipp in den angemeldeten Knopfbereich an – unabhängig davon, ob das Spiel den
+  // Tipp erhält. Das Spiel vergleicht diese Zahl mit seiner Levelphase (Wächter „Levelstart reagiert nicht“).
+  function wrapTilt() {
+    var t = window.mobTilt;
+    if (!t || t.__m2wrap || typeof t.request !== 'function') return !!(t && t.__m2wrap);
+    var orig = t.request;
+    t.m2_requests = 0;
+    t.request = function () { t.m2_requests += 1; ev('Neigungsbrücke: Freigabe angefragt (' + t.permission + ')'); return orig.apply(t, arguments); };
+    t.__m2wrap = true;
+    return true;
+  }
+  if (!wrapTilt()) { var wt = setInterval(function () { if (wrapTilt()) clearInterval(wt); }, 200); document.addEventListener('DOMContentLoaded', wrapTilt); }
+
+  // ------------------------------------------------------------ Schnittstelle für das Spiel
+  window.m2diag = {
+    laufId: function () { return LAUF_ID; },
+    hiddenWithin: function (ms) { return document.hidden || teilenOffen || Date.now() - lastShown < ms; },
+    fromGodot: timed(function (json) {
+      var m; try { m = JSON.parse(json); } catch (e) { return; }
+      if (m.kind === 'event') { cur.events.push(clean(m.data, 158)); if (cur.events.length > MAX_EVENTS) cur.events.splice(0, cur.events.length - MAX_EVENTS); bald(); }
+      else if (m.kind === 'state') {
+        var jetzt = Date.now();
+        if (stalled) {
+          var dauer = jetzt - stalled;
+          ev('Spiel meldet sich wieder nach ' + Math.round(dauer / 1000) + ' s');
+          if (!stallKritisch) befund('performance', 'Spiel stand über ' + LEBENSZEICHEN_MS / 1000 + ' s', 'leistung',
+            'Kein Lebenszeichen des Spiels für ' + (dauer / 1000).toFixed(1) + ' s bei sichtbarer Seite, danach lief es weiter.',
+            { szenario: 'Lebenszeichen', schritt: clean((cur.state && cur.state.bereich) || phase, 120) },
+            { messwerte: { stillstand_ms: dauer } });
+          stalled = 0; stallKritisch = false;
+        }
+        lastState = jetzt;
+        names = (m.data.names || []).filter(function (x) { return typeof x === 'string' && x.length >= 2; });
+        delete m.data.names;
+        cur.state = m.data; phase = m.data.bereich || phase;
+        bald();
+      } else if (m.kind === 'befund') {
+        var b = m.data; b.lauf_id = LAUF_ID; b.build = BUILD;
+        if (!b.umgebung) b.umgebung = cur.lauf.umgebung;
+        addBefund(b, true);
+      }
+    }),
+    befund: befund,                               // für Tests und Beobachtungen
+    bericht: function (s) { return jsonl(s || cur); },
+    kurz: function (s) { return kurzAlle(s || cur); },
+    sessions: function () { return [cur].concat(alte); },
+    cost: function () { return cost; },
+    speicherMB: function () { return window.__m2_wasm_mb ? window.__m2_wasm_mb() : -1; },
+    parseUA: parseUA                              // für Tests
+  };
+  if (prev && !prev.closed) ev('Vorherige Sitzung endete ohne Abmeldung um ' + uhr(prev.saved) + ' (Absturz, Neuladen oder vom System beendet)');
+  ev('Fehlerprotokoll aktiv (' + VERSION + ', Build ' + BUILD + ')');
+  speichern();
+
+  // ------------------------------------------------------------ Bericht und Kurzform
+  function laufZeile(s) {
+    var l = JSON.parse(JSON.stringify(s.lauf));
+    l.ende = iso(s === cur ? Date.now() : (s.saved || Date.now()));
+    l.ergebnis = { befunde: fehlerZahl(s), dauer_s: Math.round(((s === cur ? Date.now() : s.saved) - Date.parse(l.start)) / 1000) };
+    var g = s.state || {};
+    var h = ['Fehlerprotokoll ' + VERSION + ': Browser ' + cost.toFixed(0) + ' ms gesamt'];
+    if (g.frames) h.push('Fehlerprotokoll im Spiel: ' + (g.usec / Math.max(1, g.frames)).toFixed(1) + ' µs je Bild, höchstens ' + (g.max_usec / 1000).toFixed(1) + ' ms');
+    if (s.befunde.length > fehlerZahl(s)) h.push((s.befunde.length - fehlerZahl(s)) + ' Messungen (Bildraten-Statistik und Messwerte; keine Fehler, nicht in der Befundzahl)'
+      + (s.verdraengt ? ', ' + s.verdraengt + ' ältere verdrängt (rollierend, höchstens ' + MAX_MESSUNGEN + ')' : ''));
+    if (s !== cur && !s.closed) h.push('Sitzung endete ohne Abmeldung (Absturz, Neuladen oder vom System beendet)');
+    if (s.speicher && s.speicher.max_mb > 0) {
+      var b = s.speicher.bereiche || {}, teile = [];
+      for (var k in b) teile.push(k + ' ' + b[k]);
+      h.push('Speicher (WebAssembly): zuletzt ' + s.speicher.mb.toFixed(0) + ' MB, höchstens ' + s.speicher.max_mb.toFixed(0) + ' MB (' + s.speicher.max_bereich + ')' + (teile.length ? ' · je Bereich höchstens: ' + teile.join(', ') : ''));
+    }
+    if (s.klang && s.klang.neu_mb > 0)
+      h.push('Klang (Web Audio): Klangpuffer angelegt ' + s.klang.puffer + ' (' + s.klang.neu_mb.toFixed(0) + ' MB), gehalten zuletzt ' + s.klang.mb.toFixed(0)
+        + ' MB, höchstens ' + s.klang.max_mb.toFixed(0) + ' MB (geschätzt, ' + s.klang.max_bereich + ') · Worklets angelegt ' + s.klang.worklets + ', nicht beendet ' + s.klang.worklets_offen
+        + ' · laufende Wiedergaben ' + s.klang.aktiv);
+    l.hinweise = h;
+    return l;
+  }
+  function jsonl(s) { return [laufZeile(s)].concat(s.befunde).map(function (o) { return JSON.stringify(o); }).join('\n') + '\n'; }
+  var ZT = { tilt_permission: ['Berechtigung', { granted: 'erteilt', denied: 'abgelehnt', pending: 'angefragt, keine Antwort', unknown: 'nicht angefragt', unsupported: 'nicht unterstützt' }],
+    tilt_events: ['Bewegungsereignisse', null], page_hidden: ['Seite im Hintergrund', { 'true': 'ja', 'false': 'nein' }], ort: ['Ort', null], menue: ['Menü', null],
+    level: ['Level', null], szene: ['Szene', null], busy: ['Bedienung gesperrt', { 'true': 'ja', 'false': 'nein' }], fortschritt: ['Fortschritt', null],
+    save_version: ['Spielstand-Version', null], save_pruefsumme: ['Spielstand-Prüfsumme', null], tilt_last_ms: ['Letztes Bewegungsereignis vor (ms)', null], tilt_anfragen: ['Freigabe-Anfragen', null] };
+  function pyStr(v) { return v === true ? 'True' : v === false ? 'False' : String(v); }
+  function zustandZeilen(z) {
+    var out = [];
+    for (var k in z) {
+      var v = z[k];
+      if (k === 'phase' || v === null || v === '') continue;
+      if (ZT[k]) {
+        var w = (k === 'tilt_events' && v === 0) ? 'nicht empfangen (0' + ('tilt_wartezeit_s' in z ? ' in ' + z.tilt_wartezeit_s + ' s' : '') + ')'
+          : (ZT[k][1] && (String(v) in ZT[k][1]) ? ZT[k][1][String(v)] : pyStr(v));
+        out.push(ZT[k][0] + ': ' + w);
+      } else if (k !== 'tilt_wartezeit_s') out.push(k + ': ' + pyStr(v));
+    }
+    if ('phase' in z) out.push('Letzter Zustand: ' + z.phase);
+    return out;
+  }
+  function fundText(f) {
+    var t = [];
+    if (f.datei) t.push(f.datei + (f.zeile ? ':' + f.zeile : ''));
+    if (f.funktion) t.push(f.funktion + '()');
+    if (f.szenario) t.push('Szenario ' + f.szenario + (f.schritt ? ', Schritt „' + f.schritt + '“' : ''));
+    return t.join(' · ');
+  }
+  function kurz(b, lauf) {
+    var z = [(istMessung(b) ? 'MESSUNG: ' : 'FEHLER: ') + b.titel, 'Schweregrad: ' + b.schweregrad, 'Bereich: ' + b.bereich, 'Aktion: ' + b.letzte_aktion].concat(zustandZeilen(b.zustand || {}));
+    if (b.erwartet) z.push('Erwartet: ' + b.erwartet);
+    if (b.tatsaechlich) z.push('Tatsächlich: ' + b.tatsaechlich);
+    if (b.messwerte) z.push('Messwerte: ' + Object.keys(b.messwerte).map(function (k) { return k + ' ' + b.messwerte[k]; }).join(', '));
+    if (b.bekannt) z.push('Bekannt: ' + b.bekannt);
+    z.push('Fundstelle: ' + fundText(b.fundstelle || {}));
+    var u = b.umgebung || (lauf && lauf.umgebung) || {};
+    var g = [u.system, u.browser].filter(Boolean).join(' ') || u.plattform || '';
+    z.push(['Build ' + b.build, g, b.zeit.slice(11, 19)].filter(Boolean).join(' · ') + ' · ID ' + (b.befund_id || befundId(b)));
+    return z.join('\n');
+  }
+  // Bei einer Sitzung, die ohne Abmeldung endete, gehört der vollständige Ereignisverlauf bis zum Abbruch in den Bericht
+  // (nur in der Kurzform: das Format m2-fehlerbericht/1 kennt dafür keine Zeile)
+  function verlaufText(s) {
+    if (s === cur || s.closed || !s.events || !s.events.length) return '';
+    return '\n\nVERLAUF BIS ZUM ABBRUCH (' + s.events.length + ' Ereignisse, zuletzt gespeichert ' + uhr(s.saved) + ')\n' + s.events.join('\n');
+  }
+  function kurzAlle(s) { return s.befunde.map(function (b) { return kurz(b, s.lauf); }).join('\n\n') + verlaufText(s); }
+
+  // ------------------------------------------------------------ Bedienfeld
+  function baueUI() {
+    var css = document.createElement('style');
+    css.textContent = [
+      '#m2d-btn{position:fixed;z-index:30;left:max(4px,env(safe-area-inset-left));top:50%;width:30px;height:30px;border-radius:50%;touch-action:none;',
+      'border:1.5px solid rgba(255,194,74,.55);background:rgba(11,14,38,.45);color:#ffc24a;font:900 15px/26px system-ui,sans-serif;text-align:center;padding:0;opacity:.6;-webkit-tap-highlight-color:transparent}',
+      '#m2d-btn.has{opacity:.95;background:rgba(120,20,20,.75)}#m2d-btn.hint{opacity:.8;background:rgba(60,60,90,.6)}#m2d-btn i{position:absolute;bottom:-6px;right:-8px;min-width:16px;height:16px;border-radius:8px;background:#8fb4ff;color:#0b1a3a;font:700 10px/16px system-ui;font-style:normal;padding:0 3px}#m2d-btn b{position:absolute;top:-6px;right:-8px;min-width:16px;height:16px;border-radius:8px;background:#ffc24a;color:#3a1d00;font:900 10px/16px system-ui;padding:0 3px}',
+      '#m2d-panel{position:fixed;inset:0;z-index:31;background:rgba(5,7,20,.72);display:flex;align-items:center;justify-content:center;font:14px/1.35 system-ui,-apple-system,sans-serif;color:#e8ebff}',
+      '#m2d-panel[hidden]{display:none}#m2d-card{width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;background:#141838;border:1.5px solid rgba(255,194,74,.5);border-radius:16px;padding:14px 14px 12px;box-sizing:border-box}',
+      '#m2d-card h2{margin:0 0 2px;font-size:17px;color:#ffc24a}#m2d-card .sub{color:#aab0d8;font-size:12px;margin-bottom:8px}',
+      '#m2d-card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#m2d-card button{flex:1 1 auto;font:800 14px system-ui;padding:10px 12px;border-radius:11px;border:0;background:#2a3068;color:#e8ebff}',
+      '#m2d-card button.pri{background:#ffc24a;color:#3a1d00}#m2d-card button.warn{background:#5a1f2a}#m2d-list{margin:0;padding:0;list-style:none}',
+      '#m2d-list li{padding:7px 8px;border-radius:9px;background:#1d2250;margin-top:6px}#m2d-list .sg{display:inline-block;font:800 11px system-ui;padding:1px 7px;border-radius:7px;margin-right:6px}',
+      '.sg-kritisch{background:#b3263b}.sg-funktional{background:#b36b1f}.sg-performance{background:#2f6db3}.sg-darstellung{background:#5c3fb3}#m2d-list small{display:block;color:#aab0d8}',
+      '#m2d-obs{margin-top:10px;padding:10px;border-radius:10px;background:#1d2250}#m2d-obs[hidden]{display:none}#m2d-obs input{width:100%;box-sizing:border-box;font:15px system-ui;padding:9px;border-radius:9px;border:1px solid #3a4080;background:#0e1130;color:#fff;margin-top:6px}',
+      '#m2d-obs .sgs button{flex:1 1 40%;font-size:12px;padding:8px}#m2d-obs .sgs button.on{outline:2px solid #ffc24a}#m2d-msg{min-height:18px;margin-top:8px;color:#9fe0a8;font-size:13px}',
+      '#m2d-card .foot{color:#8088b8;font-size:11px;margin-top:8px}'
+    ].join('');
+    document.head.appendChild(css);
+    var btn = document.createElement('button'); btn.id = 'm2d-btn'; btn.type = 'button'; btn.setAttribute('aria-label', 'Fehlerprotokoll (Testversion)'); btn.textContent = '!';
+    var panel = document.createElement('div'); panel.id = 'm2d-panel'; panel.hidden = true;
+    panel.innerHTML = '<div id="m2d-card" role="dialog" aria-label="Fehlerprotokoll"><h2>Fehlerprotokoll · Testversion</h2><div class="sub" id="m2d-sub"></div>' +
+      '<div class="row" id="m2d-tabs"></div><ul id="m2d-list"></ul>' +
+      '<div id="m2d-obs" hidden><b>Beobachtung hinzufügen</b><div class="row sgs"></div><input id="m2d-text" maxlength="110" placeholder="Was ist passiert? (kurz, ohne Namen)">' +
+      '<div class="row"><button id="m2d-obs-ok" class="pri">Hinzufügen</button><button id="m2d-obs-no">Abbrechen</button></div></div>' +
+      '<div class="row"><button id="m2d-share" class="pri">Fehlerbericht teilen</button><button id="m2d-copy">Text kopieren</button></div>' +
+      '<div id="m2d-px" hidden><b>Praxistest-Protokolle</b> <small>(auch ohne gestartetes Spiel)</small><div class="row" id="m2d-px-liste"></div></div>' +
+      '<div class="row"><button id="m2d-add">Beobachtung hinzufügen</button><button id="m2d-clear" class="warn">Protokoll löschen</button><button id="m2d-close">Schließen</button></div>' +
+      '<div id="m2d-msg"></div><div class="foot">Das Protokoll bleibt auf diesem Gerät. Es wird nur weitergegeben, wenn du „Fehlerbericht teilen“ oder „Text kopieren“ tippst. Keine Namen, keine Eingaben, keine Geräte- oder Ortskennungen.</div></div>';
+    document.body.appendChild(btn); document.body.appendChild(panel);
+    var $ = function (id) { return document.getElementById(id); };
+    var view = cur, sgWahl = 'funktional', clearArmed = false;
+    function stop(e) { e.stopPropagation(); }
+    ['touchstart', 'touchend', 'click', 'pointerdown', 'pointerup', 'mousedown', 'mouseup'].forEach(function (t) { btn.addEventListener(t, stop); panel.addEventListener(t, stop); });
+    function msg(t) { $('m2d-msg').textContent = t || ''; }
+    function render() {
+      var lz = leistungZahl(cur), n = fehlerZahl(cur) - lz;   // rot/gelb: echte Fehler; blau: Leistungshinweise (keine Fehler)
+      btn.className = n ? 'has' : (lz ? 'hint' : ''); btn.innerHTML = '!' + (n ? '<b>' + n + '</b>' : '') + (lz ? '<i>' + lz + '</i>' : '');
+      if (panel.hidden) return;
+      var tabs = $('m2d-tabs'); tabs.innerHTML = '';
+      if (alte.length) [[cur, 'Diese Sitzung']].concat(alte.map(function (s, i) { return [s, (i ? 'Davor ' + (i + 1) : 'Vorherige') + (s.closed ? '' : ' (Abbruch)') + ' ' + uhr(s.saved)]; })).forEach(function (p) {
+        var b = document.createElement('button'); b.textContent = p[1] + ' (' + fehlerZahl(p[0]) + ')'; if (p[0] === view) b.className = 'pri';
+        b.onclick = function () { view = p[0]; render(); }; tabs.appendChild(b);
+      });
+      $('m2d-sub').textContent = 'Build ' + BUILD + ' · seit ' + uhr(Date.parse(view.lauf.start)) + ' · ' + (fehlerZahl(view) - leistungZahl(view)) + ' Fehler · ' + leistungZahl(view) + ' Leistungshinweise · ' + (view.befunde.length - fehlerZahl(view)) + ' Messungen · ' + view.events.length + ' Ereignisse';
+      var ul = $('m2d-list'); ul.innerHTML = '';
+      if (!fehlerZahl(view)) { var e = document.createElement('li'); e.textContent = 'Keine Befunde. Fällt dir etwas auf, füge eine Beobachtung hinzu.'; ul.appendChild(e); }
+      view.befunde.slice().reverse().forEach(function (b) {
+        var li = document.createElement('li');
+        var s = document.createElement('span'); s.className = 'sg sg-' + b.schweregrad; s.textContent = istMessung(b) ? 'messung' : b.schweregrad; li.appendChild(s);
+        li.appendChild(document.createTextNode(b.titel + (b.wiederholungen > 1 ? ' (' + b.wiederholungen + '×)' : '')));
+        var sm = document.createElement('small'); sm.textContent = uhr(Date.parse(b.zeit)) + ' · ' + b.bereich; li.appendChild(sm);
+        ul.appendChild(li);
+      });
+      $('m2d-share').disabled = !view.befunde.length && !verlaufText(view); $('m2d-copy').disabled = !view.befunde.length && !verlaufText(view);
+      praxisRender();
+    }
+    ui.update = render;
+    // F1: Gesamtprotokolle des Praxistests direkt aus dem Browser (Browserkopie und IndexedDB-Datei, abgeglichen)
+    function praxisRender() {
+      var liste = window.m2praxis ? window.m2praxis.laeufe() : [];
+      $('m2d-px').hidden = !liste.length;
+      var box = $('m2d-px-liste'); box.innerHTML = '';
+      liste.slice(0, 4).forEach(function (id, i) {
+        var b = document.createElement('button'); b.textContent = (i ? 'Älterer Lauf ' : 'Letzter Lauf ') + kurzId(id); if (!i) b.className = 'pri';
+        b.onclick = function () {
+          msg('Protokoll wird zusammengestellt …');
+          window.m2praxis.protokollText(id, function (text) { window.m2praxis.teilen(text, 'mobbmobs-praxistest-' + id + '.txt', true); msg('Praxistest-Protokoll bereit (' + Math.round(text.length / 1024) + ' KB).'); });
+        };
+        box.appendChild(b);
+      });
+    }
+    function kurzId(id) { var m = /-(\d{8})T(\d{4})/.exec(id) || []; return m[1] ? m[1].slice(6, 8) + '.' + m[1].slice(4, 6) + '. ' + m[2].slice(0, 2) + ':' + m[2].slice(2) : id; }
+    // Verschiebbar (falls er etwas verdeckt): ziehen = verschieben, tippen = öffnen. Lage bleibt auf dem Gerät gespeichert.
+    try { var pos = JSON.parse(localStorage.getItem('m2diag.pos') || 'null'); if (pos) { btn.style.left = (pos[0] * 100) + 'vw'; btn.style.top = (pos[1] * 100) + 'vh'; } } catch (e) {}
+    var drag = null;
+    btn.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, moved: false }; try { btn.setPointerCapture(e.pointerId); } catch (x) {} });
+    btn.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 10) drag.moved = true;
+      if (drag.moved) { btn.style.left = Math.max(0, Math.min(innerWidth - 30, e.clientX - 15)) + 'px'; btn.style.top = Math.max(0, Math.min(innerHeight - 30, e.clientY - 15)) + 'px'; }
+    });
+    btn.addEventListener('pointerup', function () {
+      if (drag && drag.moved) { var r = btn.getBoundingClientRect(); try { localStorage.setItem('m2diag.pos', JSON.stringify([r.left / innerWidth, r.top / innerHeight])); } catch (e) {} }
+      else if (drag) oeffnen();
+      drag = null;
+    });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') oeffnen(); });
+    function oeffnen() { view = cur; panel.hidden = false; msg(''); clearArmed = false; $('m2d-clear').textContent = 'Protokoll löschen'; speichern(); render(); }
+    $('m2d-close').onclick = function () { panel.hidden = true; $('m2d-obs').hidden = true; };
+    var sgs = panel.querySelector('.sgs');
+    ['kritisch', 'funktional', 'performance', 'darstellung'].forEach(function (s) {
+      var b = document.createElement('button'); b.textContent = s; b.dataset.sg = s; b.onclick = function () { sgWahl = s; Array.prototype.forEach.call(sgs.children, function (c) { c.className = c.dataset.sg === s ? 'on' : ''; }); };
+      sgs.appendChild(b);
+    });
+    $('m2d-add').onclick = function () { $('m2d-obs').hidden = false; sgs.children[1].onclick(); $('m2d-text').value = ''; };
+    $('m2d-obs-no').onclick = function () { $('m2d-obs').hidden = true; };
+    $('m2d-obs-ok').onclick = function () {
+      var t = clean($('m2d-text').value.trim(), 110);
+      var typ = { kritisch: 'pruefung', funktional: 'pruefung', performance: 'leistung', darstellung: 'darstellung' }[sgWahl];
+      befund(sgWahl, t ? 'Beobachtung: ' + t : 'Beobachtung (' + sgWahl + ')', typ, 'Vom Spieler gemeldet: ' + (t || '(ohne Text)'),
+        { szenario: 'Beobachtung', schritt: clean((cur.state && cur.state.bereich) || phase, 120) });
+      $('m2d-obs').hidden = true; view = cur; msg('Beobachtung hinzugefügt.'); render();
+    };
+    $('m2d-copy').onclick = function () {
+      var text = kurzAlle(view) + '\n\n' + jsonl(view);
+      var done = function () { msg('Bericht kopiert.'); }, fail = function () { download(view); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail); else fail();
+    };
+    function dateiname(s) { return 'mobbmobs2-fehlerbericht-' + BUILD + '-' + iso(Date.parse(s.lauf.start)).replace(/[-:]/g, '').slice(0, 13) + '.jsonl'; }
+    function download(s) {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([jsonl(s)], { type: 'text/plain' })); a.download = dateiname(s);
+      document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      msg('Bericht als Datei gespeichert.');
+    }
+    $('m2d-share').onclick = function () {
+      var s = view, text = kurzAlle(s), data = jsonl(s), file = null;
+      try { file = new File([data], dateiname(s), { type: 'text/plain' }); } catch (e) {}
+      // Während der Teilen-Dialog offen ist, steht das Spiel – das ist kein Bildstillstand (iPhone-Test P4e: 165 s gemeldet).
+      var zu = function () { teilenOffen = false; lastShown = Date.now(); };
+      var ok = function () { zu(); msg('Bericht geteilt.'); ev('Fehlerbericht geteilt'); };
+      var no = function (e) { zu(); if (e && e.name === 'AbortError') msg('Teilen abgebrochen.'); else $('m2d-copy').onclick(); };
+      if (navigator.share) teilenOffen = true;
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: 'Mobbmobs 2 – Fehlerbericht', text: text }).then(ok, no);
+      else if (navigator.share) navigator.share({ title: 'Mobbmobs 2 – Fehlerbericht', text: text + '\n\n' + data }).then(ok, no);
+      else $('m2d-copy').onclick();
+    };
+    $('m2d-clear').onclick = function () {
+      if (!clearArmed) { clearArmed = true; $('m2d-clear').textContent = 'Wirklich löschen?'; return; }
+      cur.befunde = []; cur.events = []; prev = null; alte = []; altSpeichern(); store.sessions = [cur]; view = cur; speichern();
+      clearArmed = false; $('m2d-clear').textContent = 'Protokoll löschen'; msg('Protokoll gelöscht.'); render();
+    };
+    render();
+  }
+  if (document.body) baueUI(); else document.addEventListener('DOMContentLoaded', baueUI);
+
+  // ------------------------------------------------------------ F1: Geräte-Praxistest (nur Testversion, R8)
+  // Spiegel des Gesamtprotokolls (jede Zeile synchron in localStorage; übersteht Neuladen und Absturz), Bildschirm wach
+  // halten (Wake Lock), Unterbrechungen (Seite im Hintergrund) und Teilen mit einem Knopf.
+  var PX = 'm2praxis:';
+  var wake = null, wachWunsch = false, unterbr = [], hiddenSeit = 0;
+  // Safari verlangt für das Wachhalten eine Berührung des Nutzers (F1 11.12.: Start über die Adresse wurde abgelehnt).
+  // Abgelehnt → Hinweisknopf „Bildschirm wach halten“; der nächste Tipp (Knopf oder irgendwo) holt die Anfrage nach.
+  var wachMeldung = false;
+  function wachAnfordern(ausTipp) {
+    if (!wachWunsch || !navigator.wakeLock || document.hidden || wake) return;
+    navigator.wakeLock.request('screen').then(function (w) {
+      wake = w; wachKnopf(false); w.addEventListener('release', function () { wake = null; });
+    }, function (e) {
+      if (!wachMeldung || ausTipp) unterbr.push({ zeit: iso(Date.now()), grund: 'Bildschirm wach halten abgelehnt: ' + (e && e.name || '?') + (ausTipp ? ' (nach Tipp)' : ' – wartet auf einen Tipp') });
+      wachMeldung = true;
+      if (e && e.name === 'NotAllowedError') wachKnopf(true);
+    });
+  }
+  function wachKnopf(zeigen) {
+    var k = document.getElementById('m2px-wach');
+    if (!zeigen) { if (k) k.remove(); return; }
+    if (k) return;
+    k = document.createElement('button'); k.id = 'm2px-wach'; k.type = 'button';
+    k.textContent = 'Praxistest: hier tippen, damit der Bildschirm wach bleibt';
+    k.style.cssText = 'position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99998;font-size:16px;padding:12px 16px;border-radius:12px;border:0;background:#2a1f4a;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)';
+    k.addEventListener('click', function (ev) { ev.stopPropagation(); wachAnfordern(true); });
+    document.body.appendChild(k);
+  }
+  // jeder Tipp ist eine Nutzerberührung: ausstehende Anfrage nachholen (ändert am Spiel nichts)
+  document.addEventListener('pointerup', function () { if (wachWunsch && !wake && wachMeldung) wachAnfordern(true); }, true);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) hiddenSeit = Date.now();
+    else {
+      if (hiddenSeit) unterbr.push({ zeit: iso(hiddenSeit), grund: 'Seite im Hintergrund oder Bildschirm gesperrt', dauer_ms: Date.now() - hiddenSeit });
+      hiddenSeit = 0; wachAnfordern();
+    }
+  });
+  function overlayTeilen(text, name) {
+    var o = document.getElementById('m2px-teilen');
+    if (!o) {
+      o = document.createElement('div'); o.id = 'm2px-teilen';
+      o.style.cssText = 'position:fixed;left:0;right:0;bottom:0;padding:16px;background:rgba(30,22,12,.94);z-index:99999;display:flex;gap:10px;justify-content:center';
+      document.body.appendChild(o);
+    }
+    o.innerHTML = '';
+    var b = document.createElement('button'); b.textContent = 'Protokoll teilen'; b.style.cssText = 'font-size:18px;padding:12px 18px';
+    var z = document.createElement('button'); z.textContent = 'Schließen'; z.style.cssText = 'font-size:18px;padding:12px 18px';
+    b.onclick = function () { window.m2praxis.teilen(text, name, true); };
+    z.onclick = function () { o.remove(); };
+    o.appendChild(b); o.appendChild(z);
+  }
+  // Abgleich mehrerer Fassungen eines Protokolls – dieselbe Regel wie MobbPraxistestProtokoll.abgleichen (GDScript);
+  // beide prüfen dieselben Fälle (tests/daten/praxistest_abgleich.json). Schlüssel: lauf_id und nr, Zeilen ohne nr
+  // (Format /1) über ihren genauen Text. Reihenfolge der Quellen = Vorrang bei Widerspruch.
+  function abgleichen(quellen, id) {
+    var eintraege = {}, reihe = [], pos = 0;
+    var bericht = { quellen: {}, beschaedigt: [], duplikate: 0, widersprueche: [], fehlende_nr: [], nur: {} };
+    quellen.forEach(function (q) {
+      var name = q.name || '?', gesehen = {}, gueltig = 0, zn = 0;
+      String(q.text || '').split('\n').forEach(function (rohv) {
+        if (rohv === '') return;
+        zn++;
+        var roh = rohv.trim(); if (!roh) return;
+        var z = null; try { z = JSON.parse(roh); } catch (e) { z = null; }
+        if (!z || typeof z !== 'object' || Array.isArray(z) || !('art' in z)) { bericht.beschaedigt.push(name + ' Zeile ' + zn); return; }
+        gueltig++;
+        var lid = String(z.lauf_id != null ? z.lauf_id : (id || ''));
+        var key = ('nr' in z) ? lid + '#' + Math.floor(Number(z.nr)) : 'roh:' + roh;
+        if (key in gesehen) {
+          if (gesehen[key] === roh) bericht.duplikate++; else bericht.widersprueche.push(name + ': ' + key + ' doppelt mit anderem Inhalt');
+          return;
+        }
+        gesehen[key] = roh;
+        if (key in eintraege) {
+          var e = eintraege[key]; e.quellen.push(name);
+          if (e.roh !== roh) bericht.widersprueche.push(name + ': ' + key + ' weicht von ' + e.quellen[0] + ' ab');
+          return;
+        }
+        pos++;
+        eintraege[key] = { zeile: z, roh: roh, quellen: [name], pos: pos, nr: ('nr' in z) ? Math.floor(Number(z.nr)) : -1 };
+        reihe.push(key);
+      });
+      bericht.quellen[name] = gueltig;
+    });
+    var alt = reihe.filter(function (k) { return eintraege[k].nr < 0; });
+    var num = reihe.filter(function (k) { return eintraege[k].nr >= 0; }).sort(function (a, b) { return eintraege[a].nr - eintraege[b].nr; });
+    var zeilen = [], roh = [], hoechste = 0, vorhanden = {};
+    alt.concat(num).forEach(function (k) {
+      zeilen.push(eintraege[k].zeile); roh.push(eintraege[k].roh);
+      if (eintraege[k].nr >= 0) { hoechste = Math.max(hoechste, eintraege[k].nr); vorhanden[eintraege[k].nr] = true; }
+    });
+    for (var n = 1; n <= hoechste; n++) if (!vorhanden[n]) bericht.fehlende_nr.push(n);
+    if (quellen.length > 1) quellen.forEach(function (q) {
+      var name = q.name || '?', nur = 0;
+      reihe.forEach(function (k) { if (eintraege[k].quellen.length === 1 && eintraege[k].quellen[0] === name) nur++; });
+      bericht.nur[name] = nur;
+    });
+    bericht.zeilen = zeilen.length;
+    bericht.ok = !bericht.beschaedigt.length && !bericht.duplikate && !bericht.widersprueche.length && !bericht.fehlende_nr.length;
+    return { zeilen: zeilen, roh: roh, bericht: bericht };
+  }
+  // Notfassung des Gesamtprotokolls ohne Spiel: Kopf, Abgleich, Schritte, Unterbrechungen, letzte Messpunkte, alle Zeilen
+  function notfallText(id, e, mitDatei) {
+    var b = e.bericht, z = e.zeilen, kopf = z.filter(function (x) { return x.art === 'kopf'; })[0] || {};
+    var t = ['AUTOMATISCHER GERÄTE-PRAXISTEST · Notfassung aus dem Browser (ohne Spielstart)',
+      'Lauf ' + id + ' · Build ' + (kopf.build || '?') + ' · Commit ' + (kopf.commit || '?') + ' · Variante ' + (kopf.variante_name || kopf.variante || '?'),
+      'Erstellt ' + iso(Date.now()) + ' · Fehlerprotokoll ' + VERSION, '', 'PROTOKOLLABGLEICH',
+      '- Quellen: ' + Object.keys(b.quellen).map(function (k) { return k + ' ' + b.quellen[k]; }).join(', ') + (mitDatei ? '' : ' (Datei des Spiels nicht lesbar)') + ' · zusammengeführt ' + b.zeilen + ' Zeilen' + (b.ok ? ' · ohne Abweichung' : '')];
+    Object.keys(b.nur).forEach(function (k) { if (b.nur[k]) t.push('- nur in ' + k + ': ' + b.nur[k] + ' Zeilen'); });
+    if (b.duplikate) t.push('- doppelte Zeilen: ' + b.duplikate + ' (einmal gewertet)');
+    b.widersprueche.forEach(function (w) { t.push('- WIDERSPRUCH: ' + w); });
+    if (b.beschaedigt.length) t.push('- beschädigte Zeilen: ' + b.beschaedigt.join(', '));
+    if (b.fehlende_nr.length) t.push('- FEHLENDE Ereignisnummern: ' + b.fehlende_nr.slice(0, 20).join(', ') + (b.fehlende_nr.length > 20 ? ' …' : ''));
+    var ende = z.filter(function (x) { return x.art === 'ende'; })[0];
+    t.push('', 'Gesamtbewertung: ' + (ende ? ende.gesamt : 'Nicht vollständig geprüft (Lauf nicht abgeschlossen)'), '', 'SCHRITTE');
+    z.forEach(function (x) {
+      if (x.art === 'schritt') t.push('- [' + (x.abschnitt || '') + '] ' + (x.name || x.id) + ': ' + x.status + (x.grund ? ' – ' + x.grund : '') + (x.sitzung ? ' (Sitzung ' + x.sitzung + ')' : ''));
+      else if (x.art === 'unterbrechung') t.push('  ! ' + (x.zeit || '') + ' Unterbrechung' + (x.typ ? ' (' + x.typ + ')' : '') + ': ' + (x.grund || ''));
+      else if (x.art === 'sitzung') t.push('  · Sitzung ' + (x.sitzung || x.nr) + ' ' + (x.zeit || '') + (x.fortgesetzt ? ' (fortgesetzt)' : ''));
+    });
+    var letzte = z.filter(function (x) { return x.art === 'puls' || x.art === 'messpunkt' || x.art === 'langzeit_wert'; }).slice(-15);
+    if (letzte.length) {
+      t.push('', 'LETZTE MESSPUNKTE');
+      letzte.forEach(function (x) { var w = x.werte || {}; t.push('- ' + String(x.zeit || '').slice(11, 19) + ' ' + (x.punkt || x.art) + ' ' + Object.keys(w).filter(function (k) { return typeof w[k] !== 'object'; }).map(function (k) { return k + ' ' + w[k]; }).join(' · ')); });
+    }
+    t.push('', '--- Maschinenlesbar (mobbmobs-praxistest, abgeglichen) ---');
+    return t.join('\n') + '\n' + e.roh.join('\n') + '\n';
+  }
+  window.m2praxis = {
+    // je Sitzung ein Schlüssel (m2praxis:<lauf>#<sitzung>): jede Zeile kopiert nur die Zeilen dieser Sitzung
+    anhaengen: function (id, zeile, sitzung) {
+      var k = PX + id + (sitzung ? '#' + sitzung : '');
+      for (var versuch = 0; versuch < 8; versuch++) {
+        try { localStorage.setItem(k, (localStorage.getItem(k) || '') + zeile + '\n'); localStorage.setItem(PX + 'letzter', id); return true; }
+        catch (e) {
+          // Speicher voll: ältere Läufe entfernen (der laufende und der jüngste frühere Lauf bleiben immer erhalten)
+          var alt = window.m2praxis.laeufe().filter(function (x) { return x !== id; });
+          if (alt.length < 2) { unterbr.push({ zeit: iso(Date.now()), grund: 'Spiegel im Browser voll: ' + (e && e.name || '?') }); return false; }
+          var weg = alt[alt.length - 1];
+          for (var i = localStorage.length - 1; i >= 0; i--) { var kk = localStorage.key(i); if (kk === PX + weg || (kk && kk.indexOf(PX + weg + '#') === 0)) localStorage.removeItem(kk); }
+          unterbr.push({ zeit: iso(Date.now()), grund: 'Spiegel im Browser voll: älteren Lauf ' + weg + ' aus der Browserkopie entfernt' });
+        }
+      }
+      return false;
+    },
+    lesen: function (id) {
+      try {
+        var t = localStorage.getItem(PX + id) || '', teile = [];
+        for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(PX + id + '#') === 0) teile.push(+k.slice((PX + id + '#').length)); }
+        teile.sort(function (a, b) { return a - b; }).forEach(function (n) { var s = localStorage.getItem(PX + id + '#' + n) || ''; t += s && s.slice(-1) !== '\n' ? s + '\n' : s; });
+        return t;
+      } catch (e) { return ''; }
+    },
+    letzter: function () { try { return localStorage.getItem(PX + 'letzter') || ''; } catch (e) { return ''; } },
+    // Stand des Laufs (gespiegelt; das Spiel schreibt ihn atomar als Datei)
+    stand_setzen: function (text) { try { localStorage.setItem(PX + 'stand', text); return true; } catch (e) { return false; } },
+    stand: function () { try { return localStorage.getItem(PX + 'stand') || ''; } catch (e) { return ''; } },
+    // Alle Läufe mit Browserkopie, neueste zuerst
+    laeufe: function () {
+      var out = [];
+      try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf(PX + 'praxis-') === 0) { var id = k.slice(PX.length).split('#')[0]; if (out.indexOf(id) < 0) out.push(id); } } } catch (e) {}
+      return out.sort().reverse();
+    },
+    abgleichen: abgleichen,
+    // Datei des Spiels aus IndexedDB (Godot: Datenbank „/userfs“, Tabelle FILE_DATA) – ohne das Spiel zu starten
+    dateiLesen: function (id, cb) {
+      var fertig = false, ende = function (t) { if (!fertig) { fertig = true; cb(t); } };
+      setTimeout(function () { ende(null); }, 10000);
+      try {
+        var oeffnen = function () {
+          var req = indexedDB.open('/userfs');
+          req.onupgradeneeded = function (e) { e.target.transaction.abort(); ende(null); };   // keine Datenbank anlegen
+          req.onerror = function () { ende(null); };
+          req.onsuccess = function () {
+            var db = req.result;
+            if (!db.objectStoreNames.contains('FILE_DATA')) { db.close(); return ende(null); }
+            var tx = db.transaction('FILE_DATA', 'readonly'), st = tx.objectStore('FILE_DATA'), teile = {}, gefunden = false;
+            var muster = new RegExp('/praxistest/' + id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:\\.s(\\d+))?\\.jsonl$');
+            var fertigLesen = function () {
+              db.close();
+              if (!gefunden) return ende(null);
+              var t = '';
+              Object.keys(teile).map(Number).sort(function (a, b) { return a - b; }).forEach(function (n) { var s = teile[n]; t += s && s.slice(-1) !== '\n' ? s + '\n' : s; });
+              ende(t);
+            };
+            // nur die Schlüssel durchsuchen, dann gezielt lesen: der Speicher enthält auch große Dateien (Spielstände),
+            // deren Inhalt beim Durchlaufen sonst mitgeladen würde
+            var keys = st.getAllKeys();
+            keys.onsuccess = function () {
+              var treffer = (keys.result || []).filter(function (k) { return muster.test(String(k)); }), offen = treffer.length;
+              if (!offen) return fertigLesen();
+              treffer.forEach(function (k) {
+                var g = st.get(k);
+                g.onsuccess = function () {
+                  var m = muster.exec(String(k)), v = g.result;
+                  if (v && v.contents) { try { teile[m[1] ? +m[1] : 0] = new TextDecoder().decode(v.contents); gefunden = true; } catch (x) {} }
+                  if (--offen === 0) fertigLesen();
+                };
+                g.onerror = function () { if (--offen === 0) fertigLesen(); };
+              });
+            };
+            keys.onerror = fertigLesen;
+          };
+        };
+        oeffnen();
+      } catch (e) { ende(null); }
+    },
+    // Gesamtprotokoll ohne Spiel: Datei und Browserkopie abgleichen, kurze Übersicht und alle Zeilen
+    protokollText: function (id, cb) {
+      window.m2praxis.dateiLesen(id, function (datei) {
+        var q = [];
+        if (datei !== null) q.push({ name: 'datei', text: datei });
+        q.push({ name: 'browserkopie', text: window.m2praxis.lesen(id) });
+        cb(notfallText(id, abgleichen(q, id), datei !== null));
+      });
+    },
+    wachhalten: function (an) { wachWunsch = !!an; if (an) wachAnfordern(); else { wachKnopf(false); if (wake) { wake.release(); wake = null; } } return !!navigator.wakeLock; },
+    wach: function () { return !!wake; },
+    unterbrechungen: function () { var u = unterbr; unterbr = []; return JSON.stringify(u); },
+    // Ein Knopf: Teilen (Datei mit Text), sonst Kopieren, sonst Datei. Lehnt Safari das Teilen ab, weil der Tipp im
+    // Spiel nicht als Berührung gilt, erscheint ein Knopf der Seite, der es mit echter Berührung erneut versucht.
+    teilen: function (text, name, ausKnopf) {
+      var file = null, fertig = function (t) { var o = document.getElementById('m2px-teilen'); if (o) o.remove(); window.m2praxis.meldung = t; };
+      try { file = new File([text], name || 'mobbmobs-praxistest.txt', { type: 'text/plain' }); } catch (e) {}
+      var kopieren = function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { fertig('kopiert'); }, function () { if (!ausKnopf) overlayTeilen(text, name); else fertig('nicht möglich'); });
+        else if (!ausKnopf) overlayTeilen(text, name);
+      };
+      var no = function (e) { teilenOffen = false; lastShown = Date.now(); if (e && e.name === 'AbortError') fertig('abgebrochen'); else if (e && e.name === 'NotAllowedError' && !ausKnopf) overlayTeilen(text, name); else kopieren(); };
+      var ok = function () { teilenOffen = false; lastShown = Date.now(); fertig('geteilt'); };
+      if (navigator.share) teilenOffen = true;
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: 'Mobbmobs – Praxistest' }).then(ok, no);
+      else if (navigator.share) navigator.share({ title: 'Mobbmobs – Praxistest', text: text }).then(ok, no);
+      else kopieren();
+      return true;
+    },
+    meldung: ''
+  };
+})();
+</script>
+<script src="tilt_bridge.js?v=d30144ca6d"></script>
+<script src="index.js?v=d30144ca6d"></script>
+<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":82144912,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const engine = new Engine(GODOT_CONFIG);
+// AP-13 (E-13.4) – nur im Testbuild (M2_SPEICHERANZEIGE=1): merkt sich die laufende Engine, damit die Speicheranzeige
+// im Spiel die Größe des WebAssembly-Speichers lesen kann. Dieser Speicher wächst nur, nie zurück – seine Größe ist
+// damit der Höchststand des Hauptspeichers in dieser Sitzung.
+// Eingefügt direkt nach „const engine = new Engine(…)“: Godot kopiert die Methoden beim Anlegen in das Engine-Objekt,
+// deshalb wird das Objekt selbst gemerkt (nicht der Prototyp).
+(function (engine) {
+  window.__m2_engine = engine;
+  window.__m2_wasm_mb = function () {
+    var e = window.__m2_engine;
+    return (e && e.rtenv && e.rtenv.HEAP8) ? e.rtenv.HEAP8.length / 1048576 : -1;
+  };
+})(engine);
+// AP-13 (E-13.2b/E-13.2c) – Rückfall für Grafik ohne die ausgelieferten Texturformate: Die Oberflächenbilder liegen
+// im Spielpaket als ASTC (Web-Testbuilds seit E-13.2c nur ASTC) oder ASTC und BPTC. Kann die WebGL-Grafik keines der
+// ausgelieferten Formate (M2_FORMATE, beim Bau eingesetzt), lädt die Seite vor dem Start das Rückfallpaket
+// ui_rueckfall.pck (verlustfreie Bilder) in das Dateisystem des Spiels; MobbTexturRueckfall bindet es beim Start ein.
+// Eingefügt direkt nach „const engine = new Engine(…)“: Godot kopiert die Methoden beim Anlegen in das Engine-Objekt,
+// deshalb wird startGame am Objekt selbst ergänzt (der Prototyp wirkt nicht mehr).
+(function (engine) {
+  var M2_FORMATE = ["astc"]; // wird beim Bau ersetzt (M2_TEXTURFORMATE)
+  function rueckfallNoetig() {
+    // Startfehler 30.11.: Im Zweifel (keine Probe möglich) das Paket laden; der Probekontext wird sofort freigegeben,
+    // damit er dem Grafikkontext des Spiels keinen Platz wegnimmt. Das Spiel lädt das Paket notfalls selbst nach.
+    var gl = null, noetig = true;
+    try {
+      gl = document.createElement("canvas").getContext("webgl2");
+      if (gl) {
+        var ext = { astc: "WEBGL_compressed_texture_astc", bptc: "EXT_texture_compression_bptc" };
+        var formate = M2_FORMATE;
+        noetig = true;
+        for (var i = 0; i < formate.length; i++) { if (gl.getExtension(ext[formate[i]])) { noetig = false; } }
+      }
+    } catch (e) { noetig = true; }
+    try { var lose = gl && gl.getExtension("WEBGL_lose_context"); if (lose) { lose.loseContext(); } } catch (e) {}
+    if (window.startLog) { window.startLog("Texturprobe: " + (gl ? "WebGL2" : "ohne WebGL2") + ", Rückfall " + (noetig ? "nötig" : "nicht nötig")); }
+    return noetig;
+  }
+  var start = engine.startGame;
+  engine.startGame = function () {
+    var self = this, args = arguments;
+    if (!rueckfallNoetig()) { return start.apply(self, args); }
+    console.log("[Texturen] Grafik ohne " + M2_FORMATE.join("/").toUpperCase() + " – lade Rückfallpaket ui_rueckfall.pck");
+    return self.preloadFile("ui_rueckfall.pck", "ui_rueckfall.pck").then(function () { return start.apply(self, args); });
+  };
+})(engine);
+const fill = document.getElementById('fill'), state = document.getElementById('state'), note = document.getElementById('note'), loader = document.getElementById('loader'), bar = document.getElementById('bar');
+const missing = Engine.getMissingFeatures({ threads: false });
+if (typeof DecompressionStream === 'undefined') missing.push(mobbText('web.decompression'));
+if (missing.length) {
+  note.hidden = false; note.textContent = mobbText('web.nicht_unterstuetzt', { liste: missing.join(', ') });
+} else {
+  let loaded = false, started = false;
+  // Wächter: Hängt der Start nach dem Laden ungewöhnlich lange, Hinweis mit Startprotokoll und „Neu laden“ zeigen
+  // (nichts wird gelöscht). Der Start läuft im Hintergrund weiter; gelingt er noch, verschwindet der Hinweis.
+  const watchdog = setInterval(function () {
+    if (started || window.__storageStuck) { clearInterval(watchdog); return; }
+    if (loaded && performance.now() - loaded > 45000) {
+      clearInterval(watchdog);
+      startLog('Start dauert ungewöhnlich lange');
+      showStartProblem(mobbText('web.start_lange.titel'), mobbText('web.start_lange.text'));
+    }
+  }, 1000);
+  startLog('Build d30144ca6d');
+  engine.startGame({
+    onProgress: function (cur, total) {
+      if (total > 0) {
+        const p = Math.min(100, Math.round(cur / total * 100));
+        fill.style.width = 'calc(' + p + '% - 4px)'; bar.setAttribute('aria-valuenow', p);
+        state.textContent = p < 100 ? mobbText('web.laedt_insel', { prozent: p }) : mobbText('web.insel_erwacht');
+        if (p >= 100 && !loaded) { loaded = performance.now(); startLog('Spieldateien geladen'); }
+      }
+    },
+  }).then(function () {
+    started = true; startLog('Spiel gestartet');
+    note.hidden = true; loader.classList.remove('problem');
+    var m2T0 = performance.now();
+    loader.classList.add('m2still');
+    var m2Css = document.createElement('style');
+    m2Css.textContent = '.m2still #cover, .m2still .mote, .m2still #fill::after { animation: none !important } .m2still .mote { display: none }';
+    document.head.appendChild(m2Css);
+    fill.style.width = '4%';
+    state.textContent = 'Die Insel erwacht …';
+    window.__m2Step = function (i, n) {
+      fill.style.width = 'calc(' + Math.max(4, Math.round(i / n * 100)) + '% - 4px)';
+      state.textContent = 'Die Insel erwacht … ' + i + ' von ' + n;
+      startLog('Vorbereiten ' + i + '/' + n + ' nach ' + Math.round(performance.now() - m2T0) + ' ms');
+    };
+    (function m2Wait() {
+      if (window.__m2Ready === true || performance.now() - m2T0 > 60000) {
+        startLog('Spiel bereit nach ' + Math.round(performance.now() - m2T0) + ' ms');
+        loader.classList.add('done'); setTimeout(function () { loader.remove(); }, 800);
+      } else { setTimeout(m2Wait, 100); }
+    })();
+  }, function (err) {
+    startLog('Start fehlgeschlagen: ' + (err && err.message ? err.message : err)); console.error(err);
+    showStartProblem(mobbText('web.start_fehlgeschlagen'), String(err && err.message ? err.message : err));
+  });
+}
+</script>
+</body></html>
