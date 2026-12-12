@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-12: `f1-klang-sample/` (Build `d30144ca6d`, F1, Quellstand `entwicklung/ap21-basis` `0692d0d`) – ersetzt durch `f2a-praxistest/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-11: `sternenguertel-ap25-sicherung/` (Build `06bbc91ba7`, AP25, Quellstand `prototyp/sternenorbit` `5746901`) – ersetzt durch `f1-ohne-klang/`, `f1-klang-sample/`, `f1-klang-stream/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-11: `sternenorbit-ap21/` (Build `691ee71e4b`, AP21, Quellstand `prototyp/sternenorbit` `4b84461`) – ersetzt durch `f1-ohne-klang/`, `f1-klang-sample/`, `f1-klang-stream/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-11 (im Archivzweig als `f1-geraetetest-41f67eee53/`): `f1-geraetetest/` (Build `41f67eee53`, F1, Quellstand `entwicklung/ap21-basis` `ffcf925`) – ersetzt durch `f1-ohne-klang/`, `f1-klang-sample/`, `f1-klang-stream/` (älter, gleiches Arbeitspaket).

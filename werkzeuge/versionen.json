@@ -69,19 +69,6 @@
    "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen; Ausfallnachweis kopflos 18/18, Browser 18/18; R8-Trennung nachgewiesen; Browserstart lokal bis Hauptfeld mit richtig erkanntem Klangmodus; Web-Audio-Messung lokal: 0 Audio-Kontexte, 0 Puffer, 0 Worklets",
    "schutz_grund": "Entscheidung 12.12.2026 00:16: F1-Diagnoseversionen bleiben für spätere Gerätetests verfügbar; Auswahl des Auftraggebers 12.12.2026: für f2a-praxistest wird f1-klang-sample archiviert"
   },
-  "f1-klang-sample": {
-   "ap": "F1",
-   "datum": "2026-12-11T23:55:02",
-   "build": "d30144ca6d",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ap21-basis",
-    "commit": "0692d0d"
-   },
-   "schutz": "",
-   "titel": "F1 Absturzdiagnose – Klang Sample (Godot-Standard im Web) mit erweiterter Web-Audio-Diagnose",
-   "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen; Ausfallnachweis kopflos 18/18, Browser 18/18 (Diagnosegleichstand 116f744); R8-Trennung nachgewiesen; Browserstart lokal bis Hauptfeld mit richtig erkanntem Klangmodus; Web-Audio-Messung lokal: Sample 562 Puffer/598 MB angelegt in 8 Min."
-  },
   "f1-klang-stream": {
    "ap": "F1",
    "datum": "2026-12-11T23:55:03",
@@ -326,6 +313,24 @@
    "archiviert": "2026-12-11",
    "archiv_commit": "246265f40bdedce4857cd6d96b89109d1361461e",
    "ersetzt_durch": "f1-ohne-klang, f1-klang-sample, f1-klang-stream",
+   "grund": "älteste ungeschützte Version"
+  },
+  {
+   "ap": "F1",
+   "datum": "2026-12-11T23:55:02",
+   "build": "d30144ca6d",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "0692d0d"
+   },
+   "schutz": "",
+   "titel": "F1 Absturzdiagnose – Klang Sample (Godot-Standard im Web) mit erweiterter Web-Audio-Diagnose",
+   "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen; Ausfallnachweis kopflos 18/18, Browser 18/18 (Diagnosegleichstand 116f744); R8-Trennung nachgewiesen; Browserstart lokal bis Hauptfeld mit richtig erkanntem Klangmodus; Web-Audio-Messung lokal: Sample 562 Puffer/598 MB angelegt in 8 Min.",
+   "ordner": "f1-klang-sample",
+   "archiviert": "2026-12-12",
+   "archiv_commit": "ae392615df49fb808302857e7047fb0fcef3c2e2",
+   "ersetzt_durch": "f2a-praxistest",
    "grund": "älteste ungeschützte Version"
   }
  ]
