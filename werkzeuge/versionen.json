@@ -64,9 +64,10 @@
     "zweig": "entwicklung/ap21-basis",
     "commit": "0692d0d"
    },
-   "schutz": "",
+   "schutz": "geschuetzt",
    "titel": "F1 Absturzdiagnose – ohne Klang (Audiotreiber Dummy: kein Audio-Kontext, keine Klangpuffer, keine Worklets)",
-   "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen; Ausfallnachweis kopflos 18/18, Browser 18/18; R8-Trennung nachgewiesen; Browserstart lokal bis Hauptfeld mit richtig erkanntem Klangmodus; Web-Audio-Messung lokal: 0 Audio-Kontexte, 0 Puffer, 0 Worklets"
+   "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen; Ausfallnachweis kopflos 18/18, Browser 18/18; R8-Trennung nachgewiesen; Browserstart lokal bis Hauptfeld mit richtig erkanntem Klangmodus; Web-Audio-Messung lokal: 0 Audio-Kontexte, 0 Puffer, 0 Worklets",
+   "schutz_grund": "Entscheidung 12.12.2026 00:16: F1-Diagnoseversionen bleiben für spätere Gerätetests verfügbar; Auswahl des Auftraggebers 12.12.2026: für f2a-praxistest wird f1-klang-sample archiviert"
   },
   "f1-klang-sample": {
    "ap": "F1",
@@ -90,9 +91,23 @@
     "zweig": "entwicklung/ap21-basis",
     "commit": "0692d0d"
    },
-   "schutz": "",
+   "schutz": "geschuetzt",
    "titel": "F1 Absturzdiagnose – Klang Stream (ohne Klangkopien) mit identischer Diagnose",
-   "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen; Ausfallnachweis kopflos 18/18, Browser 18/18 (Diagnosegleichstand 116f744); R8-Trennung nachgewiesen; Browserstart lokal bis Hauptfeld mit richtig erkanntem Klangmodus; Web-Audio-Messung lokal: 0 Puffer, 1 Worklet; lokal bei 1–2 Bildern/s nahezu stumm"
+   "pruefung": "Projektprüfung 764/764; Zeichen-Wächter 0 Zunahmen; Ausfallnachweis kopflos 18/18, Browser 18/18 (Diagnosegleichstand 116f744); R8-Trennung nachgewiesen; Browserstart lokal bis Hauptfeld mit richtig erkanntem Klangmodus; Web-Audio-Messung lokal: 0 Puffer, 1 Worklet; lokal bei 1–2 Bildern/s nahezu stumm",
+   "schutz_grund": "Entscheidung 12.12.2026 00:16: F1-Diagnoseversionen bleiben für spätere Gerätetests verfügbar; Auswahl des Auftraggebers 12.12.2026: für f2a-praxistest wird f1-klang-sample archiviert"
+  },
+  "f2a-praxistest": {
+   "ap": "F2a",
+   "datum": "2026-12-12T13:37:34",
+   "build": "3008083da9",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "ae998db"
+   },
+   "schutz": "",
+   "titel": "F2a – gemeinsamer iPhone-Praxistest der Gestaltungsschicht (F2a.1–F2a.5), ohne Klang",
+   "pruefung": "Projektprüfung 800/800; Wächter Vorbereitung/Zeichen/Klang/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Budgetprüfung 0 Fehler; Ausfallnachweis kopflos 18/18, Browser 18/18; R8-Trennung nachgewiesen; Praxistest F2a am Rechner 31/31 bestanden; Browserstart lokal (Chrome im iPhone-Format) mit Einzelprüfung Insel bestanden, Vorbereitungsmessung aktiv"
   }
  },
  "archiviert": [

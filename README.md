@@ -91,7 +91,12 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
-### Aktueller Entwicklungsstand – F1 Absturzdiagnose Klang (11.12.2026)
+### Aktueller Entwicklungsstand – F2a Praxistest (12.12.2026)
+
+`f2a-praxistest/` (Build `3008083da9`, `entwicklung/ap21-basis` `ae998db`, Freigabe 12.12.2026 13:02): gemeinsamer iPhone-Praxistest der Gestaltungsschicht F2a.1–F2a.5, ohne Klang (`M2_KLANGWIEDERGABE=aus`, Entscheidung des Auftraggebers), eigener Testspielstand `user://mobbmobs2/f2a_praxistest.json` (Start aus `data/testdaten/f2a_praxistest_v4.json`). Einstellungen → Praxistest: automatischer Lauf „F2a“ (fortsetzbar, Abschnitte einzeln startbar, auch über `?praxistest=einzeln:<abschnitt>`) und „Selbst beurteilen“; ein Knopf teilt alle Ergebnisse dieser Version. Anleitung: `design/f2a_praxistest.md` im privaten Repository.
+Link: https://eddyeasy88.github.io/mobmobbs-play/f2a-praxistest/
+
+### F1 Absturzdiagnose Klang (11.12.2026) – zurückgestellt; `f1-ohne-klang/` und `f1-klang-stream/` geschützt (Entscheidung 12.12.2026 00:16)
 
 Drei technisch gleiche Builds aus `entwicklung/ap21-basis` `0692d0d`; einziger Unterschied ist die Klangwiedergabe im Browser (Build-Schalter `M2_KLANGWIEDERGABE`): `f1-ohne-klang/` (Build `cefd9cb7b1`, Audiotreiber Dummy – keine Wiedergabe, kein Audio-Kontext, keine Klangpuffer, keine Worklets), `f1-klang-sample/` (Build `d30144ca6d`, Godot-Standard Sample) und `f1-klang-stream/` (Build `7c6b29ed6c`, Stream). Gleicher Spielstand und Praxistest wie `f1-geraetetest/` (Build `41f67eee53`, archiviert); Laufprotokolle der Vorversionen bleiben lesbar (gleicher Speicherort), jeder Lauf nennt den Build, jede Messzeile den Klangmodus. Erster Gerätetest nur ohne Klang. Bericht: `design/f1_fortsetzung_bericht.md` (Abschnitte 12–14).
 Links: https://eddyeasy88.github.io/mobmobbs-play/f1-ohne-klang/ · https://eddyeasy88.github.io/mobmobbs-play/f1-klang-sample/ · https://eddyeasy88.github.io/mobmobbs-play/f1-klang-stream/
