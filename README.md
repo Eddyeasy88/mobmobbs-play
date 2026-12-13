@@ -92,7 +92,12 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
-### Aktueller Entwicklungsstand – F2a Praxistest (12.12.2026)
+### Aktueller Entwicklungsstand – F4 Zwischenprüfung der Mooslichtung (13.12.2026)
+
+`f4-mooslichtung-fassung4/` (Build `746e06b769`, `entwicklung/ap21-basis` `e0a360e`) und zum Vergleich `f4-mooslichtung-fassung3/` (Build `ae3d2c437c`, `test/f4-mooslichtung-fassung3` `20050ac` = 3. Fassung `bc43983` mit derselben Testausstattung). Freigabe der Bereitstellung 13.12.2026 06:36; ausdrücklich keine Abnahme und keine reguläre Spielfassung. Hauptspiel wie `f2a-praxistest/`, ohne Klang (`M2_KLANGWIEDERGABE=aus`); jede Partie im Kugelduell läuft in der Testarena (`M2_TESTINHALTE=1 M2_DUELL_ARENA=pruefarena_912`), sonst unverändert: Duellkamera, Steuerung, Kugelphysik, Kollision, Fähigkeiten, Gegner, Mobbmob-Kugeln. Eigene Testspielstände `user://mobbmobs2/f4_mooslichtung_fassung4.json` bzw. `…fassung3.json` (Start aus `data/testdaten/f2a_praxistest_v4.json`). Einstellungen → Praxistest: automatischer Lauf „F4“ (Partie, Zerfall dicht hintereinander, Zerfall mit gleichzeitig eingesetzten Fähigkeiten; Bildrate, Bildzeiten, Zeichenaufrufe, Dreiecke, Speicher, Laden) und „Selbst beurteilen“ (Abschnitt Mooslichtung). Anleitung: `design/f4_mooslichtung_testversion.md` im privaten Repository.
+Links: https://eddyeasy88.github.io/mobmobbs-play/f4-mooslichtung-fassung4/ · https://eddyeasy88.github.io/mobmobbs-play/f4-mooslichtung-fassung3/
+
+### F2a Praxistest (12.12.2026)
 
 `f2a-praxistest/` (Build `3008083da9`, `entwicklung/ap21-basis` `ae998db`, Freigabe 12.12.2026 13:02): gemeinsamer iPhone-Praxistest der Gestaltungsschicht F2a.1–F2a.5, ohne Klang (`M2_KLANGWIEDERGABE=aus`, Entscheidung des Auftraggebers), eigener Testspielstand `user://mobbmobs2/f2a_praxistest.json` (Start aus `data/testdaten/f2a_praxistest_v4.json`). Einstellungen → Praxistest: automatischer Lauf „F2a“ (fortsetzbar, Abschnitte einzeln startbar, auch über `?praxistest=einzeln:<abschnitt>`) und „Selbst beurteilen“; ein Knopf teilt alle Ergebnisse dieser Version. Anleitung: `design/f2a_praxistest.md` im privaten Repository.
 Link: https://eddyeasy88.github.io/mobmobbs-play/f2a-praxistest/

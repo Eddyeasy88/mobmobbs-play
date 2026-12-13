@@ -95,6 +95,33 @@
    "schutz": "",
    "titel": "F2a – gemeinsamer iPhone-Praxistest der Gestaltungsschicht (F2a.1–F2a.5), ohne Klang",
    "pruefung": "Projektprüfung 800/800; Wächter Vorbereitung/Zeichen/Klang/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Budgetprüfung 0 Fehler; Ausfallnachweis kopflos 18/18, Browser 18/18; R8-Trennung nachgewiesen; Praxistest F2a am Rechner 31/31 bestanden; Browserstart lokal (Chrome im iPhone-Format) mit Einzelprüfung Insel bestanden, Vorbereitungsmessung aktiv"
+  },
+  "f4-mooslichtung-fassung4": {
+   "ap": "F4",
+   "datum": "2026-12-13T07:22:16",
+   "build": "746e06b769",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "e0a360e"
+   },
+   "schutz": "",
+   "titel": "F4 – Mooslichtung 4. Fassung als isolierte Testarena im Kugelduell (Zwischenprüfung unter Spielbedingungen), ohne Klang",
+   "pruefung": "Projektprüfung 821/821; Wächter Vorbereitung/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Duellbilder des Bestands 18/18; Praxistest-Variante f4_mooslichtung am Rechner bestanden (Arena der Testversion bestätigt, Laststufen Zerfall und Fähigkeiten); Testarena im Paket geprüft; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) mit Praxistest-Einzelabschnitt"
+  },
+  "f4-mooslichtung-fassung3": {
+   "ap": "F4",
+   "datum": "2026-12-13T07:22:16",
+   "build": "ae3d2c437c",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "test/f4-mooslichtung-fassung3",
+    "commit": "20050ac"
+   },
+   "schutz": "geschuetzt",
+   "titel": "F4 – Mooslichtung 3. Fassung zum Vergleich (gleiche Testbedingungen), ohne Klang",
+   "pruefung": "Projektprüfung 821/821; Wächter Vorbereitung/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Duellbilder des Bestands 18/18; Praxistest-Variante f4_mooslichtung am Rechner bestanden (Arena der Testversion bestätigt, Laststufen Zerfall und Fähigkeiten); Testarena im Paket geprüft; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) mit Praxistest-Einzelabschnitt",
+   "_hinweis": "Geschützt nur für die Dauer der F4-Zwischenprüfung: Auftrag 13.12.2026 06:36 verlangt beide Fassungen gleichzeitig zum Vergleich; ohne Schutz würde die automatische Verwaltung sie als ältere Version desselben Arbeitspakets ersetzen. Schutz nach der menschlichen Prüfung auf Anweisung aufheben."
   }
  },
  "archiviert": [
