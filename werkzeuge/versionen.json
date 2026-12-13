@@ -69,20 +69,6 @@
    "pruefung": "Projektprüfung 821/821; Wächter Vorbereitung/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Duellbilder des Bestands 18/18; Praxistest-Variante f4_mooslichtung am Rechner bestanden (Arena der Testversion bestätigt, Laststufen Zerfall und Fähigkeiten); Testarena im Paket geprüft; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) mit Praxistest-Einzelabschnitt",
    "_hinweis": "Nach erfolgreicher Integration der abgenommenen Mooslichtung F4.1 (13.12.2026) nicht mehr geschützt (Freigabe des Auftraggebers); Quellstand bleibt im Zweig referenz/mooslichtung-f4 (e0a360e) nachvollziehbar."
   },
-  "f4-mooslichtung-fassung3": {
-   "ap": "F4",
-   "datum": "2026-12-13T07:22:16",
-   "build": "ae3d2c437c",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "test/f4-mooslichtung-fassung3",
-    "commit": "20050ac"
-   },
-   "schutz": "",
-   "titel": "F4 – Mooslichtung 3. Fassung zum Vergleich (gleiche Testbedingungen), ohne Klang",
-   "pruefung": "Projektprüfung 821/821; Wächter Vorbereitung/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Duellbilder des Bestands 18/18; Praxistest-Variante f4_mooslichtung am Rechner bestanden (Arena der Testversion bestätigt, Laststufen Zerfall und Fähigkeiten); Testarena im Paket geprüft; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) mit Praxistest-Einzelabschnitt",
-   "_hinweis": "Nach erfolgreicher Integration der abgenommenen Mooslichtung F4.1 (13.12.2026) nicht mehr geschützt (Freigabe des Auftraggebers); Quellstand bleibt im Zweig test/f4-mooslichtung-fassung3 (20050ac) nachvollziehbar."
-  },
   "f4-mooslichtung-f4-1": {
    "ap": "F4",
    "datum": "2026-12-13T12:42:10",
@@ -401,6 +387,25 @@
    "archiviert": "2026-12-13",
    "archiv_commit": "f39e0c093564e59553d680fc8e183f566f2d8796",
    "ersetzt_durch": "f4-mooslichtung-f4-1",
+   "grund": "älteste ungeschützte Version"
+  },
+  {
+   "ap": "F4",
+   "datum": "2026-12-13T07:22:16",
+   "build": "ae3d2c437c",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "test/f4-mooslichtung-fassung3",
+    "commit": "20050ac"
+   },
+   "schutz": "",
+   "titel": "F4 – Mooslichtung 3. Fassung zum Vergleich (gleiche Testbedingungen), ohne Klang",
+   "pruefung": "Projektprüfung 821/821; Wächter Vorbereitung/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Duellbilder des Bestands 18/18; Praxistest-Variante f4_mooslichtung am Rechner bestanden (Arena der Testversion bestätigt, Laststufen Zerfall und Fähigkeiten); Testarena im Paket geprüft; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) mit Praxistest-Einzelabschnitt",
+   "_hinweis": "Nach erfolgreicher Integration der abgenommenen Mooslichtung F4.1 (13.12.2026) nicht mehr geschützt (Freigabe des Auftraggebers); Quellstand bleibt im Zweig test/f4-mooslichtung-fassung3 (20050ac) nachvollziehbar.",
+   "ordner": "f4-mooslichtung-fassung3",
+   "archiviert": "2026-12-13",
+   "archiv_commit": "9fbb0dcc9f7dafaccdcf3ecbd2718aa4e364d72f",
+   "ersetzt_durch": "f5-reserve-mooslichtung",
    "grund": "älteste ungeschützte Version"
   }
  ]

@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-13: `f4-mooslichtung-fassung3/` (Build `ae3d2c437c`, F4, Quellstand `test/f4-mooslichtung-fassung3` `20050ac`) – ersetzt durch `f5-reserve-mooslichtung/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-13: `f2a-praxistest/` (Build `3008083da9`, F2a, Quellstand `entwicklung/ap21-basis` `ae998db`) – ersetzt durch `f4-mooslichtung-f4-1/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-13: `f1-klang-stream/` (Build `7c6b29ed6c`, F1, Quellstand `entwicklung/ap21-basis` `0692d0d`) – ersetzt durch `f4-mooslichtung-fassung4/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-13: `f1-ohne-klang/` (Build `cefd9cb7b1`, F1, Quellstand `entwicklung/ap21-basis` `0692d0d`) – ersetzt durch `f4-mooslichtung-fassung4/` (älteste ungeschützte Version).
