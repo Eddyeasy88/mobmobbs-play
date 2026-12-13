@@ -77,9 +77,10 @@
     "zweig": "entwicklung/ap21-basis",
     "commit": "e0a360e"
    },
-   "schutz": "",
+   "schutz": "referenz",
    "titel": "F4 – Mooslichtung 4. Fassung als isolierte Testarena im Kugelduell (Zwischenprüfung unter Spielbedingungen), ohne Klang",
-   "pruefung": "Projektprüfung 821/821; Wächter Vorbereitung/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Duellbilder des Bestands 18/18; Praxistest-Variante f4_mooslichtung am Rechner bestanden (Arena der Testversion bestätigt, Laststufen Zerfall und Fähigkeiten); Testarena im Paket geprüft; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) mit Praxistest-Einzelabschnitt"
+   "pruefung": "Projektprüfung 821/821; Wächter Vorbereitung/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Duellbilder des Bestands 18/18; Praxistest-Variante f4_mooslichtung am Rechner bestanden (Arena der Testversion bestätigt, Laststufen Zerfall und Fähigkeiten); Testarena im Paket geprüft; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) mit Praxistest-Einzelabschnitt",
+   "_hinweis": "Gestalterischer Referenzstand der Mooslichtung (Grundfreigabe nach iPhone-Prüfung 13.12.2026 08:21, keine technische Abnahme); Quellstand-Tag mooslichtung-referenz-f4."
   },
   "f4-mooslichtung-fassung3": {
    "ap": "F4",
