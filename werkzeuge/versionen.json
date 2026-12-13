@@ -95,6 +95,20 @@
    "titel": "F4 – Mooslichtung 3. Fassung zum Vergleich (gleiche Testbedingungen), ohne Klang",
    "pruefung": "Projektprüfung 821/821; Wächter Vorbereitung/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Duellbilder des Bestands 18/18; Praxistest-Variante f4_mooslichtung am Rechner bestanden (Arena der Testversion bestätigt, Laststufen Zerfall und Fähigkeiten); Testarena im Paket geprüft; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) mit Praxistest-Einzelabschnitt",
    "_hinweis": "Geschützt nur für die Dauer der F4-Zwischenprüfung: Auftrag 13.12.2026 06:36 verlangt beide Fassungen gleichzeitig zum Vergleich; ohne Schutz würde die automatische Verwaltung sie als ältere Version desselben Arbeitspakets ersetzen. Schutz nach der menschlichen Prüfung auf Anweisung aufheben."
+  },
+  "f4-mooslichtung-f4-1": {
+   "ap": "F4",
+   "datum": "2026-12-13T12:42:10",
+   "build": "6a63dcc408",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "ab38167"
+   },
+   "schutz": "",
+   "titel": "F4.2 – Mooslichtung F4.1 (optimiert) als isolierte Testarena im Kugelduell, abschließender iPhone-Praxistest (Dauertest ≥ 30 min), ohne Klang",
+   "pruefung": "Projektprüfung 826/826; lokale CI nur Altbefunde (Text 2, Literal 24); Bausteinfingerabdrücke Sternengürtel bitgleich; Duellbilder des Bestands 18/18; Duellkamera Arena unverändert zu Fassung 4; Praxistest-Variante f4_2_mooslichtung am Rechner kopflos 21/21 bestanden (Arena der Testversion bestätigt, Rückkehrzyklen ohne Wachstum); gleicher Bauaufruf wie Fassung 4 bis auf Variante, Titel, Spielstandpfad; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden",
+   "_hinweis": "Ungeschützt (Arbeitsstand zur technischen Abnahme). Referenzfassungen 3 und 4 bleiben unverändert geschützt."
   }
  },
  "archiviert": [
