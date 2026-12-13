@@ -64,10 +64,10 @@
     "zweig": "entwicklung/ap21-basis",
     "commit": "e0a360e"
    },
-   "schutz": "referenz",
+   "schutz": "",
    "titel": "F4 – Mooslichtung 4. Fassung als isolierte Testarena im Kugelduell (Zwischenprüfung unter Spielbedingungen), ohne Klang",
    "pruefung": "Projektprüfung 821/821; Wächter Vorbereitung/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Duellbilder des Bestands 18/18; Praxistest-Variante f4_mooslichtung am Rechner bestanden (Arena der Testversion bestätigt, Laststufen Zerfall und Fähigkeiten); Testarena im Paket geprüft; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) mit Praxistest-Einzelabschnitt",
-   "_hinweis": "Gestalterischer Referenzstand der Mooslichtung (Grundfreigabe nach iPhone-Prüfung 13.12.2026 08:21, keine technische Abnahme); Quellstand-Zweig referenz/mooslichtung-f4 (e0a360e)."
+   "_hinweis": "Nach erfolgreicher Integration der abgenommenen Mooslichtung F4.1 (13.12.2026) nicht mehr geschützt (Freigabe des Auftraggebers); Quellstand bleibt im Zweig referenz/mooslichtung-f4 (e0a360e) nachvollziehbar."
   },
   "f4-mooslichtung-fassung3": {
    "ap": "F4",
@@ -78,10 +78,10 @@
     "zweig": "test/f4-mooslichtung-fassung3",
     "commit": "20050ac"
    },
-   "schutz": "geschuetzt",
+   "schutz": "",
    "titel": "F4 – Mooslichtung 3. Fassung zum Vergleich (gleiche Testbedingungen), ohne Klang",
    "pruefung": "Projektprüfung 821/821; Wächter Vorbereitung/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Duellbilder des Bestands 18/18; Praxistest-Variante f4_mooslichtung am Rechner bestanden (Arena der Testversion bestätigt, Laststufen Zerfall und Fähigkeiten); Testarena im Paket geprüft; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) mit Praxistest-Einzelabschnitt",
-   "_hinweis": "Geschützt nur für die Dauer der F4-Zwischenprüfung: Auftrag 13.12.2026 06:36 verlangt beide Fassungen gleichzeitig zum Vergleich; ohne Schutz würde die automatische Verwaltung sie als ältere Version desselben Arbeitspakets ersetzen. Schutz nach der menschlichen Prüfung auf Anweisung aufheben."
+   "_hinweis": "Nach erfolgreicher Integration der abgenommenen Mooslichtung F4.1 (13.12.2026) nicht mehr geschützt (Freigabe des Auftraggebers); Quellstand bleibt im Zweig test/f4-mooslichtung-fassung3 (20050ac) nachvollziehbar."
   },
   "f4-mooslichtung-f4-1": {
    "ap": "F4",
@@ -92,10 +92,10 @@
     "zweig": "entwicklung/ap21-basis",
     "commit": "ab38167"
    },
-   "schutz": "",
+   "schutz": "geschuetzt",
    "titel": "F4.2 – Mooslichtung F4.1 (optimiert) als isolierte Testarena im Kugelduell, abschließender iPhone-Praxistest (Dauertest ≥ 30 min), ohne Klang",
    "pruefung": "Projektprüfung 826/826; lokale CI nur Altbefunde (Text 2, Literal 24); Bausteinfingerabdrücke Sternengürtel bitgleich; Duellbilder des Bestands 18/18; Duellkamera Arena unverändert zu Fassung 4; Praxistest-Variante f4_2_mooslichtung am Rechner kopflos 21/21 bestanden (Arena der Testversion bestätigt, Rückkehrzyklen ohne Wachstum); gleicher Bauaufruf wie Fassung 4 bis auf Variante, Titel, Spielstandpfad; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden",
-   "_hinweis": "Ungeschützt (Arbeitsstand zur technischen Abnahme). Referenzfassungen 3 und 4 bleiben unverändert geschützt."
+   "_hinweis": "Geschützt bis zur abschließenden Integrationsprüfung (Abnahme der Mooslichtung F4.1 am 13.12.2026 13:32, Integration ins Hauptspiel Zweig referenz/mooslichtung-f4-1 36b430a). Referenzfassungen 3 und 4 nach erfolgreicher Integration nicht mehr geschützt."
   }
  },
  "archiviert": [
