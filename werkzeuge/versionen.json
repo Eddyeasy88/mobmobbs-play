@@ -92,10 +92,10 @@
     "zweig": "entwicklung/ap21-basis",
     "commit": "ab38167"
    },
-   "schutz": "geschuetzt",
+   "schutz": "",
    "titel": "F4.2 – Mooslichtung F4.1 (optimiert) als isolierte Testarena im Kugelduell, abschließender iPhone-Praxistest (Dauertest ≥ 30 min), ohne Klang",
    "pruefung": "Projektprüfung 826/826; lokale CI nur Altbefunde (Text 2, Literal 24); Bausteinfingerabdrücke Sternengürtel bitgleich; Duellbilder des Bestands 18/18; Duellkamera Arena unverändert zu Fassung 4; Praxistest-Variante f4_2_mooslichtung am Rechner kopflos 21/21 bestanden (Arena der Testversion bestätigt, Rückkehrzyklen ohne Wachstum); gleicher Bauaufruf wie Fassung 4 bis auf Variante, Titel, Spielstandpfad; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden",
-   "_hinweis": "Geschützt bis zur abschließenden Integrationsprüfung (Abnahme der Mooslichtung F4.1 am 13.12.2026 13:32, Integration ins Hauptspiel Zweig referenz/mooslichtung-f4-1 36b430a). Referenzfassungen 3 und 4 nach erfolgreicher Integration nicht mehr geschützt."
+   "_hinweis": "F4 abgeschlossen (Bestätigung 13.12.2026 14:29): Veröffentlichungsschutz aufgehoben. Referenzstand dauerhaft im Zweig referenz/mooslichtung-f4-1 (36b430a) mit Dokumentation und Prüfbelegen (design/f4_abschluss_mooslichtung.md, design/pruefberichte/f4_1, f4_2)."
   }
  },
  "archiviert": [
