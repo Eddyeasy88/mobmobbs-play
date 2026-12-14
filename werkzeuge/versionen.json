@@ -55,34 +55,6 @@
    "titel": "Sternengürtel-Zugang am Weltbaum – funktional abgenommen",
    "pruefung": "vor dem 09.12.2026 veröffentlicht"
   },
-  "f4-mooslichtung-fassung4": {
-   "ap": "F4",
-   "datum": "2026-12-13T07:22:16",
-   "build": "746e06b769",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ap21-basis",
-    "commit": "e0a360e"
-   },
-   "schutz": "",
-   "titel": "F4 – Mooslichtung 4. Fassung als isolierte Testarena im Kugelduell (Zwischenprüfung unter Spielbedingungen), ohne Klang",
-   "pruefung": "Projektprüfung 821/821; Wächter Vorbereitung/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Duellbilder des Bestands 18/18; Praxistest-Variante f4_mooslichtung am Rechner bestanden (Arena der Testversion bestätigt, Laststufen Zerfall und Fähigkeiten); Testarena im Paket geprüft; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) mit Praxistest-Einzelabschnitt",
-   "_hinweis": "Nach erfolgreicher Integration der abgenommenen Mooslichtung F4.1 (13.12.2026) nicht mehr geschützt (Freigabe des Auftraggebers); Quellstand bleibt im Zweig referenz/mooslichtung-f4 (e0a360e) nachvollziehbar."
-  },
-  "f4-mooslichtung-f4-1": {
-   "ap": "F4",
-   "datum": "2026-12-13T12:42:10",
-   "build": "6a63dcc408",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ap21-basis",
-    "commit": "ab38167"
-   },
-   "schutz": "",
-   "titel": "F4.2 – Mooslichtung F4.1 (optimiert) als isolierte Testarena im Kugelduell, abschließender iPhone-Praxistest (Dauertest ≥ 30 min), ohne Klang",
-   "pruefung": "Projektprüfung 826/826; lokale CI nur Altbefunde (Text 2, Literal 24); Bausteinfingerabdrücke Sternengürtel bitgleich; Duellbilder des Bestands 18/18; Duellkamera Arena unverändert zu Fassung 4; Praxistest-Variante f4_2_mooslichtung am Rechner kopflos 21/21 bestanden (Arena der Testversion bestätigt, Rückkehrzyklen ohne Wachstum); gleicher Bauaufruf wie Fassung 4 bis auf Variante, Titel, Spielstandpfad; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden",
-   "_hinweis": "F4 abgeschlossen (Bestätigung 13.12.2026 14:29): Veröffentlichungsschutz aufgehoben. Referenzstand dauerhaft im Zweig referenz/mooslichtung-f4-1 (36b430a) mit Dokumentation und Prüfbelegen (design/f4_abschluss_mooslichtung.md, design/pruefberichte/f4_1, f4_2)."
-  },
   "f5-reserve-mooslichtung": {
    "ap": "F5",
    "datum": "2026-12-13T16:47:54",
@@ -419,6 +391,44 @@
    "archiviert": "2026-12-13",
    "archiv_commit": "9fbb0dcc9f7dafaccdcf3ecbd2718aa4e364d72f",
    "ersetzt_durch": "f5-reserve-mooslichtung",
+   "grund": "älteste ungeschützte Version"
+  },
+  {
+   "ap": "F4",
+   "datum": "2026-12-13T07:22:16",
+   "build": "746e06b769",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "e0a360e"
+   },
+   "schutz": "",
+   "titel": "F4 – Mooslichtung 4. Fassung als isolierte Testarena im Kugelduell (Zwischenprüfung unter Spielbedingungen), ohne Klang",
+   "pruefung": "Projektprüfung 821/821; Wächter Vorbereitung/Effekt 0 Zunahmen (Text 2, Literal 24 Altbefunde); Duellbilder des Bestands 18/18; Praxistest-Variante f4_mooslichtung am Rechner bestanden (Arena der Testversion bestätigt, Laststufen Zerfall und Fähigkeiten); Testarena im Paket geprüft; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) mit Praxistest-Einzelabschnitt",
+   "_hinweis": "Nach erfolgreicher Integration der abgenommenen Mooslichtung F4.1 (13.12.2026) nicht mehr geschützt (Freigabe des Auftraggebers); Quellstand bleibt im Zweig referenz/mooslichtung-f4 (e0a360e) nachvollziehbar.",
+   "ordner": "f4-mooslichtung-fassung4",
+   "archiviert": "2026-12-14",
+   "archiv_commit": "c68e4d3c84a98871a6489ccca0314f6a7f1e4de3",
+   "ersetzt_durch": "f7-abschluss-arenen",
+   "grund": "älteste ungeschützte Version"
+  },
+  {
+   "ap": "F4",
+   "datum": "2026-12-13T12:42:10",
+   "build": "6a63dcc408",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "ab38167"
+   },
+   "schutz": "",
+   "titel": "F4.2 – Mooslichtung F4.1 (optimiert) als isolierte Testarena im Kugelduell, abschließender iPhone-Praxistest (Dauertest ≥ 30 min), ohne Klang",
+   "pruefung": "Projektprüfung 826/826; lokale CI nur Altbefunde (Text 2, Literal 24); Bausteinfingerabdrücke Sternengürtel bitgleich; Duellbilder des Bestands 18/18; Duellkamera Arena unverändert zu Fassung 4; Praxistest-Variante f4_2_mooslichtung am Rechner kopflos 21/21 bestanden (Arena der Testversion bestätigt, Rückkehrzyklen ohne Wachstum); gleicher Bauaufruf wie Fassung 4 bis auf Variante, Titel, Spielstandpfad; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden",
+   "_hinweis": "F4 abgeschlossen (Bestätigung 13.12.2026 14:29): Veröffentlichungsschutz aufgehoben. Referenzstand dauerhaft im Zweig referenz/mooslichtung-f4-1 (36b430a) mit Dokumentation und Prüfbelegen (design/f4_abschluss_mooslichtung.md, design/pruefberichte/f4_1, f4_2).",
+   "ordner": "f4-mooslichtung-f4-1",
+   "archiviert": "2026-12-14",
+   "archiv_commit": "b64ced5e264aec3fe460c3591fe033d24d2a93a5",
+   "ersetzt_durch": "f7-abschluss-arenen",
    "grund": "älteste ungeschützte Version"
   }
  ]
