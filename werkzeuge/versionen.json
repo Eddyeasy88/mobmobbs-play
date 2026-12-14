@@ -95,6 +95,19 @@
    "schutz": "",
    "titel": "F5.1 – Reservemessung: abgenommene Mooslichtung (pruefarena_912) als isolierte Testarena ohne FPS-Begrenzung, übrige Sparmaßnahmen aktiv, ohne Klang",
    "pruefung": "Projektprüfung 840/840; lokale CI nur Altbefunde (Text 2, Literal 24); Bausteinfingerabdrücke bitgleich zum Stand vor F5; kd_bilder 18/18; Spieltakt-Prüfung inkl. „Takt frei“ bestanden; Bau aus sauberem Arbeitsbaum c9d6f76 mit M2_TESTINHALTE=1 M2_TAKT_FREI=1 M2_DUELL_ARENA=pruefarena_912 M2_PRAXISTEST_VARIANTE=f5_reserve; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden; Takt frei wirksam (M2_TAKT=0, jeder Browseraufruf weitergereicht)"
+  },
+  "f7-abschluss-arenen": {
+   "ap": "F7",
+   "datum": "2026-12-14T09:40:00",
+   "build": "6d0edf97a3",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "8f8a9eb"
+   },
+   "schutz": "",
+   "titel": "F7 – Gemeinsame Abschlussprüfung der drei Duellarenen (Mooslichtung mit zentralem Weltbaum-Material, Kristallgrotte Fassung 3, Wolkeninsel Fassung 3) mit regulärer Duellmechanik; Reservemessung im selben Build über ?takt=frei; ohne Klang",
+   "pruefung": "Projektprüfung 862/862 (check_project bestanden); Spieltakt-Prüfung inkl. Takt-Wahl bestanden; Bausteinfingerabdrücke 7/7 gleich; kd_bilder bestanden; Funktionslauf am Rechner f7_moos/f7_grotte/f7_wolke bestanden (Arena je Schritt geprüft); Bau aus sauberem Arbeitsbaum 8f8a9eb mit M2_TESTINHALTE=1 M2_DUELL_ARENA=pruefarena_916,pruefarena_914,pruefarena_915 M2_TAKT_WAHL=1 M2_PRAXISTEST_VARIANTE=f7_sicht; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden; Takt-Wahl wirksam (regulär M2_TAKT=30, ?takt=frei M2_TAKT=0)"
   }
  },
  "archiviert": [
