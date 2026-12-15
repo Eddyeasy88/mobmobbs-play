@@ -55,19 +55,6 @@
    "titel": "Sternengürtel-Zugang am Weltbaum – funktional abgenommen",
    "pruefung": "vor dem 09.12.2026 veröffentlicht"
   },
-  "f5-reserve-mooslichtung": {
-   "ap": "F5",
-   "datum": "2026-12-13T16:47:54",
-   "build": "72da591e7f",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ap21-basis",
-    "commit": "c9d6f76"
-   },
-   "schutz": "",
-   "titel": "F5.1 – Reservemessung: abgenommene Mooslichtung (pruefarena_912) als isolierte Testarena ohne FPS-Begrenzung, übrige Sparmaßnahmen aktiv, ohne Klang",
-   "pruefung": "Projektprüfung 840/840; lokale CI nur Altbefunde (Text 2, Literal 24); Bausteinfingerabdrücke bitgleich zum Stand vor F5; kd_bilder 18/18; Spieltakt-Prüfung inkl. „Takt frei“ bestanden; Bau aus sauberem Arbeitsbaum c9d6f76 mit M2_TESTINHALTE=1 M2_TAKT_FREI=1 M2_DUELL_ARENA=pruefarena_912 M2_PRAXISTEST_VARIANTE=f5_reserve; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden; Takt frei wirksam (M2_TAKT=0, jeder Browseraufruf weitergereicht)"
-  },
   "f7-abschluss-arenen": {
    "ap": "F7",
    "datum": "2026-12-14T09:35:00",
@@ -456,6 +443,24 @@
    "archiviert": "2026-12-14",
    "archiv_commit": "b64ced5e264aec3fe460c3591fe033d24d2a93a5",
    "ersetzt_durch": "f7-abschluss-arenen",
+   "grund": "älteste ungeschützte Version"
+  },
+  {
+   "ap": "F5",
+   "datum": "2026-12-13T16:47:54",
+   "build": "72da591e7f",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "c9d6f76"
+   },
+   "schutz": "",
+   "titel": "F5.1 – Reservemessung: abgenommene Mooslichtung (pruefarena_912) als isolierte Testarena ohne FPS-Begrenzung, übrige Sparmaßnahmen aktiv, ohne Klang",
+   "pruefung": "Projektprüfung 840/840; lokale CI nur Altbefunde (Text 2, Literal 24); Bausteinfingerabdrücke bitgleich zum Stand vor F5; kd_bilder 18/18; Spieltakt-Prüfung inkl. „Takt frei“ bestanden; Bau aus sauberem Arbeitsbaum c9d6f76 mit M2_TESTINHALTE=1 M2_TAKT_FREI=1 M2_DUELL_ARENA=pruefarena_912 M2_PRAXISTEST_VARIANTE=f5_reserve; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden; Takt frei wirksam (M2_TAKT=0, jeder Browseraufruf weitergereicht)",
+   "ordner": "f5-reserve-mooslichtung",
+   "archiviert": "2026-12-15",
+   "archiv_commit": "d3cc5d98d12bcaf70af390f6d71b56115a720718",
+   "ersetzt_durch": "f10-zentrale",
    "grund": "älteste ungeschützte Version"
   }
  ]

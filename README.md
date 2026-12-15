@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-15: `f5-reserve-mooslichtung/` (Build `72da591e7f`, F5, Quellstand `entwicklung/ap21-basis` `c9d6f76`) – ersetzt durch `f10-zentrale/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-14: `f4-mooslichtung-f4-1/` (Build `6a63dcc408`, F4, Quellstand `entwicklung/ap21-basis` `ab38167`) – ersetzt durch `f7-abschluss-arenen/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-14: `f4-mooslichtung-fassung4/` (Build `746e06b769`, F4, Quellstand `entwicklung/ap21-basis` `e0a360e`) – ersetzt durch `f7-abschluss-arenen/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-13: `f4-mooslichtung-fassung3/` (Build `ae3d2c437c`, F4, Quellstand `test/f4-mooslichtung-fassung3` `20050ac`) – ersetzt durch `f5-reserve-mooslichtung/` (älteste ungeschützte Version).
