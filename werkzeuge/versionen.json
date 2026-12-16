@@ -95,6 +95,19 @@
    "schutz": "",
    "titel": "F13 – Weltbaum N5 (interne Testversion, Korrektur nach Gerätetest): ursprünglicher Weltbaum wächst mit dem Spielfortschritt; Prüfspielstand f13_gesamt (eigener Spielstandpfad, Baum voll gewachsen); Wachstum ansehen mit ?wuchs_test=alle oder <id>; frühere Stände ?weltbaum=bestand bzw. ?weltbaum=n4",
    "pruefung": "Projektprüfung 954/954 (check_project bestanden); Wuchs-, Varianten- und Shadertests 31/31; Laufzeitprüfungen mit N5: Duellzugang F9, Navigation F8 voll, Lebensquell bestanden; Browserstart bestanden (export_web, 60 s); unabhängige Zweitprüfung: geeignet für internen Praxistest (keine A-Mängel, B-Mängel offen); Korrektur: Rinde im iPhone-WebGL (Instanzwert ersetzt)"
+  },
+  "f13-weltbaum-n6": {
+   "ap": "F13",
+   "datum": "2026-12-17T01:30:00",
+   "build": "a1f8a3afdf",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "616eb2b"
+   },
+   "schutz": "",
+   "titel": "F13 – Weltbaum N6 (interne Testversion): Wachstumsgeschichte mit Flimm ab dem neuen Spiel (Wurzeltor, Lebensquell nach der ersten Rückkehr, Wissensknoten nach dem Erkennen der Reste, Lebensraumwurzeln, Duellast, Zweig mit ruhendem Kristall, Sternengürtel nach dem ersten Hütersieg); Praxistest-Variante f13_n6 (Hütersieg → Sternengürtel); ?wuchs_test=<id>|alle; frühere Bäume ?weltbaum=bestand|n4|n5",
+   "pruefung": "Projektprüfung 959/959 (check_project bestanden); Laufzeitprüfung N6 im Hauptspiel bestanden (neues Spiel, Folgeszenen, Laden, erster Hütersieg über den Bossmodus → S-01, zweiter Sieg ohne Wiederholung); F8 voll, F9, Lebensquell bestanden; Browserstart bestanden (export_web, 60 s); unabhängige Zweitprüfung: geeignet als Zwischenstand für den internen Praxistest mit Mängelliste (keine A-Mängel offen), nicht abnahmereif"
   }
  },
  "archiviert": [
