@@ -91,9 +91,10 @@
     "zweig": "entwicklung/ap21-basis",
     "commit": "345fb9d"
    },
-   "schutz": "",
+   "schutz": "geschuetzt",
    "titel": "F11–F13 – gemeinsame interne Testversion: Lebensquell im Hauptspiel, Entwicklungszentrale (Auswahl unten, weichere Übergänge), Duellzentrale mit Arenaportal, Sternengürtel mit frei wählbarer Abschussposition (F12); Prüfspielstand f13_gesamt, Praxistest-Variante f13_gesamt; mit Klang",
-   "pruefung": "Projektprüfung 947/947 (check_project bestanden); Funktionsprüfungen Lebensquell und Duellzentrale bestanden; lokaler Browserstart bestanden (Spiel bereit nach 28 s)"
+   "pruefung": "Projektprüfung 947/947 (check_project bestanden); Funktionsprüfungen Lebensquell und Duellzentrale bestanden; lokaler Browserstart bestanden (Spiel bereit nach 28 s)",
+   "schutz_grund": "Rückfall mit bisherigem Weltbaum und letztem funktionierendem Spielstand während des N4-Praxistests (Auftrag F13 vom 16.12.2026)"
   },
   "f13-weltbaum-n4": {
    "ap": "F13",
