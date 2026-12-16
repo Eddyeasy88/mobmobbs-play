@@ -95,6 +95,19 @@
    "schutz": "",
    "titel": "F13 – Weltbaum N4 (interne Testversion): neuer Weltbaum aus dem Wuchsgraphen (Gestalt des Bestands, Sternengürtel, Herzfenster, Lebensadern), funktional verbunden mit Einrichtungen, Kamerastationen, Duellzugang und Wachstumszuständen; Prüfspielstand f13_gesamt (eigener Spielstandpfad), Praxistest-Variante f13_gesamt; Rückfall: f13-weltbaum (bisheriger Weltbaum) bzw. ?weltbaum=bestand",
    "pruefung": "Projektprüfung 951/951 (check_project bestanden); Laufzeitprüfungen mit N4: Duellzugang F9 bestanden (38), Navigation F8 bestanden, Lebensquell bestanden; Variantentests 4/4; Browserstart bestanden (export_web, 60 s); unabhängige Zweitprüfung: geeignet für internen Praxistest (keine A-Mängel)"
+  },
+  "f13-weltbaum-n5": {
+   "ap": "F13",
+   "datum": "2026-12-16T21:30:00",
+   "build": "fc3f50bf00",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "e5d45ff"
+   },
+   "schutz": "",
+   "titel": "F13 – Weltbaum N5 (interne Testversion): ursprünglicher Weltbaum wächst mit dem Spielfortschritt (Sternengürtel, Wurzeltor, Wissensknoten, Lebensquell, Duellast, Entwicklungszweig, Blüte) – neues Spiel ab dem ersten Betreten, eigener Spielstandpfad; Einzelereignis-Test ?wuchs_test=<id>|alle; frühere Stände ?weltbaum=bestand bzw. ?weltbaum=n4",
+   "pruefung": "Projektprüfung 954/954 (check_project bestanden); Wuchs- und Variantentests 7/7; Laufzeitprüfungen mit N5: Duellzugang F9, Navigation F8 voll, Lebensquell bestanden; Browserstart bestanden (export_web, 60 s); unabhängige Zweitprüfung: geeignet für internen Praxistest (keine A-Mängel, B-Mängel offen)"
   }
  },
  "archiviert": [
