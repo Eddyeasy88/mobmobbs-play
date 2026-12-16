@@ -94,6 +94,19 @@
    "schutz": "",
    "titel": "F10.2 – Entwicklungszentrale: Geräte-Praxistest (Variante f10_zentrale) – Entwicklungsinszenierung vollständig und verkürzt, wiederholtes Betreten, Sichtprüfung und unterbrochene Entwicklung (N-F10-1/N-F10-2); Prüfspielstand mit drei bereiten Entwicklungen, ohne Klang",
    "pruefung": "Projektprüfung 931/931 (check_project bestanden, Stand 6324350); Auswahlprüfungen (ein Exemplar, mehrere derselben Art, verschiedene Formen, nach Entwicklung, großer Bestand über zwei Zyklen) bestanden; gezielte Funktionsprüfungen der Zentrale bestanden; Sprachfreigabe bestanden; Bau aus sauberem Arbeitsbaum 6324350 mit M2_MAIN_SCENE=res://scenes/mobbmobs2_game.tscn M2_DIAG=1 M2_PRAXISTEST=1 M2_PRAXISTEST_VARIANTE=f10_zentrale M2_SPEICHERANZEIGE=1 M2_KLANGWIEDERGABE=aus M2_SAVE_PATH=user://mobbmobs2/test_f10_zentrale.json M2_SAVE_SEED=res://data/testdaten/f10_zentrale_v4.json; Browserstart lokal bestanden (Spiel bereit nach 19 s, keine Ladefehler); ersetzt Build c31b99f446 (korrigierte Mobbmob-Auswahl)"
+  },
+  "f13-weltbaum": {
+   "ap": "F13",
+   "datum": "2026-12-16T01:45:00",
+   "build": "37cca7d24b",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "345fb9d"
+   },
+   "schutz": "",
+   "titel": "F11–F13 – gemeinsame interne Testversion: Lebensquell im Hauptspiel, Entwicklungszentrale (Auswahl unten, weichere Übergänge), Duellzentrale mit Arenaportal, Sternengürtel mit frei wählbarer Abschussposition (F12); Prüfspielstand f13_gesamt, Praxistest-Variante f13_gesamt; mit Klang",
+   "pruefung": "Projektprüfung 947/947 (check_project bestanden); Funktionsprüfungen Lebensquell und Duellzentrale bestanden; lokaler Browserstart bestanden (Spiel bereit nach 28 s)"
   }
  },
  "archiviert": [
