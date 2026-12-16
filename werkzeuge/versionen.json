@@ -69,19 +69,6 @@
    "pruefung": "Projektprüfung 862/862 (check_project bestanden); Spieltakt-Prüfung inkl. Takt-Wahl bestanden; Bausteinfingerabdrücke 7/7 gleich; kd_bilder bestanden; Funktionslauf am Rechner f7_moos/f7_grotte/f7_wolke bestanden (Arena je Schritt geprüft); Bau aus sauberem Arbeitsbaum 56b634e mit M2_TESTINHALTE=1 M2_DUELL_ARENA=pruefarena_916,pruefarena_914,pruefarena_915 M2_TAKT_WAHL=1 M2_PRAXISTEST_VARIANTE=f7_sicht; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden; Takt-Wahl wirksam (regulär M2_TAKT=30, ?takt=frei M2_TAKT=0); ersetzt Build 6d0edf97a3 desselben Tages (zusätzlich Arbeitszeit je Schritt im Protokoll)",
    "_schutz_grund": "F7-Messgrundlage (drei Geräteläufe 14.12.2026) – bleibt laut Auftrag 12:34 erhalten"
   },
-  "f10-zentrale": {
-   "ap": "F10",
-   "datum": "2026-12-15T21:15:00",
-   "build": "73f3e7e584",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ap21-basis",
-    "commit": "6324350"
-   },
-   "schutz": "",
-   "titel": "F10.2 – Entwicklungszentrale: Geräte-Praxistest (Variante f10_zentrale) – Entwicklungsinszenierung vollständig und verkürzt, wiederholtes Betreten, Sichtprüfung und unterbrochene Entwicklung (N-F10-1/N-F10-2); Prüfspielstand mit drei bereiten Entwicklungen, ohne Klang",
-   "pruefung": "Projektprüfung 931/931 (check_project bestanden, Stand 6324350); Auswahlprüfungen (ein Exemplar, mehrere derselben Art, verschiedene Formen, nach Entwicklung, großer Bestand über zwei Zyklen) bestanden; gezielte Funktionsprüfungen der Zentrale bestanden; Sprachfreigabe bestanden; Bau aus sauberem Arbeitsbaum 6324350 mit M2_MAIN_SCENE=res://scenes/mobbmobs2_game.tscn M2_DIAG=1 M2_PRAXISTEST=1 M2_PRAXISTEST_VARIANTE=f10_zentrale M2_SPEICHERANZEIGE=1 M2_KLANGWIEDERGABE=aus M2_SAVE_PATH=user://mobbmobs2/test_f10_zentrale.json M2_SAVE_SEED=res://data/testdaten/f10_zentrale_v4.json; Browserstart lokal bestanden (Spiel bereit nach 19 s, keine Ladefehler); ersetzt Build c31b99f446 (korrigierte Mobbmob-Auswahl)"
-  },
   "f13-weltbaum": {
    "ap": "F13",
    "datum": "2026-12-16T01:45:00",
@@ -493,6 +480,24 @@
    "archiviert": "2026-12-16",
    "archiv_commit": "83786d1114088a7a48c2b81962e17e7125bc044a",
    "ersetzt_durch": "f13-weltbaum",
+   "grund": "älteste ungeschützte Version"
+  },
+  {
+   "ap": "F10",
+   "datum": "2026-12-15T21:15:00",
+   "build": "73f3e7e584",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "6324350"
+   },
+   "schutz": "",
+   "titel": "F10.2 – Entwicklungszentrale: Geräte-Praxistest (Variante f10_zentrale) – Entwicklungsinszenierung vollständig und verkürzt, wiederholtes Betreten, Sichtprüfung und unterbrochene Entwicklung (N-F10-1/N-F10-2); Prüfspielstand mit drei bereiten Entwicklungen, ohne Klang",
+   "pruefung": "Projektprüfung 931/931 (check_project bestanden, Stand 6324350); Auswahlprüfungen (ein Exemplar, mehrere derselben Art, verschiedene Formen, nach Entwicklung, großer Bestand über zwei Zyklen) bestanden; gezielte Funktionsprüfungen der Zentrale bestanden; Sprachfreigabe bestanden; Bau aus sauberem Arbeitsbaum 6324350 mit M2_MAIN_SCENE=res://scenes/mobbmobs2_game.tscn M2_DIAG=1 M2_PRAXISTEST=1 M2_PRAXISTEST_VARIANTE=f10_zentrale M2_SPEICHERANZEIGE=1 M2_KLANGWIEDERGABE=aus M2_SAVE_PATH=user://mobbmobs2/test_f10_zentrale.json M2_SAVE_SEED=res://data/testdaten/f10_zentrale_v4.json; Browserstart lokal bestanden (Spiel bereit nach 19 s, keine Ladefehler); ersetzt Build c31b99f446 (korrigierte Mobbmob-Auswahl)",
+   "ordner": "f10-zentrale",
+   "archiviert": "2026-12-16",
+   "archiv_commit": "57372ae723841dae6d03e902bdb5d6754b1c57f3",
+   "ersetzt_durch": "f13-weltbaum-n4",
    "grund": "älteste ungeschützte Version"
   }
  ]
