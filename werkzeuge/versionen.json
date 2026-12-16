@@ -83,19 +83,6 @@
    "pruefung": "Projektprüfung 947/947 (check_project bestanden); Funktionsprüfungen Lebensquell und Duellzentrale bestanden; lokaler Browserstart bestanden (Spiel bereit nach 28 s)",
    "schutz_grund": "Rückfall mit bisherigem Weltbaum und letztem funktionierendem Spielstand während des N4-Praxistests (Auftrag F13 vom 16.12.2026)"
   },
-  "f13-weltbaum-n4": {
-   "ap": "F13",
-   "datum": "2026-12-16T18:20:00",
-   "build": "3fe72300ec",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ap21-basis",
-    "commit": "a80ed60"
-   },
-   "schutz": "",
-   "titel": "F13 – Weltbaum N4 (interne Testversion): neuer Weltbaum aus dem Wuchsgraphen (Gestalt des Bestands, Sternengürtel, Herzfenster, Lebensadern), funktional verbunden mit Einrichtungen, Kamerastationen, Duellzugang und Wachstumszuständen; Prüfspielstand f13_gesamt (eigener Spielstandpfad), Praxistest-Variante f13_gesamt; Rückfall: f13-weltbaum (bisheriger Weltbaum) bzw. ?weltbaum=bestand",
-   "pruefung": "Projektprüfung 951/951 (check_project bestanden); Laufzeitprüfungen mit N4: Duellzugang F9 bestanden (38), Navigation F8 bestanden, Lebensquell bestanden; Variantentests 4/4; Browserstart bestanden (export_web, 60 s); unabhängige Zweitprüfung: geeignet für internen Praxistest (keine A-Mängel)"
-  },
   "f13-weltbaum-n5": {
    "ap": "F13",
    "datum": "2026-12-16T21:30:00",
@@ -512,6 +499,24 @@
    "archiv_commit": "57372ae723841dae6d03e902bdb5d6754b1c57f3",
    "ersetzt_durch": "f13-weltbaum-n4",
    "grund": "älteste ungeschützte Version"
+  },
+  {
+   "ap": "F13",
+   "datum": "2026-12-16T18:20:00",
+   "build": "3fe72300ec",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "a80ed60"
+   },
+   "schutz": "",
+   "titel": "F13 – Weltbaum N4 (interne Testversion): neuer Weltbaum aus dem Wuchsgraphen (Gestalt des Bestands, Sternengürtel, Herzfenster, Lebensadern), funktional verbunden mit Einrichtungen, Kamerastationen, Duellzugang und Wachstumszuständen; Prüfspielstand f13_gesamt (eigener Spielstandpfad), Praxistest-Variante f13_gesamt; Rückfall: f13-weltbaum (bisheriger Weltbaum) bzw. ?weltbaum=bestand",
+   "pruefung": "Projektprüfung 951/951 (check_project bestanden); Laufzeitprüfungen mit N4: Duellzugang F9 bestanden (38), Navigation F8 bestanden, Lebensquell bestanden; Variantentests 4/4; Browserstart bestanden (export_web, 60 s); unabhängige Zweitprüfung: geeignet für internen Praxistest (keine A-Mängel)",
+   "ordner": "f13-weltbaum-n4",
+   "archiviert": "2026-12-16",
+   "archiv_commit": "fc20c65e31138ba4993b161e149c78335466f1ff",
+   "ersetzt_durch": "f13-weltbaum-n5",
+   "grund": "älter, gleiches Arbeitspaket"
   }
  ]
 }
