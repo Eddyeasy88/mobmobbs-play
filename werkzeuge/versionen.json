@@ -83,19 +83,6 @@
    "pruefung": "Projektprüfung 947/947 (check_project bestanden); Funktionsprüfungen Lebensquell und Duellzentrale bestanden; lokaler Browserstart bestanden (Spiel bereit nach 28 s)",
    "schutz_grund": "Rückfall mit bisherigem Weltbaum und letztem funktionierendem Spielstand während des N4-Praxistests (Auftrag F13 vom 16.12.2026)"
   },
-  "f13-weltbaum-n5": {
-   "ap": "F13",
-   "datum": "2026-12-16T20:15:00",
-   "build": "b161a6f21c",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ap21-basis",
-    "commit": "af5554a"
-   },
-   "schutz": "",
-   "titel": "F13 – Weltbaum N5 (interne Testversion, Korrektur nach Gerätetest): ursprünglicher Weltbaum wächst mit dem Spielfortschritt; Prüfspielstand f13_gesamt (eigener Spielstandpfad, Baum voll gewachsen); Wachstum ansehen mit ?wuchs_test=alle oder <id>; frühere Stände ?weltbaum=bestand bzw. ?weltbaum=n4",
-   "pruefung": "Projektprüfung 954/954 (check_project bestanden); Wuchs-, Varianten- und Shadertests 31/31; Laufzeitprüfungen mit N5: Duellzugang F9, Navigation F8 voll, Lebensquell bestanden; Browserstart bestanden (export_web, 60 s); unabhängige Zweitprüfung: geeignet für internen Praxistest (keine A-Mängel, B-Mängel offen); Korrektur: Rinde im iPhone-WebGL (Instanzwert ersetzt)"
-  },
   "f13-weltbaum-n6": {
    "ap": "F13",
    "datum": "2026-12-17T01:30:00",
@@ -529,6 +516,24 @@
    "archiviert": "2026-12-16",
    "archiv_commit": "fc20c65e31138ba4993b161e149c78335466f1ff",
    "ersetzt_durch": "f13-weltbaum-n5",
+   "grund": "älter, gleiches Arbeitspaket"
+  },
+  {
+   "ap": "F13",
+   "datum": "2026-12-16T20:15:00",
+   "build": "b161a6f21c",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "af5554a"
+   },
+   "schutz": "",
+   "titel": "F13 – Weltbaum N5 (interne Testversion, Korrektur nach Gerätetest): ursprünglicher Weltbaum wächst mit dem Spielfortschritt; Prüfspielstand f13_gesamt (eigener Spielstandpfad, Baum voll gewachsen); Wachstum ansehen mit ?wuchs_test=alle oder <id>; frühere Stände ?weltbaum=bestand bzw. ?weltbaum=n4",
+   "pruefung": "Projektprüfung 954/954 (check_project bestanden); Wuchs-, Varianten- und Shadertests 31/31; Laufzeitprüfungen mit N5: Duellzugang F9, Navigation F8 voll, Lebensquell bestanden; Browserstart bestanden (export_web, 60 s); unabhängige Zweitprüfung: geeignet für internen Praxistest (keine A-Mängel, B-Mängel offen); Korrektur: Rinde im iPhone-WebGL (Instanzwert ersetzt)",
+   "ordner": "f13-weltbaum-n5",
+   "archiviert": "2026-12-17",
+   "archiv_commit": "7ffe453a300f1cd7e447719eb9cf4da6308e41f9",
+   "ersetzt_durch": "f13-weltbaum-n6",
    "grund": "älter, gleiches Arbeitspaket"
   }
  ]
