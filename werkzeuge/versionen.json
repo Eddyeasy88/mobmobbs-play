@@ -85,16 +85,16 @@
   },
   "f13-weltbaum-n7": {
    "ap": "F13",
-   "datum": "2026-12-17T11:25:00",
-   "build": "91038dc5e8",
+   "datum": "2026-12-17T23:15:00",
+   "build": "6792dbd93a",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "a333960"
+    "commit": "a8af4d3"
    },
    "schutz": "",
-   "titel": "F13 – Weltbaum N7 (interne Testversion, Gesamttest): Lebensadern in der Rinde (an das Wachstum gekoppelt), Lebensraumwurzeln zyklusübergreifend mit Bodenanschluss, Quellkessel mit Lebensquell-Entwurf (Geflecht weicht, Wasser füllt das Becken, Schlund zur Grotte), Meer aus dem Gelände, Torhöhle überarbeitet; neues Spiel; Praxistest f13_n7; ?wuchs_test=<id>|alle; frühere Bäume ?weltbaum=bestand|n4|n5|n6",
-   "pruefung": "Projektprüfung 964/964 (check_project bestanden); Laufzeitprüfung im Hauptspiel mit N7 bestanden (neues Spiel, Tor, Lebensquell, Wissensknoten, Laden, erster Hütersieg → Sternengürtel); automatische Aderprüfung bestanden; Browserstart bestanden (export_web, 60 s); unabhängige Zweitprüfung der Abschnitte 1/2 steht aus – Zwischenstand, nicht abnahmereif"
+   "titel": "F13 – Weltbaum N7 (abschließender Praxistest): Lebensadern über die Aderkarte (durchgehend, wachsen mit), Lebensquell mit durchscheinendem Wasser im Quellkessel, Zyklusblüte, ruhiges Portal, Gürtel/Tor/Wissensknoten mit Abstand; neues Spiel; Praxistest f13_n7; ?wuchs_test=<id>|alle; frühere Bäume ?weltbaum=bestand|n4|n5|n6",
+   "pruefung": "Projektprüfung 965/965; Laufzeitprüfung N7 und N6 bestanden (inkl. Laden bestehender Spielstände); Aderprüfung nah/fern bestanden; Browserstart bestanden (60 s); unabhängige Zweitprüfung Runde 11 ohne A-Mangel, letzte B-Punkte behandelt; gestalterische Abnahme durch den Auftraggeber im Praxistest"
   }
  },
  "archiviert": [
