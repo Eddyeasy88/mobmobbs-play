@@ -85,12 +85,12 @@
   },
   "f13-weltbaum-n7": {
    "ap": "F13",
-   "datum": "2026-12-17T23:59:00",
-   "build": "03e26f0f45",
+   "datum": "2026-12-18T00:45:00",
+   "build": "ff964cb149",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "87745db"
+    "commit": "4fe3dd4"
    },
    "schutz": "",
    "titel": "F13 – Weltbaum N7 (abschließender Praxistest): Lebensadern über die Aderkarte (durchgehend, wachsen mit), Lebensquell mit durchscheinendem Wasser im Quellkessel, Zyklusblüte, ruhiges Portal, Gürtel/Tor/Wissensknoten mit Abstand; Einstellungen → Weltbaum-Wachstum testen (Stand vor jedem Wachstum); neues Spiel; Praxistest f13_n7; ?wuchs_test=<id>|alle; frühere Bäume ?weltbaum=bestand|n4|n5|n6",
