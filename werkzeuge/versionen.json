@@ -95,6 +95,19 @@
    "schutz": "",
    "titel": "F13 – Weltbaum N6 (interne Testversion): Wachstumsgeschichte mit Flimm ab dem neuen Spiel (Wurzeltor, Lebensquell nach der ersten Rückkehr, Wissensknoten nach dem Erkennen der Reste, Lebensraumwurzeln, Duellast, Zweig mit ruhendem Kristall, Sternengürtel nach dem ersten Hütersieg); Praxistest-Variante f13_n6 (Hütersieg → Sternengürtel); ?wuchs_test=<id>|alle; frühere Bäume ?weltbaum=bestand|n4|n5",
    "pruefung": "Projektprüfung 959/959 (check_project bestanden); Laufzeitprüfung N6 im Hauptspiel bestanden (neues Spiel, Folgeszenen, Laden, erster Hütersieg über den Bossmodus → S-01, zweiter Sieg ohne Wiederholung); F8 voll, F9, Lebensquell bestanden; Browserstart bestanden (export_web, 60 s); unabhängige Zweitprüfung: geeignet als Zwischenstand für den internen Praxistest mit Mängelliste (keine A-Mängel offen), nicht abnahmereif"
+  },
+  "f13-weltbaum-n7": {
+   "ap": "F13",
+   "datum": "2026-12-17T11:25:00",
+   "build": "91038dc5e8",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "a333960"
+   },
+   "schutz": "",
+   "titel": "F13 – Weltbaum N7 (interne Testversion, Gesamttest): Lebensadern in der Rinde (an das Wachstum gekoppelt), Lebensraumwurzeln zyklusübergreifend mit Bodenanschluss, Quellkessel mit Lebensquell-Entwurf (Geflecht weicht, Wasser füllt das Becken, Schlund zur Grotte), Meer aus dem Gelände, Torhöhle überarbeitet; neues Spiel; Praxistest f13_n7; ?wuchs_test=<id>|alle; frühere Bäume ?weltbaum=bestand|n4|n5|n6",
+   "pruefung": "Projektprüfung 964/964 (check_project bestanden); Laufzeitprüfung im Hauptspiel mit N7 bestanden (neues Spiel, Tor, Lebensquell, Wissensknoten, Laden, erster Hütersieg → Sternengürtel); automatische Aderprüfung bestanden; Browserstart bestanden (export_web, 60 s); unabhängige Zweitprüfung der Abschnitte 1/2 steht aus – Zwischenstand, nicht abnahmereif"
   }
  },
  "archiviert": [
