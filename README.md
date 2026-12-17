@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-17: `f13-weltbaum-n6/` (Build `a1f8a3afdf`, F13, Quellstand `entwicklung/ap21-basis` `616eb2b`) – ersetzt durch `f13-weltbaum-n7/` (älter, gleiches Arbeitspaket).
 - Automatisch archiviert am 2026-12-17: `f13-weltbaum-n5/` (Build `b161a6f21c`, F13, Quellstand `entwicklung/ap21-basis` `af5554a`) – ersetzt durch `f13-weltbaum-n6/` (älter, gleiches Arbeitspaket).
 - Automatisch archiviert am 2026-12-16: `f13-weltbaum-n4/` (Build `3fe72300ec`, F13, Quellstand `entwicklung/ap21-basis` `a80ed60`) – ersetzt durch `f13-weltbaum-n5/` (älter, gleiches Arbeitspaket).
 - Automatisch archiviert am 2026-12-16: `f10-zentrale/` (Build `73f3e7e584`, F10, Quellstand `entwicklung/ap21-basis` `6324350`) – ersetzt durch `f13-weltbaum-n4/` (älteste ungeschützte Version).
