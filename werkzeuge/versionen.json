@@ -85,16 +85,16 @@
   },
   "f13-weltbaum-n7": {
    "ap": "F13",
-   "datum": "2026-12-18T00:45:00",
-   "build": "ff964cb149",
+   "datum": "2026-12-18T03:30:00",
+   "build": "5367f66df7",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "4fe3dd4"
+    "commit": "4c31208"
    },
    "schutz": "",
-   "titel": "F13 – Weltbaum N7 (abschließender Praxistest): Lebensadern über die Aderkarte (durchgehend, wachsen mit), Lebensquell mit durchscheinendem Wasser im Quellkessel, Zyklusblüte, ruhiges Portal, Gürtel/Tor/Wissensknoten mit Abstand; Einstellungen → Weltbaum-Wachstum testen (Stand vor jedem Wachstum); neues Spiel; Praxistest f13_n7; ?wuchs_test=<id>|alle; frühere Bäume ?weltbaum=bestand|n4|n5|n6",
-   "pruefung": "Projektprüfung 966/966; Laufzeitprüfung N7 und N6 bestanden (inkl. Laden bestehender Spielstände); Testzustände vor jedem Wachstum im Hauptspiel geprüft (bestanden); Aderprüfung nah/fern bestanden; Browserstart bestanden (60 s); gestalterische Abnahme durch den Auftraggeber im Praxistest"
+   "titel": "F13 – Weltbaum N7 als Standardweltbaum (Abschluss): Lebensadern −30 % und verzweigt, alter Sternengürtel entfernt; Einstellungen → Weltbaum-Wachstum testen; neues Spiel; Praxistest f13_n7; ?wuchs_test=<id>|alle; frühere Bäume ?weltbaum=bestand|n4|n5|n6",
+   "pruefung": "Projektprüfung 966/966; Laufzeitprüfung N7 und N6 bestanden (inkl. Laden bestehender Spielstände, alter Sternengürtel entfernt); Aderprüfung bestanden; Browserstart bestanden (60 s)"
   }
  },
  "archiviert": [
