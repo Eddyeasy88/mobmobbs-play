@@ -69,34 +69,6 @@
    "pruefung": "Projektprüfung 862/862 (check_project bestanden); Spieltakt-Prüfung inkl. Takt-Wahl bestanden; Bausteinfingerabdrücke 7/7 gleich; kd_bilder bestanden; Funktionslauf am Rechner f7_moos/f7_grotte/f7_wolke bestanden (Arena je Schritt geprüft); Bau aus sauberem Arbeitsbaum 56b634e mit M2_TESTINHALTE=1 M2_DUELL_ARENA=pruefarena_916,pruefarena_914,pruefarena_915 M2_TAKT_WAHL=1 M2_PRAXISTEST_VARIANTE=f7_sicht; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden; Takt-Wahl wirksam (regulär M2_TAKT=30, ?takt=frei M2_TAKT=0); ersetzt Build 6d0edf97a3 desselben Tages (zusätzlich Arbeitszeit je Schritt im Protokoll)",
    "_schutz_grund": "F7-Messgrundlage (drei Geräteläufe 14.12.2026) – bleibt laut Auftrag 12:34 erhalten"
   },
-  "f13-weltbaum": {
-   "ap": "F13",
-   "datum": "2026-12-16T01:45:00",
-   "build": "37cca7d24b",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ap21-basis",
-    "commit": "345fb9d"
-   },
-   "schutz": "",
-   "titel": "F11–F13 – gemeinsame interne Testversion: Lebensquell im Hauptspiel, Entwicklungszentrale (Auswahl unten, weichere Übergänge), Duellzentrale mit Arenaportal, Sternengürtel mit frei wählbarer Abschussposition (F12); Prüfspielstand f13_gesamt, Praxistest-Variante f13_gesamt; mit Klang",
-   "pruefung": "Projektprüfung 947/947 (check_project bestanden); Funktionsprüfungen Lebensquell und Duellzentrale bestanden; lokaler Browserstart bestanden (Spiel bereit nach 28 s)",
-   "schutz_grund": "Rückfall mit bisherigem Weltbaum und letztem funktionierendem Spielstand während des N4-Praxistests (Auftrag F13 vom 16.12.2026)",
-   "schutz_aufgehoben": "2026-12-19 08:42: Schutz auf ausdrückliche Freigabe des Auftraggebers aufgehoben (Archivierung zugunsten v1-oberflaeche; alter Weltbaum vor N7, seit F13-Abschluss überholt)"
-  },
-  "f13-weltbaum-n7": {
-   "ap": "F13",
-   "datum": "2026-12-18T03:30:00",
-   "build": "5367f66df7",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ap21-basis",
-    "commit": "4c31208"
-   },
-   "schutz": "",
-   "titel": "F13 – Weltbaum N7 als Standardweltbaum (Abschluss): Lebensadern −30 % und verzweigt, alter Sternengürtel entfernt; Einstellungen → Weltbaum-Wachstum testen; neues Spiel; Praxistest f13_n7; ?wuchs_test=<id>|alle; frühere Bäume ?weltbaum=bestand|n4|n5|n6",
-   "pruefung": "Projektprüfung 966/966; Laufzeitprüfung N7 und N6 bestanden (inkl. Laden bestehender Spielstände, alter Sternengürtel entfernt); Aderprüfung bestanden; Browserstart bestanden (60 s)"
-  },
   "v1-oberflaeche": {
    "ap": "V1-UI",
    "datum": "2026-12-19T09:20:00",
@@ -567,6 +539,44 @@
    "archiv_commit": "d6d0b6b5a4f7215534e91cf90497d1e85a0740a4",
    "ersetzt_durch": "f13-weltbaum-n7",
    "grund": "älter, gleiches Arbeitspaket"
+  },
+  {
+   "ap": "F13",
+   "datum": "2026-12-16T01:45:00",
+   "build": "37cca7d24b",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "345fb9d"
+   },
+   "schutz": "",
+   "titel": "F11–F13 – gemeinsame interne Testversion: Lebensquell im Hauptspiel, Entwicklungszentrale (Auswahl unten, weichere Übergänge), Duellzentrale mit Arenaportal, Sternengürtel mit frei wählbarer Abschussposition (F12); Prüfspielstand f13_gesamt, Praxistest-Variante f13_gesamt; mit Klang",
+   "pruefung": "Projektprüfung 947/947 (check_project bestanden); Funktionsprüfungen Lebensquell und Duellzentrale bestanden; lokaler Browserstart bestanden (Spiel bereit nach 28 s)",
+   "schutz_grund": "Rückfall mit bisherigem Weltbaum und letztem funktionierendem Spielstand während des N4-Praxistests (Auftrag F13 vom 16.12.2026)",
+   "schutz_aufgehoben": "2026-12-19 08:42: Schutz auf ausdrückliche Freigabe des Auftraggebers aufgehoben (Archivierung zugunsten v1-oberflaeche; alter Weltbaum vor N7, seit F13-Abschluss überholt)",
+   "ordner": "f13-weltbaum",
+   "archiviert": "2026-12-19",
+   "archiv_commit": "54dfcb7b522fdf8ea7290c4db5f7db8d46e0418b",
+   "ersetzt_durch": "v1-oberflaeche",
+   "grund": "älteste ungeschützte Version"
+  },
+  {
+   "ap": "F13",
+   "datum": "2026-12-18T03:30:00",
+   "build": "5367f66df7",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "4c31208"
+   },
+   "schutz": "",
+   "titel": "F13 – Weltbaum N7 als Standardweltbaum (Abschluss): Lebensadern −30 % und verzweigt, alter Sternengürtel entfernt; Einstellungen → Weltbaum-Wachstum testen; neues Spiel; Praxistest f13_n7; ?wuchs_test=<id>|alle; frühere Bäume ?weltbaum=bestand|n4|n5|n6",
+   "pruefung": "Projektprüfung 966/966; Laufzeitprüfung N7 und N6 bestanden (inkl. Laden bestehender Spielstände, alter Sternengürtel entfernt); Aderprüfung bestanden; Browserstart bestanden (60 s)",
+   "ordner": "f13-weltbaum-n7",
+   "archiviert": "2026-12-19",
+   "archiv_commit": "34510922e4f6ad18a542332e2bc94e4bc0f7b034",
+   "ersetzt_durch": "v1-oberflaeche",
+   "grund": "älteste ungeschützte Version"
   }
  ]
 }
