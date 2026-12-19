@@ -81,6 +81,19 @@
    "schutz": "",
    "titel": "V1-Oberfläche in 3D – Testversion zum Spielgefühl, Spielstand „alles erreicht und freigeschaltet“",
    "pruefung": "Projektprüfung 977/977 (check_project bestanden); Browserstart bestanden (60 s); Prüfspielstand v1_alles_frei_v4.json"
+  },
+  "v1-referenz-insel": {
+   "ap": "V1-UI",
+   "datum": "2026-12-19T17:25:00",
+   "build": "c88c1d0170",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "94a3990"
+   },
+   "schutz": "",
+   "titel": "V1 Referenz Insel – D2 + Modellkatalog, nur Praxistest des Auftraggebers (keine Abnahme), Spielstand „alles erreicht und freigeschaltet“",
+   "pruefung": "Projektprüfung 985/985 (check_project bestanden); Browserstart bestanden (90 s) inkl. Testspielstand test_v1_referenz_insel.json im Browser-Speicher; Abschlussstufe der Prüfkette NICHT bestanden (Altbefunde, offen)"
   }
  },
  "archiviert": [
