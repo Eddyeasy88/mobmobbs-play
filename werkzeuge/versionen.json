@@ -69,19 +69,6 @@
    "pruefung": "Projektprüfung 862/862 (check_project bestanden); Spieltakt-Prüfung inkl. Takt-Wahl bestanden; Bausteinfingerabdrücke 7/7 gleich; kd_bilder bestanden; Funktionslauf am Rechner f7_moos/f7_grotte/f7_wolke bestanden (Arena je Schritt geprüft); Bau aus sauberem Arbeitsbaum 56b634e mit M2_TESTINHALTE=1 M2_DUELL_ARENA=pruefarena_916,pruefarena_914,pruefarena_915 M2_TAKT_WAHL=1 M2_PRAXISTEST_VARIANTE=f7_sicht; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden; Takt-Wahl wirksam (regulär M2_TAKT=30, ?takt=frei M2_TAKT=0); ersetzt Build 6d0edf97a3 desselben Tages (zusätzlich Arbeitszeit je Schritt im Protokoll)",
    "_schutz_grund": "F7-Messgrundlage (drei Geräteläufe 14.12.2026) – bleibt laut Auftrag 12:34 erhalten"
   },
-  "v1-gestaltung-insel": {
-   "ap": "V1-UI",
-   "datum": "2026-12-19T20:15:00",
-   "build": "736b295fc3",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ap21-basis",
-    "commit": "9965d2d"
-   },
-   "schutz": "",
-   "titel": "V1 Gestaltung Insel – gestalterische Weiterentwicklung der Referenz-Inseloberfläche (Wurzelbett, Astlöcher, Wurzelnische, Lichtkristall-Knopf), zur gestalterischen Beurteilung des Auftraggebers (keine Abnahme), Spielstand „alles erreicht und freigeschaltet“",
-   "pruefung": "Projektprüfung 992/992 (check_project bestanden); Wächter, FLOWCHECK und Eingabeprüfung ohne neue Befunde gegenüber aaeebbc; Bau aus sauberem Arbeitsbaum 9965d2d mit M2_TESTINHALTE=1; Browserstart bestanden (90 s) inkl. Testspielstand test_v1_gestaltung_insel.json im Browser-Speicher; Abschlussstufe der Prüfkette nicht vollständig ausgeführt (Altbefunde, offen)"
-  },
   "v1-gestaltung-spielweit": {
    "ap": "V1-UI",
    "datum": "2026-12-19T23:55:00",
@@ -625,6 +612,24 @@
    "archiviert": "2026-12-19",
    "archiv_commit": "6dbe998a2920b5c3232226e7a5292703ae2c2c85",
    "ersetzt_durch": "v1-gestaltung-insel",
+   "grund": "älter, gleiches Arbeitspaket"
+  },
+  {
+   "ap": "V1-UI",
+   "datum": "2026-12-19T20:15:00",
+   "build": "736b295fc3",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "9965d2d"
+   },
+   "schutz": "",
+   "titel": "V1 Gestaltung Insel – gestalterische Weiterentwicklung der Referenz-Inseloberfläche (Wurzelbett, Astlöcher, Wurzelnische, Lichtkristall-Knopf), zur gestalterischen Beurteilung des Auftraggebers (keine Abnahme), Spielstand „alles erreicht und freigeschaltet“",
+   "pruefung": "Projektprüfung 992/992 (check_project bestanden); Wächter, FLOWCHECK und Eingabeprüfung ohne neue Befunde gegenüber aaeebbc; Bau aus sauberem Arbeitsbaum 9965d2d mit M2_TESTINHALTE=1; Browserstart bestanden (90 s) inkl. Testspielstand test_v1_gestaltung_insel.json im Browser-Speicher; Abschlussstufe der Prüfkette nicht vollständig ausgeführt (Altbefunde, offen)",
+   "ordner": "v1-gestaltung-insel",
+   "archiviert": "2026-12-19",
+   "archiv_commit": "03414eecea6d45b80f4ae8de928b9156812a82c5",
+   "ersetzt_durch": "v1-gestaltung-spielweit",
    "grund": "älter, gleiches Arbeitspaket"
   }
  ]
