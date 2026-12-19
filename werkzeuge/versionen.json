@@ -95,6 +95,19 @@
    "schutz": "",
    "titel": "F13 – Weltbaum N7 als Standardweltbaum (Abschluss): Lebensadern −30 % und verzweigt, alter Sternengürtel entfernt; Einstellungen → Weltbaum-Wachstum testen; neues Spiel; Praxistest f13_n7; ?wuchs_test=<id>|alle; frühere Bäume ?weltbaum=bestand|n4|n5|n6",
    "pruefung": "Projektprüfung 966/966; Laufzeitprüfung N7 und N6 bestanden (inkl. Laden bestehender Spielstände, alter Sternengürtel entfernt); Aderprüfung bestanden; Browserstart bestanden (60 s)"
+  },
+  "v1-oberflaeche": {
+   "ap": "V1-UI",
+   "datum": "2026-12-19T09:20:00",
+   "build": "d7f2e9569c",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "0ddc47a"
+   },
+   "schutz": "",
+   "titel": "V1-Oberfläche in 3D – Testversion zum Spielgefühl, Spielstand „alles erreicht und freigeschaltet“",
+   "pruefung": "Projektprüfung 977/977 (check_project bestanden); Browserstart bestanden (60 s); Prüfspielstand v1_alles_frei_v4.json"
   }
  },
  "archiviert": [
