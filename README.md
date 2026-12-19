@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-19: `v1-oberflaeche/` (Build `d7f2e9569c`, V1-UI, Quellstand `entwicklung/ap21-basis` `0ddc47a`) – ersetzt durch `v1-referenz-insel/` (älter, gleiches Arbeitspaket).
 - Automatisch archiviert am 2026-12-19: `f13-weltbaum-n7/` (Build `5367f66df7`, F13, Quellstand `entwicklung/ap21-basis` `4c31208`) – ersetzt durch `v1-oberflaeche/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-19: `f13-weltbaum/` (Build `37cca7d24b`, F13, Quellstand `entwicklung/ap21-basis` `345fb9d`) – ersetzt durch `v1-oberflaeche/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-17: `f13-weltbaum-n6/` (Build `a1f8a3afdf`, F13, Quellstand `entwicklung/ap21-basis` `616eb2b`) – ersetzt durch `f13-weltbaum-n7/` (älter, gleiches Arbeitspaket).
