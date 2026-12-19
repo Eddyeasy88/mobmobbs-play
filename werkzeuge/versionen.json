@@ -81,6 +81,19 @@
    "schutz": "",
    "titel": "V1 Gestaltung Insel – gestalterische Weiterentwicklung der Referenz-Inseloberfläche (Wurzelbett, Astlöcher, Wurzelnische, Lichtkristall-Knopf), zur gestalterischen Beurteilung des Auftraggebers (keine Abnahme), Spielstand „alles erreicht und freigeschaltet“",
    "pruefung": "Projektprüfung 992/992 (check_project bestanden); Wächter, FLOWCHECK und Eingabeprüfung ohne neue Befunde gegenüber aaeebbc; Bau aus sauberem Arbeitsbaum 9965d2d mit M2_TESTINHALTE=1; Browserstart bestanden (90 s) inkl. Testspielstand test_v1_gestaltung_insel.json im Browser-Speicher; Abschlussstufe der Prüfkette nicht vollständig ausgeführt (Altbefunde, offen)"
+  },
+  "v1-gestaltung-spielweit": {
+   "ap": "V1-UI",
+   "datum": "2026-12-19T23:55:00",
+   "build": "72be7b9495",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "8b37567"
+   },
+   "schutz": "",
+   "titel": "V1 Gestaltung spielweit – Gestaltungssprache „gewachsen statt gerahmt“ in allen Spielbereichen (Menü, Dialoge, Wurzelkarte, Labyrinth, Knoten, Lebensquell, Entwicklungskammer, Duell, Hüterkampf), neue UI-Modelle; gemeinsame Testversion zur Beurteilung des gesamten Spielerlebnisses (Zwischenstand, keine Abnahme), Spielstand „alles erreicht und freigeschaltet“",
+   "pruefung": "Einheitentests 1002/1002 (Stand 8b37567); Wächter Text/Vorbereitung/Zeichen/Literal ohne neue Befunde gegenüber 9820783; Spielbilder-Prüfung bestanden (drei Seitenverhältnisse, Stand 8b075b9); Bau aus sauberem Arbeitsbaum 8b37567 mit M2_TESTINHALTE=1; Browserstart bestanden (120 s) inkl. Testspielstand test_v1_gestaltung_spielweit.json im Browser-Speicher; Abschlussstufe der Prüfkette bei Veröffentlichung noch nicht abgeschlossen (Eingabeprüfung und Labyrinth-Playtest mit Befunden); unabhängige Zweitprüfung: besser als der Ausgangsstand, Zwischenstand mit Mängelliste"
   }
  },
  "archiviert": [
