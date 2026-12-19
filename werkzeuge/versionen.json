@@ -81,6 +81,19 @@
    "schutz": "",
    "titel": "V1 Referenz Insel – D2 + Modellkatalog, nur Praxistest des Auftraggebers (keine Abnahme), Spielstand „alles erreicht und freigeschaltet“",
    "pruefung": "Projektprüfung 985/985 (check_project bestanden); Browserstart bestanden (90 s) inkl. Testspielstand test_v1_referenz_insel.json im Browser-Speicher; Abschlussstufe der Prüfkette NICHT bestanden (Altbefunde, offen)"
+  },
+  "v1-gestaltung-insel": {
+   "ap": "V1-UI",
+   "datum": "2026-12-19T20:15:00",
+   "build": "736b295fc3",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "9965d2d"
+   },
+   "schutz": "",
+   "titel": "V1 Gestaltung Insel – gestalterische Weiterentwicklung der Referenz-Inseloberfläche (Wurzelbett, Astlöcher, Wurzelnische, Lichtkristall-Knopf), zur gestalterischen Beurteilung des Auftraggebers (keine Abnahme), Spielstand „alles erreicht und freigeschaltet“",
+   "pruefung": "Projektprüfung 992/992 (check_project bestanden); Wächter, FLOWCHECK und Eingabeprüfung ohne neue Befunde gegenüber aaeebbc; Bau aus sauberem Arbeitsbaum 9965d2d mit M2_TESTINHALTE=1; Browserstart bestanden (90 s) inkl. Testspielstand test_v1_gestaltung_insel.json im Browser-Speicher; Abschlussstufe der Prüfkette nicht vollständig ausgeführt (Altbefunde, offen)"
   }
  },
  "archiviert": [
