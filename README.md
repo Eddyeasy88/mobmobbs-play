@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-20: `v1-gestaltung-spielweit/` (Build `72be7b9495`, V1-UI, Quellstand `entwicklung/ap21-basis` `8b37567`) – ersetzt durch `v1-zyklus1/` (älter, gleiches Arbeitspaket).
 - Automatisch archiviert am 2026-12-19: `v1-gestaltung-insel/` (Build `736b295fc3`, V1-UI, Quellstand `entwicklung/ap21-basis` `9965d2d`) – ersetzt durch `v1-gestaltung-spielweit/` (älter, gleiches Arbeitspaket).
 - Automatisch archiviert am 2026-12-19: `v1-referenz-insel/` (Build `c88c1d0170`, V1-UI, Quellstand `entwicklung/ap21-basis` `94a3990`) – ersetzt durch `v1-gestaltung-insel/` (älter, gleiches Arbeitspaket).
 - Automatisch archiviert am 2026-12-19: `v1-oberflaeche/` (Build `d7f2e9569c`, V1-UI, Quellstand `entwicklung/ap21-basis` `0ddc47a`) – ersetzt durch `v1-referenz-insel/` (älter, gleiches Arbeitspaket).
