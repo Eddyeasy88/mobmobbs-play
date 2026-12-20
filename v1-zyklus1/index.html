@@ -19,7 +19,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
    Lage und Deckkraft (kein Filter, kein Neuzeichnen großer Flächen). */
 #loader { background: linear-gradient(180deg, #050618 0%, #0d0b33 22%, #261866 50%, #1a336e 72%, #0b1c3d 88%, #050919 100%) }
 #buehne { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh }
-#himmel { position: absolute; left: -22.22%; top: 0; width: 144.44%; height: 100%; background: url("virell_himmel.jpg?v=e2e347ff40") 50% 0 / 100% 100% no-repeat }
+#himmel { position: absolute; left: -22.22%; top: 0; width: 144.44%; height: 100%; background: url("virell_himmel.jpg?v=d0cd857e72") 50% 0 / 100% 100% no-repeat }
 #hof { position: absolute; left: 50%; top: 27.35%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, rgba(170,200,255,.42) 0%, rgba(120,140,255,.20) 28%, rgba(120,140,255,0) 62%); opacity: calc(.45 + .55 * var(--p, 0)); animation: hof 7s ease-in-out infinite alternate }
 @keyframes hof { from { transform: translate(-50%, -50%) scale(.94) } to { transform: translate(-50%, -50%) scale(1.06) } }
@@ -28,7 +28,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
 #insel, #wach { position: absolute; left: 0; top: 13.72%; width: 100%; display: block }
 #wach { -webkit-mask-image: linear-gradient(0deg, #000 calc(var(--rv, 56%) - 5%), transparent calc(var(--rv, 56%) + 5%)); mask-image: linear-gradient(0deg, #000 calc(var(--rv, 56%) - 5%), transparent calc(var(--rv, 56%) + 5%)); animation: puls 3.6s ease-in-out infinite alternate }
 @keyframes puls { from { opacity: .72 } to { opacity: 1 } }
-.nebel { position: absolute; left: 0; width: 100%; background: url("virell_nebel.webp?v=e2e347ff40") 0 0 / auto 100% repeat-x; pointer-events: none; animation: ziehen linear infinite }
+.nebel { position: absolute; left: 0; width: 100%; background: url("virell_nebel.webp?v=d0cd857e72") 0 0 / auto 100% repeat-x; pointer-events: none; animation: ziehen linear infinite }
 @keyframes ziehen { from { background-position-x: 0 } to { background-position-x: var(--weg, -1200px) } }
 .nebel.n1 { top: 58%; height: 24vh; opacity: .34; animation-duration: 95s }
 .nebel.n2 { bottom: 9vh; height: 36vh; opacity: .62; animation-duration: 62s; --weg: 1500px }
@@ -40,7 +40,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
 .mote { position: absolute; border-radius: 50%; background: radial-gradient(circle, #f2fffb 0%, rgba(150,255,235,.55) 35%, rgba(150,255,235,0) 70%); animation: float linear infinite; mix-blend-mode: screen }
 @keyframes float { from { transform: translateY(0) } to { transform: translateY(-110vh) } }
 /* Der Witz am Rand (Rückmeldungen 21:55 und 22:08): Schauplatz ist die große Insel selbst. Moosling steht ahnungslos an
-   der Kante, Grollfels kommt angebraust und kickt ihn hinunter; Nibbit sieht vom Stamm aus zu. Moosling taucht wieder
+   der Kante, Grollfels kommt angebraust und kickt ihn hinunter; Nibbit sieht als Figur vom Stamm aus zu und erschrickt. Moosling taucht wieder
    auf, die Schleife beginnt neu. Die Kugeln liegen in der Bühne (schweben mit der Insel); bewegt werden nur Lage,
    Drehung, Größe und Deckkraft. */
 #rand { position: absolute; inset: 0; --takt: 7s; pointer-events: none }
@@ -49,7 +49,13 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
 .kugel::before { content: ""; position: absolute; inset: -22%; border-radius: 50%; background: radial-gradient(circle, rgba(215,225,255,.34) 0%, rgba(215,225,255,.16) 42%, rgba(215,225,255,0) 68%) }   /* heller Schein: hebt die Kugel vom Nachthimmel ab */
 .kugel.km { left: 60%; top: 42.6%; z-index: 3; animation-name: moosling; transform-origin: 50% 100% }
 .kugel.kg { left: -26%; top: 43.0%; z-index: 4; animation-name: grollfels }
-.kugel.kn { left: 20%; top: 45.6%; width: 12%; z-index: 2; animation-name: nibbit; transform-origin: 50% 100% }
+/* Nibbit sieht nur zu – als Figur (Rückmeldung 22:28): beobachtet, erschrickt beim Stoß */
+.kugel.kn { left: 7%; top: 40.3%; width: 26%; z-index: 2; animation-name: nibbit; transform-origin: 50% 100% }
+.kugel.kn::before { display: none }
+.kugel.kn img { animation: var(--takt) linear infinite both }
+.kugel.kn .schau { animation-name: nibbitSchau } .kugel.kn .schreck { animation-name: nibbitSchreck }
+@keyframes nibbitSchau { 0%, 40.5% { opacity: 1 } 41.5%, 70% { opacity: 0 } 74%, 100% { opacity: 1 } }
+@keyframes nibbitSchreck { 0%, 40.5% { opacity: 0 } 41.5%, 70% { opacity: 1 } 74%, 100% { opacity: 0 } }
 @keyframes grollfels {
   0%, 22% { transform: translate(0, 8%) rotate(0deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6) }
   42% { transform: translate(318%, -4%) rotate(960deg); animation-timing-function: ease-out }
@@ -77,13 +83,14 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
   96%, 100% { transform: translate(0, 0) rotate(0deg) scale(1, 1); opacity: 1 }
 }
 @keyframes nibbit {
-  0%, 44% { transform: translate(0, 0) scale(1, 1) }
-  47% { transform: translate(0, -40%) scale(.94, 1.08) }
-  50% { transform: translate(0, 0) scale(1.1, .88) }
-  53% { transform: translate(0, -32%) scale(.95, 1.06) }
-  56% { transform: translate(0, 0) scale(1.08, .9) }
-  59% { transform: translate(0, -20%) scale(.97, 1.04) }
-  62%, 100% { transform: translate(0, 0) scale(1, 1) }
+  0%, 41% { transform: translate(0, 0) scale(1, 1) }
+  43.5% { transform: translate(-7%, -24%) scale(.95, 1.07) }
+  46% { transform: translate(-9%, 0) scale(1.06, .93) }
+  47.5% { transform: translate(-7.5%, 0) scale(1, 1) }
+  49% { transform: translate(-9.5%, 0) scale(1, 1) }
+  50.5% { transform: translate(-8%, 0) scale(1, 1) }
+  52%, 70% { transform: translate(-9%, 0) scale(1, 1) }
+  78%, 100% { transform: translate(0, 0) scale(1, 1) }
 }
 .fx { position: absolute; pointer-events: none; opacity: 0; animation: var(--takt) linear infinite both }
 /* Fahrtwind hinter Grollfels (bewegt sich mit ihm, dreht sich nicht) */
@@ -123,19 +130,19 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
 </style>
 <canvas id="canvas" tabindex="0" data-t="web.webgl_fehlt">Dein Browser unterstützt kein WebGL 2.</canvas>
 <div id="loader" role="status" aria-live="polite">
-  <div id="buehne" role="img" data-t-aria="web.cover_beschreibung" aria-label="Die schwebende Insel Virell mit dem schlafenden Weltbaum unter dem Sternenhimmel, davor drei Mobbmobs in Kugelform">
+  <div id="buehne" role="img" data-t-aria="web.cover_beschreibung" aria-label="Die schwebende Insel Virell mit dem schlafenden Weltbaum unter dem Sternenhimmel. Am Rand stößt eine Mobbmob-Kugel eine andere über die Kante, Nibbit sieht erschrocken zu.">
     <div id="himmel"></div>
     <div id="sterne"></div>
     <div id="hof"></div>
     <div id="schweben">
-      <img id="insel" src="virell_insel.webp?v=e2e347ff40" alt="">
-      <img id="wach" src="virell_wach.webp?v=e2e347ff40" alt="">
+      <img id="insel" src="virell_insel.webp?v=d0cd857e72" alt="">
+      <img id="wach" src="virell_wach.webp?v=d0cd857e72" alt="">
       <div id="rand" aria-hidden="true">
-        <div class="kugel kn"><img src="virell_kugel1.webp?v=e2e347ff40" alt=""></div>
+        <div class="kugel kn"><img class="schau" src="virell_nibbit_schau.webp?v=d0cd857e72" alt=""><img class="schreck" src="virell_nibbit_schreck.webp?v=d0cd857e72" alt=""></div>
         <div class="fx staub s1"></div><div class="fx staub s2"></div><div class="fx staub s3"></div>
         <div class="fx" id="fxZug"></div>
-        <div class="kugel km"><img src="virell_kugel2.webp?v=e2e347ff40" alt=""></div>
-        <div class="kugel kg"><img src="virell_kugel0.webp?v=e2e347ff40" alt=""></div>
+        <div class="kugel km"><img src="virell_kugel2.webp?v=d0cd857e72" alt=""></div>
+        <div class="kugel kg"><img src="virell_kugel0.webp?v=d0cd857e72" alt=""></div>
         <div class="fx" id="fxSchreck">!</div>
         <div class="fx" id="fxFunke"></div>
       </div>
@@ -156,7 +163,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
   </div>
 </div>
 <script>
-(function () { var B = 'e2e347ff40'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+(function () { var B = 'd0cd857e72'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
   if (!j || !j.build || j.build === B) return;
   var u = new URL(location.href); if (u.searchParams.get('v') === j.build) return;
   u.searchParams.set('v', j.build); location.replace(u.toString());
@@ -236,7 +243,7 @@ if (typeof module !== 'undefined') module.exports = { m2TaktMaker: m2TaktMaker }
 // Sprache wie im Spiel (MobbSprache.gewuenschte_sprache): gespeicherte Wahl (vom Spiel gespiegelt), sonst
 // Gerätesprache, sonst Rückfall, sonst Deutsch. Das Startprotokoll bleibt deutsch (Diagnose).
 (function () {
-  const D = {"sprachen": {"de": {"rueckfall": []}, "en": {"rueckfall": []}}, "texte": {"de": {"web.webgl_fehlt": "Dein Browser unterstützt kein WebGL 2.", "web.untertitel": "Die Insel unter dem Weltbaum", "web.laedt": "Lädt …", "web.neu_laden": "Neu laden", "web.startprotokoll": "Startprotokoll", "web.speicher.titel": "Der Speicher deines Browsers antwortet gerade nicht.", "web.speicher.text": "Dein Spielstand ist nicht verloren. Tippe auf „Neu laden“. Hilft das nicht: Safari ganz schließen (im App-Umschalter nach oben wischen) und die Seite neu öffnen.", "web.start_lange.titel": "Der Start dauert ungewöhnlich lange.", "web.start_lange.text": "Dein Spielstand ist nicht verloren. Tippe auf „Neu laden“.", "web.start_fehlgeschlagen": "Start fehlgeschlagen", "web.nicht_unterstuetzt": "Nicht unterstützt: {liste}", "web.decompression": "DecompressionStream (iOS 16.4 oder neuer)", "web.laedt_insel": "Virell erwacht … {prozent} %", "web.insel_erwacht": "Die Insel erwacht …", "web.cover_beschreibung": "Die schwebende Insel Virell mit dem schlafenden Weltbaum unter dem Sternenhimmel, davor drei Mobbmobs in Kugelform"}, "en": {"web.webgl_fehlt": "Your browser doesn't support WebGL 2.", "web.untertitel": "The island beneath the World Tree", "web.laedt": "Loading …", "web.neu_laden": "Reload", "web.startprotokoll": "Start log", "web.speicher.titel": "Your browser's storage isn't responding right now.", "web.speicher.text": "Your saved game isn't lost. Tap “Reload”. If that doesn't help, close Safari completely (swipe it up in the app switcher) and open the page again.", "web.start_lange.titel": "Starting is taking unusually long.", "web.start_lange.text": "Your saved game isn't lost. Tap “Reload”.", "web.start_fehlgeschlagen": "Start failed", "web.nicht_unterstuetzt": "Not supported: {liste}", "web.decompression": "DecompressionStream (iOS 16.4 or newer)", "web.laedt_insel": "Virell is waking up … {prozent} %", "web.insel_erwacht": "The island is waking up …", "web.cover_beschreibung": "The floating island of Virell with the sleeping World Tree under a starry sky, with three Mobbmobs in ball form in front of it"}}};
+  const D = {"sprachen": {"de": {"rueckfall": []}, "en": {"rueckfall": []}}, "texte": {"de": {"web.webgl_fehlt": "Dein Browser unterstützt kein WebGL 2.", "web.untertitel": "Die Insel unter dem Weltbaum", "web.laedt": "Lädt …", "web.neu_laden": "Neu laden", "web.startprotokoll": "Startprotokoll", "web.speicher.titel": "Der Speicher deines Browsers antwortet gerade nicht.", "web.speicher.text": "Dein Spielstand ist nicht verloren. Tippe auf „Neu laden“. Hilft das nicht: Safari ganz schließen (im App-Umschalter nach oben wischen) und die Seite neu öffnen.", "web.start_lange.titel": "Der Start dauert ungewöhnlich lange.", "web.start_lange.text": "Dein Spielstand ist nicht verloren. Tippe auf „Neu laden“.", "web.start_fehlgeschlagen": "Start fehlgeschlagen", "web.nicht_unterstuetzt": "Nicht unterstützt: {liste}", "web.decompression": "DecompressionStream (iOS 16.4 oder neuer)", "web.laedt_insel": "Virell erwacht … {prozent} %", "web.insel_erwacht": "Die Insel erwacht …", "web.cover_beschreibung": "Die schwebende Insel Virell mit dem schlafenden Weltbaum unter dem Sternenhimmel. Am Rand stößt eine Mobbmob-Kugel eine andere über die Kante, Nibbit sieht erschrocken zu."}, "en": {"web.webgl_fehlt": "Your browser doesn't support WebGL 2.", "web.untertitel": "The island beneath the World Tree", "web.laedt": "Loading …", "web.neu_laden": "Reload", "web.startprotokoll": "Start log", "web.speicher.titel": "Your browser's storage isn't responding right now.", "web.speicher.text": "Your saved game isn't lost. Tap “Reload”. If that doesn't help, close Safari completely (swipe it up in the app switcher) and open the page again.", "web.start_lange.titel": "Starting is taking unusually long.", "web.start_lange.text": "Your saved game isn't lost. Tap “Reload”.", "web.start_fehlgeschlagen": "Start failed", "web.nicht_unterstuetzt": "Not supported: {liste}", "web.decompression": "DecompressionStream (iOS 16.4 or newer)", "web.laedt_insel": "Virell is waking up … {prozent} %", "web.insel_erwacht": "The island is waking up …", "web.cover_beschreibung": "The floating island of Virell with the sleeping World Tree under a starry sky. At the edge, one Mobbmob ball knocks another over the brink while Nibbit looks on, startled."}}};
   const da = Object.keys(D.texte);
   let wahl = 'auto';
   try { wahl = localStorage.getItem('mobbmobs_sprache') || 'auto'; } catch (e) {}
@@ -308,7 +315,7 @@ if (typeof module !== 'undefined') module.exports = { m2TaktMaker: m2TaktMaker }
         // ?v=<Build>: jede Veröffentlichung hat eigene Adressen, damit Safari nie alte (oder halb geladene)
         // Spieldateien aus dem Zwischenspeicher mit einer neuen Seite mischt.
         startLog('Lade ' + map[k][0]);
-        return realFetch(map[k][0] + '?v=e2e347ff40', { cache: 'no-cache' }).then(function (r) {
+        return realFetch(map[k][0] + '?v=d0cd857e72', { cache: 'no-cache' }).then(function (r) {
           if (!r.ok) throw new Error('Datei fehlt: ' + map[k][0] + ' (HTTP ' + r.status + ')');
           return new Response(r.body.pipeThrough(new DecompressionStream('gzip')), { status: 200, headers: { 'Content-Type': map[k][1] } });
         });
@@ -401,10 +408,10 @@ window.showStartProblem = function (title, text) {
   };
 })();
 </script>
-<script src="tilt_bridge.js?v=e2e347ff40"></script>
-<script src="index.js?v=e2e347ff40"></script>
+<script src="tilt_bridge.js?v=d0cd857e72"></script>
+<script src="index.js?v=d0cd857e72"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":135115920,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":135116016,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const engine = new Engine(GODOT_CONFIG);
 // AP-13 (E-13.2b/E-13.2c) – Rückfall für Grafik ohne die ausgelieferten Texturformate: Die Oberflächenbilder liegen
 // im Spielpaket als ASTC (Web-Testbuilds seit E-13.2c nur ASTC) oder ASTC und BPTC. Kann die WebGL-Grafik keines der
@@ -456,7 +463,7 @@ if (missing.length) {
       showStartProblem(mobbText('web.start_lange.titel'), mobbText('web.start_lange.text'));
     }
   }, 1000);
-  startLog('Build e2e347ff40');
+  startLog('Build d0cd857e72');
   // Ein Ladebild, ein Gesamtfortschritt (Gesamtkorrekturauftrag 20.12.2026, Pkt. 15): Laden der Spieldateien, Start der
   // Engine und Vorbereiten der Insel teilen sich einen durchgehenden Balken – keine Zählung „1 von 4“, kein Neubeginn
   // bei 0. Anteile: Dateien 0–60 %, Start 60–66 %, Vorbereitung 66–100 % (Schritte des Spiels über __m2Step).

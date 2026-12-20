@@ -72,11 +72,11 @@
   "v1-zyklus1": {
    "ap": "V1-UI",
    "datum": "2026-12-20T21:30:00",
-   "build": "e2e347ff40",
+   "build": "d0cd857e72",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "bc9e19c"
+    "commit": "a14b011"
    },
    "schutz": "",
    "titel": "V1 Zyklus 1 – gemeinsamer Korrekturstand zum Gesamtkorrekturauftrag vom 20.12.2026 (28 Punkte): Flimm führt als Figur mit kompakter Sprechblase, Geschichte läuft selbsttätig und antippbar, Starterwahl im Bild, Einstellungen statt Menü, Startladebild ohne Vorwegnahme; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest); Zwischenstand, keine Abnahme",
