@@ -81,6 +81,19 @@
    "schutz": "",
    "titel": "V1 Gestaltung spielweit – Gestaltungssprache „gewachsen statt gerahmt“ in allen Spielbereichen (Menü, Dialoge, Wurzelkarte, Labyrinth, Knoten, Lebensquell, Entwicklungskammer, Duell, Hüterkampf), neue UI-Modelle; gemeinsame Testversion zur Beurteilung des gesamten Spielerlebnisses (Zwischenstand, keine Abnahme), Spielstand „alles erreicht und freigeschaltet“",
    "pruefung": "Einheitentests 1002/1002 (Stand 8b37567); Wächter Text/Vorbereitung/Zeichen/Literal ohne neue Befunde gegenüber 9820783; Spielbilder-Prüfung bestanden (drei Seitenverhältnisse, Stand 8b075b9); Bau aus sauberem Arbeitsbaum 8b37567 mit M2_TESTINHALTE=1; Browserstart bestanden (120 s) inkl. Testspielstand test_v1_gestaltung_spielweit.json im Browser-Speicher; Abschlussstufe der Prüfkette bei Veröffentlichung noch nicht abgeschlossen (Eingabeprüfung und Labyrinth-Playtest mit Befunden); unabhängige Zweitprüfung: besser als der Ausgangsstand, Zwischenstand mit Mängelliste"
+  },
+  "v1-zyklus1": {
+   "ap": "V1-UI",
+   "datum": "2026-12-20T03:00:00",
+   "build": "2b1040ddf8",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "6af9b64"
+   },
+   "schutz": "",
+   "titel": "V1 Zyklus 1 – gemeinsamer spielbarer Entwicklungsstand: Geschichte und Spielerführung nach dem Drehbuch „Das Erwachen von Virell“, geführte Rundgänge, Sternbild-Skin des Sternengürtels; zwei Einstiege in einem Build: reguläres neues Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest); Zwischenstand, keine Abnahme",
+   "pruefung": "Einheitentests 1009/1009 und check_project bestanden (Stand 2fae6fd, danach nur D2Rundgang-Prüfwerkzeugabfrage geändert, Einheitentests 1009/1009 auf 6af9b64); Sprachprüfung Freigabestufe bestanden (de, en); Ablaufprüfung 182 ✔ / 16 ✘ (alle 16 Altbefunde); Bau aus sauberem Arbeitsbaum 6af9b64 ohne Testinhalte; Browserstart beider Einstiege bestanden (je 120 s), Praxistest-Spielstand v1_zyklus1_praxistest.json im Browser-Speicher nachgewiesen; Abschlussstufe der Prüfkette NICHT gelaufen; unabhängige Zweitprüfung (zwei Standbilder): Zwischenstand mit Mängelliste"
   }
  },
  "archiviert": [
