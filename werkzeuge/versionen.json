@@ -71,16 +71,16 @@
   },
   "v1-zyklus1": {
    "ap": "V1-UI",
-   "datum": "2026-12-20T20:00:00",
-   "build": "e94992414c",
+   "datum": "2026-12-20T21:30:00",
+   "build": "834cb54e07",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "8b77f04"
+    "commit": "e949525"
    },
    "schutz": "",
    "titel": "V1 Zyklus 1 – gemeinsamer Korrekturstand zum Gesamtkorrekturauftrag vom 20.12.2026 (28 Punkte): Flimm führt als Figur mit kompakter Sprechblase, Geschichte läuft selbsttätig und antippbar, Starterwahl im Bild, Einstellungen statt Menü, Startladebild ohne Vorwegnahme; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest); Zwischenstand, keine Abnahme",
-   "pruefung": "Einheitentests 1026/1026, Sprachprüfung Freigabestufe (de, en) bestanden; Ablaufprüfung 197 ✔ / 0 ✘, Zyklusprüfung bestanden (97 ✔, 23 Aussagen entfallen für Zyklen mit Hüter), Zyklusabschluss-Prüfung 41/41 – jeweils nach belegter Berichtigung veralteter Erwartungen bzw. Reparatur des Werkzeugs (design/v1_gesamtkorrektur_2012.md); Spielbilder 393×852 mit Layoutregeln: Befunde behoben, erneuter Lauf steht mit der Abschlussstufe aus; Bildprüfung im echten Spiel 60/60 (tools/pruefung/gesamtkorrektur_bilder.gd); Bau aus sauberem Arbeitsbaum 8b77f04 ohne Testinhalte; Browserstart beider Einstiege bestanden (je 120 s), Praxistest-Spielstand v1_zyklus1_praxistest_b.json mit Sternengürtel im Browser-Speicher nachgewiesen; Abschlussstufe der Prüfkette auf diesem Stand siehe Bericht; Altbefunde der Wächter (Text 13, Vorbereitung 8, Zeichen 2, Literal 25 Zunahmen aus früheren Aufträgen) offen; Gerätetest steht aus"
+   "pruefung": "Abschlussstufe der Prüfkette auf genau diesem Stand (e949525): 7 von 14 Prüfläufen bestanden (Spielbilder Hochformat und Safari-Format, Zyklusabschluss, Vorbereitungsablauf, Erstbild, Statik-Inventur, Linienvergleich); Ablauf- und Zyklusprüfung ohne Fehler, weichen aber von den hinterlegten Erwartungsdateien ab (nicht aktualisiert); nicht bestanden: Eingabeprüfung (7, Kammer und Emblem-Moment), Spielbilder Breitformat (Berührflächen), Labyrinth-Playtest, Literal-Wächter, CI-Abschluss (Wächter, Referenz- und Exportprüfung). Einheitentests 1026/1026, check_project bestanden, Browserstart beider Einstiege bestanden. Zwischenstand, keine Abnahme; Gerätetest steht aus."
   }
  },
  "archiviert": [
