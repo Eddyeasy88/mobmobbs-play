@@ -19,7 +19,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
    Lage und Deckkraft (kein Filter, kein Neuzeichnen großer Flächen). */
 #loader { background: linear-gradient(180deg, #050618 0%, #0d0b33 22%, #261866 50%, #1a336e 72%, #0b1c3d 88%, #050919 100%) }
 #buehne { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh }
-#himmel { position: absolute; left: -22.22%; top: 0; width: 144.44%; height: 100%; background: url("virell_himmel.jpg?v=4265e012ee") 50% 0 / 100% 100% no-repeat }
+#himmel { position: absolute; left: -22.22%; top: 0; width: 144.44%; height: 100%; background: url("virell_himmel.jpg?v=e2e347ff40") 50% 0 / 100% 100% no-repeat }
 #hof { position: absolute; left: 50%; top: 27.35%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, rgba(170,200,255,.42) 0%, rgba(120,140,255,.20) 28%, rgba(120,140,255,0) 62%); opacity: calc(.45 + .55 * var(--p, 0)); animation: hof 7s ease-in-out infinite alternate }
 @keyframes hof { from { transform: translate(-50%, -50%) scale(.94) } to { transform: translate(-50%, -50%) scale(1.06) } }
@@ -28,9 +28,9 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
 #insel, #wach { position: absolute; left: 0; top: 13.72%; width: 100%; display: block }
 #wach { -webkit-mask-image: linear-gradient(0deg, #000 calc(var(--rv, 56%) - 5%), transparent calc(var(--rv, 56%) + 5%)); mask-image: linear-gradient(0deg, #000 calc(var(--rv, 56%) - 5%), transparent calc(var(--rv, 56%) + 5%)); animation: puls 3.6s ease-in-out infinite alternate }
 @keyframes puls { from { opacity: .72 } to { opacity: 1 } }
-.nebel { position: absolute; left: 0; width: 100%; background: url("virell_nebel.webp?v=4265e012ee") 0 0 / auto 100% repeat-x; pointer-events: none; animation: ziehen linear infinite }
+.nebel { position: absolute; left: 0; width: 100%; background: url("virell_nebel.webp?v=e2e347ff40") 0 0 / auto 100% repeat-x; pointer-events: none; animation: ziehen linear infinite }
 @keyframes ziehen { from { background-position-x: 0 } to { background-position-x: var(--weg, -1200px) } }
-.nebel.n1 { top: 46%; height: 26vh; opacity: .34; animation-duration: 95s }
+.nebel.n1 { top: 58%; height: 24vh; opacity: .34; animation-duration: 95s }
 .nebel.n2 { bottom: 9vh; height: 36vh; opacity: .62; animation-duration: 62s; --weg: 1500px }
 .nebel.n3 { bottom: -9vh; height: 30vh; opacity: .78; animation-duration: 44s }
 #sky, #sterne { position: absolute; inset: 0; pointer-events: none }
@@ -39,71 +39,68 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
 @keyframes funkeln { from { opacity: .15; transform: scale(.6) } to { opacity: 1; transform: scale(1.25) } }
 .mote { position: absolute; border-radius: 50%; background: radial-gradient(circle, #f2fffb 0%, rgba(150,255,235,.55) 35%, rgba(150,255,235,0) 70%); animation: float linear infinite; mix-blend-mode: screen }
 @keyframes float { from { transform: translateY(0) } to { transform: translateY(-110vh) } }
-/* Vordergrund (Rückmeldung 21:55): die drei Mobbmobs in Kugelform stoßen sich auf einer schwebenden Scholle gegenseitig
-   herunter und setzen dabei die Fähigkeiten ihrer Grundform ein – Grollfels lädt die Felsenwucht und rammt, Moosling
-   hält mit dem Wurzelanker stand, Nibbit springt zum Lauschsprung hoch und sein Bodenstoß wirft Grollfels über die
-   Kante; er taucht aus dem Nebel wieder auf. Ein gemeinsamer Takt (--takt), nur Lage, Drehung, Größe und Deckkraft. */
-#arena { position: absolute; left: 50%; --P: min(98vw, 70vh); width: var(--P); height: calc(var(--P) * .882); bottom: calc(9vh - var(--P) * .44); transform: translateX(-50%); --takt: 9s; --g: 27% }
-#scholle { position: absolute; inset: 0; width: 100%; height: 100%; display: block; animation: scholle 5.5s ease-in-out infinite alternate }
-@keyframes scholle { from { transform: translateY(-.6%) } to { transform: translateY(.9%) } }
-.kugel { position: absolute; width: var(--g); aspect-ratio: 1; animation: var(--takt) linear infinite both }
+/* Der Witz am Rand (Rückmeldungen 21:55 und 22:08): Schauplatz ist die große Insel selbst. Moosling steht ahnungslos an
+   der Kante, Grollfels kommt angebraust und kickt ihn hinunter; Nibbit sieht vom Stamm aus zu. Moosling taucht wieder
+   auf, die Schleife beginnt neu. Die Kugeln liegen in der Bühne (schweben mit der Insel); bewegt werden nur Lage,
+   Drehung, Größe und Deckkraft. */
+#rand { position: absolute; inset: 0; --takt: 7s; pointer-events: none }
+.kugel { position: absolute; width: 21%; aspect-ratio: 1; animation: var(--takt) linear infinite both }
 .kugel img { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
-.kugel i { position: absolute; left: 50%; top: 54%; width: 180%; height: 180%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, var(--f1) 0%, var(--f2) 30%, transparent 64%) }
-.kugel.kg { left: 5%; top: calc(19% - var(--P) * .27); z-index: 3; --f1: rgba(190,150,255,.50); --f2: rgba(120,80,255,.20); animation-name: grollfels }
-.kugel.kn { left: 38%; top: calc(12.5% - var(--P) * .24); width: 24%; z-index: 2; --f1: rgba(255,214,130,.52); --f2: rgba(255,150,60,.20); animation-name: nibbit; transform-origin: 50% 100% }
-.kugel.km { left: 68%; top: calc(18.5% - var(--P) * .27); z-index: 3; --f1: rgba(150,255,170,.46); --f2: rgba(60,220,140,.18); animation-name: moosling; transform-origin: 50% 100% }
-/* Grollfels: Felsenwucht laden, rammen, abprallen; nach Nibbits Bodenstoß über die Kante, aus dem Nebel zurück */
+.kugel::before { content: ""; position: absolute; inset: -22%; border-radius: 50%; background: radial-gradient(circle, rgba(215,225,255,.34) 0%, rgba(215,225,255,.16) 42%, rgba(215,225,255,0) 68%) }   /* heller Schein: hebt die Kugel vom Nachthimmel ab */
+.kugel.km { left: 60%; top: 42.6%; z-index: 3; animation-name: moosling; transform-origin: 50% 100% }
+.kugel.kg { left: -26%; top: 43.0%; z-index: 4; animation-name: grollfels }
+.kugel.kn { left: 20%; top: 45.6%; width: 12%; z-index: 2; animation-name: nibbit; transform-origin: 50% 100% }
 @keyframes grollfels {
-  0% { transform: translate(0, 0) rotate(0deg); opacity: 1 }
-  7% { transform: translate(0, 0) rotate(0deg); animation-timing-function: ease-out }
-  13% { transform: translate(-16%, 0) rotate(-40deg); animation-timing-function: cubic-bezier(.7, 0, 1, .6) }
-  18.5% { transform: translate(128%, 0) rotate(330deg); animation-timing-function: ease-out }
-  24% { transform: translate(52%, -10%) rotate(210deg); animation-timing-function: ease-in }
-  28% { transform: translate(36%, 0) rotate(170deg); animation-timing-function: ease-out }
-  42% { transform: translate(0, 0) rotate(0deg) }
-  61.5% { transform: translate(0, 0) rotate(0deg); opacity: 1; animation-timing-function: cubic-bezier(.1, .7, .4, 1) }
-  68% { transform: translate(-105%, -78%) rotate(-260deg); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .7) }
-  77% { transform: translate(-170%, 290%) rotate(-520deg); opacity: 0 }
-  86% { transform: translate(0, 300%) rotate(0deg); opacity: 0; animation-timing-function: cubic-bezier(.1, .8, .3, 1) }
-  92% { transform: translate(0, -32%) rotate(0deg); opacity: 1; animation-timing-function: ease-in }
-  96% { transform: translate(0, 0) rotate(0deg) }
-  100% { transform: translate(0, 0) rotate(0deg); opacity: 1 }
+  0%, 22% { transform: translate(0, 8%) rotate(0deg); animation-timing-function: cubic-bezier(.5, 0, .9, .6) }
+  42% { transform: translate(318%, -4%) rotate(960deg); animation-timing-function: ease-out }
+  49% { transform: translate(366%, 0) rotate(1080deg) }
+  52% { transform: translate(372%, 0) rotate(1096deg) }
+  55% { transform: translate(366%, 0) rotate(1078deg) }
+  58% { transform: translate(368%, 0) rotate(1080deg); animation-timing-function: ease-out }
+  61% { transform: translate(368%, -26%) rotate(1080deg); animation-timing-function: ease-in }
+  64% { transform: translate(368%, 0) rotate(1080deg) }
+  68% { transform: translate(368%, 0) rotate(1080deg); animation-timing-function: ease-in-out }
+  88%, 100% { transform: translate(0, 8%) rotate(0deg) }
 }
-/* Moosling: Wurzelanker – weicht beim Rammstoß und beim Bodenstoß nur einen Fingerbreit */
 @keyframes moosling {
-  0%, 17.5% { transform: translate(0, 0) scale(1, 1) }
-  18.8% { transform: translate(5%, 0) scale(.9, 1.08) }
-  22% { transform: translate(-2%, 0) scale(1.04, .97) }
-  26%, 61.5% { transform: translate(0, 0) scale(1, 1) }
-  64% { transform: translate(3%, -4%) scale(.97, 1.04) }
-  68%, 100% { transform: translate(0, 0) scale(1, 1) }
+  0% { transform: translate(0, 0) rotate(0deg) scale(1, 1); opacity: 1 }
+  8% { transform: translate(0, -5%) rotate(0deg) scale(1, 1) }
+  16% { transform: translate(0, 0) rotate(0deg) scale(1, 1) }
+  24% { transform: translate(0, -5%) rotate(0deg) scale(1, 1) }
+  33% { transform: translate(0, 0) rotate(0deg) scale(1, 1); animation-timing-function: ease-out }
+  37% { transform: translate(0, -34%) rotate(0deg) scale(.92, 1.1); animation-timing-function: ease-in }
+  41.5% { transform: translate(0, 0) rotate(0deg) scale(1.06, .92); opacity: 1; animation-timing-function: cubic-bezier(.1, .7, .5, 1) }
+  47% { transform: translate(120%, -130%) rotate(220deg) scale(1, 1); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, 1, .8) }
+  58% { transform: translate(215%, 560%) rotate(600deg) scale(1, 1); opacity: 0 }
+  86% { transform: translate(0, 70%) rotate(0deg) scale(1, 1); opacity: 0; animation-timing-function: cubic-bezier(.1, .8, .3, 1) }
+  92% { transform: translate(0, -30%) rotate(0deg) scale(.95, 1.06); opacity: 1; animation-timing-function: ease-in }
+  96%, 100% { transform: translate(0, 0) rotate(0deg) scale(1, 1); opacity: 1 }
 }
-/* Nibbit: erschrickt beim Rammstoß, dann Lauschsprung – hoch hinauf und mit Bodenstoß landen */
 @keyframes nibbit {
-  0%, 18% { transform: translate(0, 0) scale(1, 1) }
-  21% { transform: translate(0, -22%) scale(.96, 1.05) }
-  25%, 44% { transform: translate(0, 0) scale(1, 1) }
-  49% { transform: translate(0, 0) scale(1.14, .8); animation-timing-function: cubic-bezier(.1, .8, .3, 1) }
-  56% { transform: translate(0, -150%) scale(.92, 1.1); animation-timing-function: cubic-bezier(.7, 0, 1, .5) }
-  61.5% { transform: translate(0, 0) scale(1.24, .7) }
-  66% { transform: translate(0, -16%) scale(.97, 1.04) }
-  70%, 100% { transform: translate(0, 0) scale(1, 1) }
+  0%, 44% { transform: translate(0, 0) scale(1, 1) }
+  47% { transform: translate(0, -40%) scale(.94, 1.08) }
+  50% { transform: translate(0, 0) scale(1.1, .88) }
+  53% { transform: translate(0, -32%) scale(.95, 1.06) }
+  56% { transform: translate(0, 0) scale(1.08, .9) }
+  59% { transform: translate(0, -20%) scale(.97, 1.04) }
+  62%, 100% { transform: translate(0, 0) scale(1, 1) }
 }
 .fx { position: absolute; pointer-events: none; opacity: 0; animation: var(--takt) linear infinite both }
-/* Felsenwucht: violettes Aufladen an Grollfels */
-#fxWucht { left: 5%; top: calc(19% - var(--P) * .27); width: var(--g); aspect-ratio: 1; z-index: 4; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0) 30%, rgba(214,180,255,.85) 44%, rgba(140,90,255,.5) 56%, rgba(140,90,255,0) 70%); animation-name: wucht }
-@keyframes wucht { 0%, 6% { opacity: 0; transform: translate(0, 0) scale(1.9) } 9% { opacity: 1 } 13% { opacity: 1; transform: translate(-16%, 0) scale(.95) } 18.5% { opacity: .9; transform: translate(128%, 0) scale(1.1) } 21%, 100% { opacity: 0; transform: translate(128%, 0) scale(1.7) } }
-/* Aufprall: Funke zwischen Grollfels und Moosling */
-#fxFunke { left: 57%; top: calc(19% - var(--P) * .24); width: 22%; aspect-ratio: 1; z-index: 5; background: radial-gradient(circle, #fff 0%, rgba(255,240,190,.95) 16%, rgba(190,160,255,.6) 34%, transparent 62%); animation-name: funke;
+/* Fahrtwind hinter Grollfels (bewegt sich mit ihm, dreht sich nicht) */
+#fxZug { left: -26%; top: 43.0%; width: 21%; aspect-ratio: 1; z-index: 3; animation-name: zug }
+#fxZug::before { content: ""; position: absolute; right: 62%; top: 24%; width: 190%; height: 52%; border-radius: 50%; background: linear-gradient(90deg, rgba(190,160,255,0) 0%, rgba(190,160,255,.38) 70%, rgba(230,215,255,.7) 100%) }
+@keyframes zug { 0%, 22% { transform: translate(0, 8%); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, .9, .6) } 27% { opacity: .5 } 41% { opacity: 1 } 42% { transform: translate(318%, -4%); opacity: 1 } 46%, 100% { transform: translate(366%, 0); opacity: 0 } }
+/* Staubwölkchen auf der Strecke */
+.staub { width: 9%; aspect-ratio: 1; top: 49.2%; z-index: 2; border-radius: 50%; background: radial-gradient(circle, rgba(225,225,255,.85) 0%, rgba(190,190,240,.45) 45%, rgba(190,190,240,0) 72%); animation-name: staub }
+.staub.s1 { left: 8% } .staub.s2 { left: 24%; animation-delay: calc(var(--takt) * .05) } .staub.s3 { left: 40%; animation-delay: calc(var(--takt) * .09) }
+@keyframes staub { 0%, 29% { opacity: 0; transform: translate(0, 0) scale(.3) } 31% { opacity: .9; transform: translate(-10%, -10%) scale(.8) } 40% { opacity: 0; transform: translate(-40%, -60%) scale(1.8) } 100% { opacity: 0; transform: translate(-40%, -60%) scale(1.8) } }
+/* Schreck über Moosling */
+#fxSchreck { left: 66.5%; top: 37.6%; width: 6%; z-index: 5; font: 900 calc(var(--bw, 100vw) * .075)/1 "Baloo 2", system-ui, sans-serif; color: #fff3b0; text-align: center; text-shadow: 0 0 .25em #ff9a3c, 0 .08em 0 #7a3a08; animation-name: schreck }
+@keyframes schreck { 0%, 33% { opacity: 0; transform: translateY(40%) scale(.3) } 35.5% { opacity: 1; transform: translateY(-60%) scale(1.25) } 41% { opacity: 1; transform: translateY(-60%) scale(1) } 43%, 100% { opacity: 0; transform: translateY(-90%) scale(.8) } }
+/* Aufprall */
+#fxFunke { left: 53%; top: 43%; width: 17%; aspect-ratio: 1; z-index: 6; background: radial-gradient(circle, #fff 0%, rgba(255,240,190,.95) 16%, rgba(190,160,255,.6) 34%, transparent 62%); animation-name: funke;
   -webkit-clip-path: polygon(50% 0, 60% 36%, 100% 28%, 68% 52%, 92% 92%, 54% 66%, 30% 100%, 36% 60%, 0 50%, 36% 40%, 18% 6%); clip-path: polygon(50% 0, 60% 36%, 100% 28%, 68% 52%, 92% 92%, 54% 66%, 30% 100%, 36% 60%, 0 50%, 36% 40%, 18% 6%) }
-@keyframes funke { 0%, 18% { opacity: 0; transform: scale(.2) rotate(0deg) } 19% { opacity: 1; transform: scale(1) rotate(10deg) } 23% { opacity: .7; transform: scale(1.7) rotate(30deg) } 26%, 100% { opacity: 0; transform: scale(2) rotate(40deg) } }
-/* Wurzelanker: grüne Wurzeln greifen unter Moosling in den Boden */
-#fxAnker { left: 62%; top: 12%; width: 39%; height: 13%; z-index: 2; animation-name: anker }
-#fxAnker svg { width: 100%; height: 100%; display: block; overflow: visible }
-@keyframes anker { 0%, 12% { opacity: 0; transform: scale(.5) } 16% { opacity: 1; transform: scale(1) } 27% { opacity: 1; transform: scale(1) } 33%, 55% { opacity: 0; transform: scale(.8) } 59% { opacity: 1; transform: scale(1) } 68% { opacity: 1 } 74%, 100% { opacity: 0; transform: scale(.8) } }
-/* Lauschsprung: Bodenstoß als Ring über die Scholle */
-#fxRing { left: 50%; top: 12.5%; width: 30%; height: 9%; margin: -4.5% 0 0 -15%; z-index: 1; border-radius: 50%; border: calc(var(--P) * .012) solid rgba(255,226,150,.95); box-shadow: 0 0 calc(var(--P) * .03) rgba(255,190,90,.8), inset 0 0 calc(var(--P) * .02) rgba(255,240,200,.7); animation-name: ring }
-@keyframes ring { 0%, 61% { opacity: 0; transform: scale(.2) } 62% { opacity: 1; transform: scale(.4) } 70% { opacity: .55; transform: scale(2.6) } 74%, 100% { opacity: 0; transform: scale(3.3) } }
+@keyframes funke { 0%, 41% { opacity: 0; transform: scale(.2) rotate(0deg) } 42% { opacity: 1; transform: scale(1) rotate(10deg) } 46% { opacity: .7; transform: scale(1.7) rotate(30deg) } 49%, 100% { opacity: 0; transform: scale(2) rotate(40deg) } }
 #top { position: absolute; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 6vh); text-align: center; padding: 0 max(16px, env(safe-area-inset-left, 0px)) }
 #top h1 { margin: 0; white-space: nowrap; font: 800 clamp(40px, min(16vw, 13vh), 128px)/.95 "Baloo 2", system-ui, sans-serif; letter-spacing: .005em;
   background: linear-gradient(180deg, #fffbe8 0%, #ffe28a 38%, #f6b23c 70%, #d9801c 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -122,7 +119,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
 #note { color: #ffd2cb; font: 700 15px/1.4 system-ui, sans-serif; max-width: 34ch; text-align: center }
 #loader.problem #note { background: rgba(11,14,38,.92); border: 1.5px solid rgba(255,194,74,.55); border-radius: 18px; padding: 16px 18px; max-height: 60vh; overflow: auto }
 #loader.problem #note b { display: block; color: #ffc24a; font-size: 17px }
-@media (prefers-reduced-motion: reduce) { #hof, #schweben, #wach, .nebel, .stern, .mote, .kugel, .fx, #scholle, #spitze { animation: none } }
+@media (prefers-reduced-motion: reduce) { #hof, #schweben, #wach, .nebel, .stern, .mote, .kugel, .fx, #spitze { animation: none } }
 </style>
 <canvas id="canvas" tabindex="0" data-t="web.webgl_fehlt">Dein Browser unterstützt kein WebGL 2.</canvas>
 <div id="loader" role="status" aria-live="polite">
@@ -131,24 +128,23 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
     <div id="sterne"></div>
     <div id="hof"></div>
     <div id="schweben">
-      <img id="insel" src="virell_insel.webp?v=4265e012ee" alt="" decoding="async">
-      <img id="wach" src="virell_wach.webp?v=4265e012ee" alt="" decoding="async">
+      <img id="insel" src="virell_insel.webp?v=e2e347ff40" alt="">
+      <img id="wach" src="virell_wach.webp?v=e2e347ff40" alt="">
+      <div id="rand" aria-hidden="true">
+        <div class="kugel kn"><img src="virell_kugel1.webp?v=e2e347ff40" alt=""></div>
+        <div class="fx staub s1"></div><div class="fx staub s2"></div><div class="fx staub s3"></div>
+        <div class="fx" id="fxZug"></div>
+        <div class="kugel km"><img src="virell_kugel2.webp?v=e2e347ff40" alt=""></div>
+        <div class="kugel kg"><img src="virell_kugel0.webp?v=e2e347ff40" alt=""></div>
+        <div class="fx" id="fxSchreck">!</div>
+        <div class="fx" id="fxFunke"></div>
+      </div>
     </div>
   </div>
   <div class="nebel n1"></div>
   <div class="nebel n2"></div>
   <div id="tiefe"></div>
   <div id="sky"></div>
-  <div id="arena" aria-hidden="true">
-    <img id="scholle" src="virell_scholle.webp?v=4265e012ee" alt="">
-    <div class="fx" id="fxRing"></div>
-    <div class="fx" id="fxAnker"><svg viewBox="0 0 120 40"><g fill="none" stroke-linecap="round"><g stroke="#2f9c56" stroke-width="5"><path d="M60 6 C40 10 28 20 6 22"/><path d="M60 6 C52 18 44 28 34 36"/><path d="M60 6 C68 18 78 28 88 36"/><path d="M60 6 C80 10 94 20 114 22"/></g><g stroke="#b6ffc4" stroke-width="1.6" opacity=".9"><path d="M60 6 C40 10 28 20 6 22"/><path d="M60 6 C52 18 44 28 34 36"/><path d="M60 6 C68 18 78 28 88 36"/><path d="M60 6 C80 10 94 20 114 22"/></g></g></svg></div>
-    <div class="kugel kn"><i></i><img src="virell_kugel1.webp?v=4265e012ee" alt=""></div>
-    <div class="kugel km"><i></i><img src="virell_kugel2.webp?v=4265e012ee" alt=""></div>
-    <div class="kugel kg"><i></i><img src="virell_kugel0.webp?v=4265e012ee" alt=""></div>
-    <div class="fx" id="fxWucht"></div>
-    <div class="fx" id="fxFunke"></div>
-  </div>
   <div class="nebel n3"></div>
   <div id="top"><h1>Mobbmobs</h1><p id="sub" data-t="web.untertitel">Die Insel unter dem Weltbaum</p></div>
   <div id="bottom">
@@ -160,7 +156,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
   </div>
 </div>
 <script>
-(function () { var B = '4265e012ee'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+(function () { var B = 'e2e347ff40'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
   if (!j || !j.build || j.build === B) return;
   var u = new URL(location.href); if (u.searchParams.get('v') === j.build) return;
   u.searchParams.set('v', j.build); location.replace(u.toString());
@@ -273,7 +269,7 @@ if (typeof module !== 'undefined') module.exports = { m2TaktMaker: m2TaktMaker }
     const vw = window.innerWidth, vh = window.innerHeight;
     const s = Math.max(vh / 2340, Math.min(vw / 1080, vh / 2340 * 2.0));
     const W = 1080 * s, H = 2340 * s;
-    b.style.width = W + 'px'; b.style.height = H + 'px';
+    b.style.width = W + 'px'; b.style.height = H + 'px'; b.style.setProperty('--bw', W + 'px');
     const hb = Math.max(W * 1.4444, vw + 2);            // der Himmel deckt auch breite Fenster (dort etwas gedehnt)
     himmel.style.width = hb + 'px'; himmel.style.left = ((W - hb) / 2) + 'px';
     b.style.left = ((vw - W) / 2) + 'px'; const oben = H <= vh + 1 ? H * 0.035 : Math.min(0, (vh - H) * 0.24);
@@ -312,7 +308,7 @@ if (typeof module !== 'undefined') module.exports = { m2TaktMaker: m2TaktMaker }
         // ?v=<Build>: jede Veröffentlichung hat eigene Adressen, damit Safari nie alte (oder halb geladene)
         // Spieldateien aus dem Zwischenspeicher mit einer neuen Seite mischt.
         startLog('Lade ' + map[k][0]);
-        return realFetch(map[k][0] + '?v=4265e012ee', { cache: 'no-cache' }).then(function (r) {
+        return realFetch(map[k][0] + '?v=e2e347ff40', { cache: 'no-cache' }).then(function (r) {
           if (!r.ok) throw new Error('Datei fehlt: ' + map[k][0] + ' (HTTP ' + r.status + ')');
           return new Response(r.body.pipeThrough(new DecompressionStream('gzip')), { status: 200, headers: { 'Content-Type': map[k][1] } });
         });
@@ -405,8 +401,8 @@ window.showStartProblem = function (title, text) {
   };
 })();
 </script>
-<script src="tilt_bridge.js?v=4265e012ee"></script>
-<script src="index.js?v=4265e012ee"></script>
+<script src="tilt_bridge.js?v=e2e347ff40"></script>
+<script src="index.js?v=e2e347ff40"></script>
 <script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":135115920,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const engine = new Engine(GODOT_CONFIG);
@@ -460,7 +456,7 @@ if (missing.length) {
       showStartProblem(mobbText('web.start_lange.titel'), mobbText('web.start_lange.text'));
     }
   }, 1000);
-  startLog('Build 4265e012ee');
+  startLog('Build e2e347ff40');
   // Ein Ladebild, ein Gesamtfortschritt (Gesamtkorrekturauftrag 20.12.2026, Pkt. 15): Laden der Spieldateien, Start der
   // Engine und Vorbereiten der Insel teilen sich einen durchgehenden Balken – keine Zählung „1 von 4“, kein Neubeginn
   // bei 0. Anteile: Dateien 0–60 %, Start 60–66 %, Vorbereitung 66–100 % (Schritte des Spiels über __m2Step).
