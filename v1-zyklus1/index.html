@@ -13,8 +13,8 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
 /* ---------------- Ladebildschirm Mobbmobs 2 (L-1): Cover statt Platzhaltergrafik ---------------- */
 #loader { position: fixed; inset: 0; z-index: 10; overflow: hidden; font-family: "Nunito", system-ui, -apple-system, sans-serif; background: #0b0e26; transition: opacity .7s ease }
 #loader.done { opacity: 0; pointer-events: none }
-#cover { position: absolute; inset: -2%; background: #0b0e26 url("cover_hoch.jpg?v=ab18acfc95") 50% 62% / cover no-repeat; animation: drift 26s ease-in-out infinite alternate; transform-origin: 50% 70% }
-@media (min-aspect-ratio: 4/5) { #cover { background-image: url("cover_quer.jpg?v=ab18acfc95"); background-position: 50% 72% } }
+#cover { position: absolute; inset: -2%; background: #0b0e26 url("cover_hoch.jpg?v=e94992414c") 50% 62% / cover no-repeat; animation: drift 26s ease-in-out infinite alternate; transform-origin: 50% 70% }
+@media (min-aspect-ratio: 4/5) { #cover { background-image: url("cover_quer.jpg?v=e94992414c"); background-position: 50% 72% } }
 @keyframes drift { from { transform: scale(1.0) } to { transform: scale(1.045) translateY(-0.6%) } }
 #sky { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(8,8,24,.78) 0%, rgba(8,8,24,.35) 9%, rgba(8,8,24,0) 16%) }
 .mote { position: absolute; border-radius: 50%; background: radial-gradient(circle, #fffbe0 0%, rgba(255,240,170,.55) 35%, rgba(255,240,170,0) 70%); animation: float linear infinite; mix-blend-mode: screen }
@@ -37,7 +37,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
 </style>
 <canvas id="canvas" tabindex="0" data-t="web.webgl_fehlt">Dein Browser unterstützt kein WebGL 2.</canvas>
 <div id="loader" role="status" aria-live="polite">
-  <div id="cover" role="img" data-t-aria="web.cover_beschreibung" aria-label="Der Weltbaum mit dem Wurzeltor, davor Grollfels, Nibbit, Moosling und Flimm"></div>
+  <div id="cover" role="img" data-t-aria="web.cover_beschreibung" aria-label="Der schlafende Weltbaum in der Nacht, davor drei Mobbmobs in Kugelform"></div>
   <div id="sky"></div>
   <div id="top"><h1>Mobbmobs</h1><p id="sub" data-t="web.untertitel">Die Insel unter dem Weltbaum</p></div>
   <div id="bottom">
@@ -47,7 +47,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
   </div>
 </div>
 <script>
-(function () { var B = 'ab18acfc95'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+(function () { var B = 'e94992414c'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
   if (!j || !j.build || j.build === B) return;
   var u = new URL(location.href); if (u.searchParams.get('v') === j.build) return;
   u.searchParams.set('v', j.build); location.replace(u.toString());
@@ -127,7 +127,7 @@ if (typeof module !== 'undefined') module.exports = { m2TaktMaker: m2TaktMaker }
 // Sprache wie im Spiel (MobbSprache.gewuenschte_sprache): gespeicherte Wahl (vom Spiel gespiegelt), sonst
 // Gerätesprache, sonst Rückfall, sonst Deutsch. Das Startprotokoll bleibt deutsch (Diagnose).
 (function () {
-  const D = {"sprachen": {"de": {"rueckfall": []}, "en": {"rueckfall": []}}, "texte": {"de": {"web.webgl_fehlt": "Dein Browser unterstützt kein WebGL 2.", "web.untertitel": "Die Insel unter dem Weltbaum", "web.laedt": "Lädt …", "web.neu_laden": "Neu laden", "web.startprotokoll": "Startprotokoll", "web.speicher.titel": "Der Speicher deines Browsers antwortet gerade nicht.", "web.speicher.text": "Dein Spielstand ist nicht verloren. Tippe auf „Neu laden“. Hilft das nicht: Safari ganz schließen (im App-Umschalter nach oben wischen) und die Seite neu öffnen.", "web.start_lange.titel": "Der Start dauert ungewöhnlich lange.", "web.start_lange.text": "Dein Spielstand ist nicht verloren. Tippe auf „Neu laden“.", "web.start_fehlgeschlagen": "Start fehlgeschlagen", "web.nicht_unterstuetzt": "Nicht unterstützt: {liste}", "web.decompression": "DecompressionStream (iOS 16.4 oder neuer)", "web.laedt_insel": "Lädt die Insel … {prozent} %", "web.insel_erwacht": "Die Insel erwacht …", "web.cover_beschreibung": "Der Weltbaum mit dem Wurzeltor, davor Grollfels, Nibbit, Moosling und Flimm"}, "en": {"web.webgl_fehlt": "Your browser doesn't support WebGL 2.", "web.untertitel": "The island beneath the World Tree", "web.laedt": "Loading …", "web.neu_laden": "Reload", "web.startprotokoll": "Start log", "web.speicher.titel": "Your browser's storage isn't responding right now.", "web.speicher.text": "Your saved game isn't lost. Tap “Reload”. If that doesn't help, close Safari completely (swipe it up in the app switcher) and open the page again.", "web.start_lange.titel": "Starting is taking unusually long.", "web.start_lange.text": "Your saved game isn't lost. Tap “Reload”.", "web.start_fehlgeschlagen": "Start failed", "web.nicht_unterstuetzt": "Not supported: {liste}", "web.decompression": "DecompressionStream (iOS 16.4 or newer)", "web.laedt_insel": "Loading the island … {prozent} %", "web.insel_erwacht": "The island is waking up …", "web.cover_beschreibung": "The World Tree with the Root Gate, and in front of it Grollfels, Nibbit, Moosling and Flimm"}}};
+  const D = {"sprachen": {"de": {"rueckfall": []}, "en": {"rueckfall": []}}, "texte": {"de": {"web.webgl_fehlt": "Dein Browser unterstützt kein WebGL 2.", "web.untertitel": "Die Insel unter dem Weltbaum", "web.laedt": "Lädt …", "web.neu_laden": "Neu laden", "web.startprotokoll": "Startprotokoll", "web.speicher.titel": "Der Speicher deines Browsers antwortet gerade nicht.", "web.speicher.text": "Dein Spielstand ist nicht verloren. Tippe auf „Neu laden“. Hilft das nicht: Safari ganz schließen (im App-Umschalter nach oben wischen) und die Seite neu öffnen.", "web.start_lange.titel": "Der Start dauert ungewöhnlich lange.", "web.start_lange.text": "Dein Spielstand ist nicht verloren. Tippe auf „Neu laden“.", "web.start_fehlgeschlagen": "Start fehlgeschlagen", "web.nicht_unterstuetzt": "Nicht unterstützt: {liste}", "web.decompression": "DecompressionStream (iOS 16.4 oder neuer)", "web.laedt_insel": "Virell erwacht … {prozent} %", "web.insel_erwacht": "Die Insel erwacht …", "web.cover_beschreibung": "Der schlafende Weltbaum in der Nacht, davor drei Mobbmobs in Kugelform"}, "en": {"web.webgl_fehlt": "Your browser doesn't support WebGL 2.", "web.untertitel": "The island beneath the World Tree", "web.laedt": "Loading …", "web.neu_laden": "Reload", "web.startprotokoll": "Start log", "web.speicher.titel": "Your browser's storage isn't responding right now.", "web.speicher.text": "Your saved game isn't lost. Tap “Reload”. If that doesn't help, close Safari completely (swipe it up in the app switcher) and open the page again.", "web.start_lange.titel": "Starting is taking unusually long.", "web.start_lange.text": "Your saved game isn't lost. Tap “Reload”.", "web.start_fehlgeschlagen": "Start failed", "web.nicht_unterstuetzt": "Not supported: {liste}", "web.decompression": "DecompressionStream (iOS 16.4 or newer)", "web.laedt_insel": "Virell is waking up … {prozent} %", "web.insel_erwacht": "The island is waking up …", "web.cover_beschreibung": "The sleeping World Tree at night, with three Mobbmobs in ball form in front of it"}}};
   const da = Object.keys(D.texte);
   let wahl = 'auto';
   try { wahl = localStorage.getItem('mobbmobs_sprache') || 'auto'; } catch (e) {}
@@ -176,7 +176,7 @@ if (typeof module !== 'undefined') module.exports = { m2TaktMaker: m2TaktMaker }
         // ?v=<Build>: jede Veröffentlichung hat eigene Adressen, damit Safari nie alte (oder halb geladene)
         // Spieldateien aus dem Zwischenspeicher mit einer neuen Seite mischt.
         startLog('Lade ' + map[k][0]);
-        return realFetch(map[k][0] + '?v=ab18acfc95', { cache: 'no-cache' }).then(function (r) {
+        return realFetch(map[k][0] + '?v=e94992414c', { cache: 'no-cache' }).then(function (r) {
           if (!r.ok) throw new Error('Datei fehlt: ' + map[k][0] + ' (HTTP ' + r.status + ')');
           return new Response(r.body.pipeThrough(new DecompressionStream('gzip')), { status: 200, headers: { 'Content-Type': map[k][1] } });
         });
@@ -269,10 +269,10 @@ window.showStartProblem = function (title, text) {
   };
 })();
 </script>
-<script src="tilt_bridge.js?v=ab18acfc95"></script>
-<script src="index.js?v=ab18acfc95"></script>
+<script src="tilt_bridge.js?v=e94992414c"></script>
+<script src="index.js?v=e94992414c"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":135058656,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":135115408,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const engine = new Engine(GODOT_CONFIG);
 // AP-13 (E-13.2b/E-13.2c) – Rückfall für Grafik ohne die ausgelieferten Texturformate: Die Oberflächenbilder liegen
 // im Spielpaket als ASTC (Web-Testbuilds seit E-13.2c nur ASTC) oder ASTC und BPTC. Kann die WebGL-Grafik keines der
@@ -324,14 +324,32 @@ if (missing.length) {
       showStartProblem(mobbText('web.start_lange.titel'), mobbText('web.start_lange.text'));
     }
   }, 1000);
-  startLog('Build ab18acfc95');
+  startLog('Build e94992414c');
+  // Ein Ladebild, ein Gesamtfortschritt (Gesamtkorrekturauftrag 20.12.2026, Pkt. 15): Laden der Spieldateien, Start der
+  // Engine und Vorbereiten der Insel teilen sich einen durchgehenden Balken – keine Zählung „1 von 4“, kein Neubeginn
+  // bei 0. Anteile: Dateien 0–60 %, Start 60–66 %, Vorbereitung 66–100 % (Schritte des Spiels über __m2Step).
+  // Der Wert läuft nie zurück.
+  let m2Gesamt = 0;
+  window.__m2Fortschritt = function (anteil) {
+    const p = Math.max(m2Gesamt, Math.min(100, Math.round(anteil * 100)));
+    m2Gesamt = p;
+    fill.style.width = 'calc(' + Math.max(3, p) + '% - 4px)'; bar.setAttribute('aria-valuenow', p);
+    state.textContent = mobbText('web.laedt_insel', { prozent: p });
+    return p;
+  };
   engine.startGame({
     onProgress: function (cur, total) {
       if (total > 0) {
-        const p = Math.min(100, Math.round(cur / total * 100));
-        fill.style.width = 'calc(' + p + '% - 4px)'; bar.setAttribute('aria-valuenow', p);
-        state.textContent = p < 100 ? mobbText('web.laedt_insel', { prozent: p }) : mobbText('web.insel_erwacht');
-        if (p >= 100 && !loaded) { loaded = performance.now(); startLog('Spieldateien geladen'); }
+        const a = Math.min(1, cur / total);
+        window.__m2Fortschritt(a * 0.6);
+        if (a >= 1 && !loaded) {
+          loaded = performance.now(); startLog('Spieldateien geladen');
+          // Start der Engine: der Balken rückt langsam bis 66 % vor (kein Stillstand, kein Vorgreifen)
+          const kriechen = setInterval(function () {
+            if (started || m2Gesamt >= 66) { clearInterval(kriechen); return; }
+            window.__m2Fortschritt((m2Gesamt + 1) / 100);
+          }, 700);
+        }
       }
     },
   }).then(function () {
@@ -340,17 +358,16 @@ if (missing.length) {
     var m2T0 = performance.now();
     loader.classList.add('m2still');
     var m2Css = document.createElement('style');
-    m2Css.textContent = '.m2still #cover, .m2still .mote, .m2still #fill::after { animation: none !important } .m2still .mote { display: none }';
+    m2Css.textContent = '.m2still .mote, .m2still #fill::after { animation: none !important } .m2still .mote { display: none }';
     document.head.appendChild(m2Css);
-    fill.style.width = '4%';
-    state.textContent = 'Die Insel erwacht …';
+    window.__m2Fortschritt(0.66);
     window.__m2Step = function (i, n) {
-      fill.style.width = 'calc(' + Math.max(4, Math.round(i / n * 100)) + '% - 4px)';
-      state.textContent = 'Die Insel erwacht … ' + i + ' von ' + n;
+      window.__m2Fortschritt(0.66 + 0.34 * (i / Math.max(n, 1)) * 0.97);
       startLog('Vorbereiten ' + i + '/' + n + ' nach ' + Math.round(performance.now() - m2T0) + ' ms');
     };
     (function m2Wait() {
       if (window.__m2Ready === true || performance.now() - m2T0 > 60000) {
+        window.__m2Fortschritt(1.0);
         startLog('Spiel bereit nach ' + Math.round(performance.now() - m2T0) + ' ms');
         loader.classList.add('done'); setTimeout(function () { loader.remove(); }, 800);
       } else { setTimeout(m2Wait, 100); }
