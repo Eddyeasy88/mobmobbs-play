@@ -72,15 +72,15 @@
   "v1-zyklus1": {
    "ap": "V1-UI",
    "datum": "2026-12-20T21:30:00",
-   "build": "834cb54e07",
+   "build": "4265e012ee",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "e949525"
+    "commit": "f4cbf4f"
    },
    "schutz": "",
    "titel": "V1 Zyklus 1 – gemeinsamer Korrekturstand zum Gesamtkorrekturauftrag vom 20.12.2026 (28 Punkte): Flimm führt als Figur mit kompakter Sprechblase, Geschichte läuft selbsttätig und antippbar, Starterwahl im Bild, Einstellungen statt Menü, Startladebild ohne Vorwegnahme; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest); Zwischenstand, keine Abnahme",
-   "pruefung": "Abschlussstufe der Prüfkette auf genau diesem Stand (e949525): 7 von 14 Prüfläufen bestanden (Spielbilder Hochformat und Safari-Format, Zyklusabschluss, Vorbereitungsablauf, Erstbild, Statik-Inventur, Linienvergleich); Ablauf- und Zyklusprüfung ohne Fehler, weichen aber von den hinterlegten Erwartungsdateien ab (nicht aktualisiert); nicht bestanden: Eingabeprüfung (7, Kammer und Emblem-Moment), Spielbilder Breitformat (Berührflächen), Labyrinth-Playtest, Literal-Wächter, CI-Abschluss (Wächter, Referenz- und Exportprüfung). Einheitentests 1026/1026, check_project bestanden, Browserstart beider Einstiege bestanden. Zwischenstand, keine Abnahme; Gerätetest steht aus."
+   "pruefung": "Neues Startcover (nur Startseite geändert, Browserstart beider Einstiege und check_project bestanden). Abschlussstufe der Prüfkette auf dem Spielstand e949525: 7 von 14 Prüfläufen bestanden (Spielbilder Hochformat und Safari-Format, Zyklusabschluss, Vorbereitungsablauf, Erstbild, Statik-Inventur, Linienvergleich); Ablauf- und Zyklusprüfung ohne Fehler, weichen aber von den hinterlegten Erwartungsdateien ab (nicht aktualisiert); nicht bestanden: Eingabeprüfung (7, Kammer und Emblem-Moment), Spielbilder Breitformat (Berührflächen), Labyrinth-Playtest, Literal-Wächter, CI-Abschluss (Wächter, Referenz- und Exportprüfung). Einheitentests 1026/1026, check_project bestanden, Browserstart beider Einstiege bestanden. Zwischenstand, keine Abnahme; Gerätetest steht aus."
   }
  },
  "archiviert": [
