@@ -71,16 +71,16 @@
   },
   "v1-zyklus1": {
    "ap": "V1-UI",
-   "datum": "2026-12-20T07:40:00",
-   "build": "c1f0b74b7f",
+   "datum": "2026-12-20T11:00:00",
+   "build": "ab18acfc95",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "03e0f00"
+    "commit": "7553fd9"
    },
    "schutz": "",
    "titel": "V1 Zyklus 1 – gemeinsamer spielbarer Entwicklungsstand: Geschichte und Spielerführung nach dem Drehbuch „Das Erwachen von Virell“, geführte Rundgänge, Sternbild-Skin des Sternengürtels; zwei Einstiege in einem Build: reguläres neues Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest); Zwischenstand, keine Abnahme",
-   "pruefung": "Einheitentests 1009/1009 und check_project bestanden (Stand 2fae6fd, danach nur D2Rundgang-Prüfwerkzeugabfrage geändert, Einheitentests 1009/1009 auf 6af9b64); Sprachprüfung Freigabestufe bestanden (de, en); Ablaufprüfung 182 ✔ / 16 ✘ (alle 16 Altbefunde); Bau aus sauberem Arbeitsbaum 6af9b64 ohne Testinhalte; Browserstart beider Einstiege bestanden (je 120 s), Praxistest-Spielstand v1_zyklus1_praxistest.json im Browser-Speicher nachgewiesen; Abschlussstufe der Prüfkette NICHT gelaufen; unabhängige Zweitprüfung (zwei Standbilder): Zwischenstand mit Mängelliste; Nachbesserung Mangel 01 (Build c1f0b74b7f aus 03e0f00): Praxistest-Spielstand berichtigt (Einrichtung Sternengürtel), neuer Spielstandspfad v1_zyklus1_praxistest_b.json; Einheitentests 1010/1010, Statik-Inventur bestanden (betritt den Sternengürtel), Browserstart Praxistest bestanden, Spielstand im Browser enthält die Einrichtung"
+   "pruefung": "Einheitentests 1009/1009 und check_project bestanden (Stand 2fae6fd, danach nur D2Rundgang-Prüfwerkzeugabfrage geändert, Einheitentests 1009/1009 auf 6af9b64); Sprachprüfung Freigabestufe bestanden (de, en); Ablaufprüfung 182 ✔ / 16 ✘ (alle 16 Altbefunde); Bau aus sauberem Arbeitsbaum 6af9b64 ohne Testinhalte; Browserstart beider Einstiege bestanden (je 120 s), Praxistest-Spielstand v1_zyklus1_praxistest.json im Browser-Speicher nachgewiesen; Abschlussstufe der Prüfkette NICHT gelaufen; unabhängige Zweitprüfung (zwei Standbilder): Zwischenstand mit Mängelliste; Nachbesserung Mangel 01 (Build c1f0b74b7f aus 03e0f00): Praxistest-Spielstand berichtigt (Einrichtung Sternengürtel), neuer Spielstandspfad v1_zyklus1_praxistest_b.json; Einheitentests 1010/1010, Statik-Inventur bestanden (betritt den Sternengürtel), Browserstart Praxistest bestanden, Spielstand im Browser enthält die Einrichtung; Korrekturauftrag 20.12. (Build ab18acfc95 aus 7553fd9): Einheitentests 1010/1010, check_project und Sprachfreigabe bestanden, Ablaufprüfung 182 ✔ / 16 ✘ (Altbefunde), Antipp-Prüfung an allen sechs Stationen bestanden, Browserstart beider Einstiege bestanden; Abschlussstufe der Prüfkette auf c10369d NICHT BESTANDEN (3 von 14), Spielbilder-Stillstand danach behoben, neuer LVNF-Befund offen; Zweitprüfung: Zwischenstand mit Mängelliste"
   }
  },
  "archiviert": [
