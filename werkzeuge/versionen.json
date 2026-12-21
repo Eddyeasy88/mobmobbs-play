@@ -71,16 +71,16 @@
   },
   "v1-zyklus1": {
    "ap": "V1-UI",
-   "datum": "2026-12-21T05:40:00",
-   "build": "46f3c9dffc",
+   "datum": "2026-12-21T12:40:00",
+   "build": "546129515b",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "e2f443c"
+    "commit": "8331201"
    },
    "schutz": "",
-   "titel": "V1 Zyklus 1 – konsolidierter gemeinsamer Basisstand (Konsolidierung des Spielstands und der Prüfarchitektur, Auftrag 20.12.2026 22:42; Freigabe zur Veröffentlichung 21.12.2026 05:23): akzeptierte Gestaltung unverändert, behobene Fehler laut design/konsolidierung_2012.md; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest); verbindliche Grundlage nach dem abschließenden Gerätetest des Auftraggebers",
-   "pruefung": "Abschlussstufe der Prüfkette auf dem Quellstand e2f443c in einem Lauf vollständig bestanden (15 von 15: CI-Abschluss mit Einheitentests, Wächtern, Referenz- und Exportprüfung; Literal-Wächter; Ablauf-, Zyklus-, Zyklusabschluss-, Eingabeprüfung; Labyrinth-Playtest; Levelprüfung der zwölf Level; Spielbilder in drei Seitenverhältnissen; Linienvergleich; Vorbereitungsablauf; Erstbild-Wächter; Statik-Inventur). Bau aus sauberem Arbeitsbaum e2f443c; Browserstart beider Einstiege bestanden (120 s, ohne Engine- oder Skriptfehler). Meilenstein-CI auf GitHub und Gerätetest stehen aus."
+   "titel": "V1 Zyklus 1 – konsolidierter gemeinsamer Basisstand (Freigabe 21.12.2026 11:13): wie Build 46f3c9dffc, dazu die an die tatsächliche Mechanik angeglichene Hüterkampf-Erklärung (Flimm zeigt auf die Aufgabenanzeige); akzeptierte Gestaltung unverändert; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest); nach erfolgreichem Gerätetest des Auftraggebers verbindlicher V1-Basisstand",
+   "pruefung": "Abschlussstufe der Prüfkette in einem gemeinsamen Lauf vollständig bestanden (15 von 15) auf Mobmobbs ab5fee2 – gegenüber dem Quellstand 8331201 des Builds nur Dokumente geändert (Drehbuch, Berichte). Meilenstein-CI auf GitHub bestanden (dae3a88: Referenzprüfung schnell, Exportprüfung aller Profile). Bau aus sauberem Arbeitsbaum 8331201; Browserstart beider Einstiege bestanden (120 s, ohne Engine- oder Skriptfehler). Gerätetest steht aus."
   }
  },
  "archiviert": [
@@ -668,6 +668,25 @@
    "archiv_ordner": "v1-zyklus1-d0cd857e72",
    "ersetzt_durch": "v1-zyklus1 (Build 46f3c9dffc)",
    "grund": "Inhalt ersetzt, Freigabe 21.12.2026 05:23; Vorgänger des konsolidierten Basisstands. Wiederherstellen: git checkout origin/archiv -- v1-zyklus1-d0cd857e72 (Ordner nach v1-zyklus1 kopieren) oder Neubau aus Mobmobbs a14b011"
+  },
+  {
+   "ap": "V1-UI",
+   "datum": "2026-12-21T05:40:00",
+   "build": "46f3c9dffc",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "e2f443c"
+   },
+   "schutz": "",
+   "titel": "V1 Zyklus 1 – konsolidierter gemeinsamer Basisstand (Konsolidierung des Spielstands und der Prüfarchitektur, Auftrag 20.12.2026 22:42; Freigabe zur Veröffentlichung 21.12.2026 05:23): akzeptierte Gestaltung unverändert, behobene Fehler laut design/konsolidierung_2012.md; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest); verbindliche Grundlage nach dem abschließenden Gerätetest des Auftraggebers",
+   "pruefung": "Abschlussstufe der Prüfkette auf dem Quellstand e2f443c in einem Lauf vollständig bestanden (15 von 15: CI-Abschluss mit Einheitentests, Wächtern, Referenz- und Exportprüfung; Literal-Wächter; Ablauf-, Zyklus-, Zyklusabschluss-, Eingabeprüfung; Labyrinth-Playtest; Levelprüfung der zwölf Level; Spielbilder in drei Seitenverhältnissen; Linienvergleich; Vorbereitungsablauf; Erstbild-Wächter; Statik-Inventur). Bau aus sauberem Arbeitsbaum e2f443c; Browserstart beider Einstiege bestanden (120 s, ohne Engine- oder Skriptfehler). Meilenstein-CI auf GitHub und Gerätetest stehen aus.",
+   "ordner": "v1-zyklus1",
+   "archiviert": "2026-12-21",
+   "archiv_commit": "04b139790f09e0228adc0f2b51c5c61955904a62",
+   "archiv_ordner": "v1-zyklus1-46f3c9dffc",
+   "ersetzt_durch": "v1-zyklus1 (Build 546129515b)",
+   "grund": "Inhalt ersetzt, Freigabe 21.12.2026 11:13 (Build mit angeglichener Hüterkampf-Erklärung). Wiederherstellen: git checkout origin/archiv -- v1-zyklus1-46f3c9dffc (Ordner nach v1-zyklus1 kopieren) oder Neubau aus Mobmobbs e2f443c"
   }
  ]
 }
