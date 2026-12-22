@@ -112,8 +112,8 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ### Praxistest – AP22 Ausweichlauf, Stufe 1 (22.12.2026)
 
-Ordner `ausweichlauf-ap22/` (Build `ac08ab9747`, Branch `entwicklung/ausweichmodus-stufe1` `659c5d1`): spielbarer Kern, Stamm-Abschnitt
-als Endloslauf, Rollassel, Taumelfalter, Hornbrummer, Neigen oder Daumen. Zwischenstand, nicht im Hauptspiel eingebunden, kein Zugriff
+Ordner `ausweichlauf-ap22/` (Build `dc7474b395`, Branch `entwicklung/ausweichmodus-stufe1` `1cf52d0`): spielbarer Kern, Stamm-Abschnitt
+als Endloslauf (Probe 2: nur Gegner, kleinere Kugeln), Rollassel, Taumelfalter, Hornbrummer, Neigen oder Daumen. Zwischenstand, nicht im Hauptspiel eingebunden, kein Zugriff
 auf Spielstände. Mit Rückfallpaket für die Oberflächenbilder (3 MB).
 Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichlauf-ap22/
 

@@ -84,16 +84,16 @@
   },
   "ausweichlauf-ap22": {
    "ap": "AP22",
-   "datum": "2026-12-22T20:10:00",
-   "build": "ac08ab9747",
+   "datum": "2026-12-22T21:45:00",
+   "build": "dc7474b395",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ausweichmodus-stufe1",
-    "commit": "659c5d1"
+    "commit": "1cf52d0"
    },
    "schutz": "",
-   "titel": "AP22 Ausweichlauf, Stufe 1 – spielbarer Kern für den iPhone-Praxistest (Freigabe zur Veröffentlichung 22.12.2026 18:59): Stamm-Abschnitt als Endloslauf, drei Gegnerarten, Neigen und Daumen; Zwischenstand, nicht im Hauptspiel eingebunden, ohne Klang, kein Zugriff auf Spielstände",
-   "pruefung": "Projekttests 1033/1033; Fairnessprüfung 3912 Musterübergänge und 6 Läufe zu 5000 m schaffbar; ersetzt Build 8d70b95379 (startete auf dem iPhone nicht: Rückfallpaket fehlte), Spielinhalt unverändert, jetzt mit Rückfallpaket (107 Bilder dieses Modus); dieser Build im Browser gestartet, Rückfallpaket durch die Seite und durch das Spiel selbst geladen; Start, Lauf, Pause, Ergebnis und Neustart mit Vergleichsbuild bei abgeschaltetem ASTC/BPTC bestanden; Gerätetest steht aus."
+   "titel": "AP22 Ausweichlauf, Stufe 1, Probe 2 – nur Gegner ohne Hindernisse, Mobbmob und Gegner im Maßstab 0,78 (Freigabe 22.12.2026 20:59); Zwischenstand, nicht im Hauptspiel eingebunden, ohne Klang, kein Zugriff auf Spielstände",
+   "pruefung": "Projekttests 1034/1034, check_project bestanden; Fairnessprüfung 5028 Musterübergänge und 4 Läufe zu 5000 m schaffbar; automatischer Spieler 3 × 200 s ohne Vorratsmangel; ersetzt Build ac08ab9747; Browserstart dieses Builds mit nachgeladenem Rückfallpaket bestanden, Start, Lauf, Ergebnis und Rückkehr mit Vergleichsbuild bei abgeschaltetem ASTC/BPTC bestanden; Gerätetest steht aus."
   }
  },
  "archiviert": [
