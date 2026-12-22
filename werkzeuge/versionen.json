@@ -81,6 +81,19 @@
    "schutz": "",
    "titel": "V1 Zyklus 1 – Stand nach dem Gerätetest vom 21.12.2026 (Freigabe zur Veröffentlichung 22.12.2026 07:12): kristalline Knöpfe nach bestätigter Vorlage, Kristallblock hinter dem Menüknopf entfernt, Textbox bei der Antwortauswahl vollständig sichtbar, Emblem „Erster Fund“ als Auslöser für die Lebensquelle, Rucksack und Nest von Anfang an; Zwischenstand ohne unabhängige Zweitprüfung; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest)",
    "pruefung": "Abschlussstufe der Prüfkette auf dem Quellstand bc0b016: gemeinsamer Lauf 13 von 15 bestanden; input (Stillstand) und ci_abschluss (Web-Start ohne Startmeldung) nicht bestanden, beide einzeln ohne Parallellast wiederholt und bestanden (Zeitverhalten der Prüfmaschine, Prüfungen unverändert). Einheitentests 1027 bestanden. Bau aus sauberem Arbeitsbaum bc0b016; Browserstart beider Einstiege bestanden (120 s, ohne Engine- oder Skriptfehler). GitHub-CI für diesen Stand nicht gelaufen; Gerätetest steht aus."
+  },
+  "ausweichlauf-ap22": {
+   "ap": "AP22",
+   "datum": "2026-12-22T19:05:00",
+   "build": "8d70b95379",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ausweichmodus-stufe1",
+    "commit": "af1b39e"
+   },
+   "schutz": "",
+   "titel": "AP22 Ausweichlauf, Stufe 1 – spielbarer Kern für den iPhone-Praxistest (Freigabe zur Veröffentlichung 22.12.2026 18:59): Stamm-Abschnitt als Endloslauf, drei Gegnerarten, Neigen und Daumen; Zwischenstand, nicht im Hauptspiel eingebunden, ohne Klang, kein Zugriff auf Spielstände",
+   "pruefung": "Projektprüfung 1033/1033 (check_project bestanden); Fairnessprüfung 3912 Musterübergänge und 6 Läufe zu 5000 m schaffbar; automatischer Spieler 6 Läufe zu 7 Minuten ohne Treffer; Bau aus sauberem Arbeitsbaum af1b39e (Profil ausweichlauf_test, M2_RUECKFALL=0); Browserstart mit der größeren Fassung derselben Spieldaten (Build 1798a572d6, mit Rückfallpaket) bestanden; diese Fassung ohne Rückfallpaket startet nur auf Geräten mit ASTC und wurde am Rechner nicht gestartet; Gerätetest steht aus."
   }
  },
  "archiviert": [

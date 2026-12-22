@@ -110,6 +110,13 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
+### Praxistest – AP22 Ausweichlauf, Stufe 1 (22.12.2026)
+
+Ordner `ausweichlauf-ap22/` (Build `8d70b95379`, Branch `entwicklung/ausweichmodus-stufe1` `af1b39e`): spielbarer Kern, Stamm-Abschnitt
+als Endloslauf, Rollassel, Taumelfalter, Hornbrummer, Neigen oder Daumen. Zwischenstand, nicht im Hauptspiel eingebunden, kein Zugriff
+auf Spielstände. Nur für Geräte mit ASTC-Texturen (iPhone).
+Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichlauf-ap22/
+
 ### Aktueller Entwicklungsstand – F4.2 Abschließender iPhone-Praxistest der optimierten Mooslichtung (13.12.2026)
 
 `f4-mooslichtung-f4-1/` (Build `6a63dcc408`, `entwicklung/ap21-basis` `ab38167`, Freigabe 13.12.2026 12:28): Mooslichtung im Stand F4.1 (Architekturkorrektur und datengetriebene Optimierung), sonst gleiche Testbedingungen wie `f4-mooslichtung-fassung4/`: Hauptspiel ohne Klang, jede Partie im Kugelduell in der Testarena (`M2_TESTINHALTE=1 M2_DUELL_ARENA=pruefarena_912`), reguläre Duellkamera, Steuerung, Kugelphysik, Kollision, Fähigkeiten, Gegner, Mobbmob-Kugeln. Eigener Testspielstand `user://mobbmobs2/f4_mooslichtung_f4_1.json` (Start aus `data/testdaten/f2a_praxistest_v4.json`). Einstellungen → Praxistest: „F4.2“ vorgewählt (Dauertest ≥ 30 min: F4-Schritte, Serie von 10 Duellen, Laststufen, 10 Wechsel Insel ↔ Duell, F4-Schritte am Ende); „F4“ wie bei Fassung 4 ebenfalls wählbar; „Selbst beurteilen“ (Mooslichtung, Mooslichtung – Dauertest). **Abgenommen am 13.12.2026, 13:32** und ins Hauptspiel übernommen (`referenz/mooslichtung-f4-1` `36b430a`); F4 abgeschlossen (13.12.2026 14:29), nicht mehr geschützt. Fassungen 3 und 4 sind seitdem nicht mehr geschützt (Quellstände in den Zweigen `referenz/mooslichtung-f4` und `test/f4-mooslichtung-fassung3`). Anleitung: `design/f4_2_mooslichtung_praxistest.md` im privaten Repository.
