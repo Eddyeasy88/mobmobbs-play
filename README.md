@@ -114,7 +114,7 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 Ordner `ausweichlauf-ap22/` (Build `ac08ab9747`, Branch `entwicklung/ausweichmodus-stufe1` `659c5d1`): spielbarer Kern, Stamm-Abschnitt
 als Endloslauf, Rollassel, Taumelfalter, Hornbrummer, Neigen oder Daumen. Zwischenstand, nicht im Hauptspiel eingebunden, kein Zugriff
-auf Spielstände. Nur für Geräte mit ASTC-Texturen (iPhone).
+auf Spielstände. Mit Rückfallpaket für die Oberflächenbilder (3 MB).
 Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichlauf-ap22/
 
 ### Aktueller Entwicklungsstand – F4.2 Abschließender iPhone-Praxistest der optimierten Mooslichtung (13.12.2026)
