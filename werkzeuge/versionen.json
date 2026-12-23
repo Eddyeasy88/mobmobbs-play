@@ -71,16 +71,16 @@
   },
   "zuhause": {
    "ap": "Zuhause",
-   "datum": "2026-12-23T16:05:00",
-   "build": "61faaa85f7",
+   "datum": "2026-12-23T20:00:00",
+   "build": "b9b442132c",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/zuhause",
-    "commit": "45be2846"
+    "commit": "52b4a8c9"
    },
    "schutz": "",
-   "titel": "Mobbmob-Zuhause – Testversion zur Endabnahme (Auftrag 23.12.2026 11:17): Kollektionen in Auswahl und Einrichtungssammlung mit 3D-Modellen, sprechende Bewohner, frei lassbare Plätze, Antippen überall; nicht im Hauptspielstand; zwei Einstiege in einem Build: reguläres neues Spiel (zuhause/) und Praxistest „alles freigeschaltet“ (zuhause/?stand=praxistest)",
-   "pruefung": "Stand 45be2846: volle Abschlussstufe (15 von 15 Prüfungen) auf diesem Commit bestanden, 1067 Tests; unabhängige Zweitprüfung mit drei Nachprüfungen. Bau aus sauberem Arbeitsbaum; Browserstart Praxistest bestanden. Ersetzt Build 7edb7595bb (Mobmobbs 5fdaf2f; in der Historie von main). Gerätetest steht aus."
+   "titel": "Mobbmob-Zuhause – Zwischenstand zum Selbsttest (Auftrag 23.12.2026 17:08, Freigabe zur Veröffentlichung 19:39): Teppiche für beide Böden, austauschbare Weltbaumlampen mit eigenem Raumlicht, Sprechblasen über den ausgerüsteten Siegesspruch; nicht im Hauptspielstand; zwei Einstiege in einem Build: neues Spiel (zuhause/) und Praxistest „alles freigeschaltet“ (zuhause/?stand=praxistest)",
+   "pruefung": "Stand 52b4a8c9: Einheitentests 1075 bestanden (Stand f9ae5058, danach nur Vorschaubilder verkleinert), Wächter und Sprachprüfung ohne Befund, Browserstart Praxistest bestanden. Unabhängige Zweitprüfung ausgeführt, Befunde bearbeitet, Nachprüfung und volle Abschlussstufe stehen aus. Ersetzt Build 61faaa85f7 (Mobmobbs 45be2846; in der Historie von main). Gerätetest steht aus."
   }
  },
  "archiviert": [
