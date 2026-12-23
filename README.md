@@ -112,6 +112,13 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
+### Mobbmob-Zuhause (23.12.2026)
+
+Ordner `zuhause/` (Build `60509c15be`, Branch `entwicklung/zuhause` `6e09eba`): vollständige Testversion zum Praxistest, nicht im
+Hauptspielstand. Eigene Spielstände `user://mobbmobs2/zuhause_test.json` und `user://mobbmobs2/zuhause_praxistest.json`.
+Bericht: `design/zuhause_abschlussbericht.md` im Entwicklungs-Repository.
+Link: https://eddyeasy88.github.io/mobmobbs-play/zuhause/?stand=praxistest
+
 ### Praxistest – AP22 Ausweichlauf, Stufe 1 (22.12.2026)
 
 Ordner `ausweichlauf-ap22/` (Build `5c5d4e3266`, Branch `entwicklung/ausweichmodus` `02bb4cb2`): vollständiger Modus zur Endabnahme – sechs Gegner, drei

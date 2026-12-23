@@ -68,6 +68,19 @@
    "schutz": "",
    "titel": "AP22 Ausweichlauf – vollständiger Modus zur Endabnahme (Freigabe der Veröffentlichung 22.12.2026 23:28): sechs Gegner, drei Umgebungen, Fähigkeiten, Münzen und Rekorde, Streckenauswahl, Gegnerbuch; eigener Testspielstand, nicht im Hauptspiel, ohne Klang",
    "pruefung": "Projekttests 1045/1045, check_project bestanden; Fairnessprüfung 8060 Musterübergänge und Läufe zu 6000–8000 m schaffbar; Rundlauf Auswahl–Lauf mit Neustarts bestanden; unabhängige Zweitprüfung von Bild und Code, Befunde behoben; Vergleichsbuild bei abgeschaltetem ASTC/BPTC im Browser durchgespielt; ersetzt Build 6315cbc79f; Gerätetest steht aus."
+  },
+  "zuhause": {
+   "ap": "Zuhause",
+   "datum": "2026-12-23T06:45:00",
+   "build": "60509c15be",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/zuhause",
+    "commit": "6e09eba"
+   },
+   "schutz": "",
+   "titel": "Mobbmob-Zuhause – vollständige Testversion zum Praxistest (Freigabe 22.12.2026 23:34): Baumhaus mit Bewohnern, 25 Einrichtungsgegenständen, Einrichten, Sternengürtel-Sammlung und Einführung; nicht im Hauptspielstand; zwei Einstiege in einem Build: reguläres neues Spiel (zuhause/) und Praxistest „alles freigeschaltet“ (zuhause/?stand=praxistest)",
+   "pruefung": "Projektprüfung und 1051 Tests bestanden; Zuhause: Funktions-, Entstehungs- und Dauerprüfung bestanden; Prüfkette: CI-Abschlussstufe, Literale, Ablauf, Zyklus, Zyklusabschluss, Vorbereitung, Erstbild, Linienvergleich, Statik, Levelprüfung, Spielbilder breit auf f883791 bestanden, Playtest und Spielbilder in zwei Formaten auf 1adae78; Eingabeprüfung bei Veröffentlichung noch in Arbeit (bis dahin ohne Fehler). Bau aus sauberem Arbeitsbaum 6e09eba (gegenüber f883791 nur Exportausschluss nicht geladener Modelle); Browserstart beider Einstiege bestanden. Gerätetest steht aus."
   }
  },
  "archiviert": [
