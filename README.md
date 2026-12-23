@@ -114,9 +114,9 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ### Praxistest – AP22 Ausweichlauf, Stufe 1 (22.12.2026)
 
-Ordner `ausweichlauf-ap22/` (Build `6315cbc79f`, Branch `entwicklung/ausweichmodus-stufe1` `5d77b9b`): spielbarer Kern, Stamm-Abschnitt
-als Endloslauf (Probe 4: nur Gegner, kleinere Kugeln, direktere Kugel), Rollassel, Taumelfalter, Hornbrummer, Neigen oder Daumen. Zwischenstand, nicht im Hauptspiel eingebunden, kein Zugriff
-auf Spielstände. Mit Rückfallpaket für die Oberflächenbilder (3 MB).
+Ordner `ausweichlauf-ap22/` (Build `5c5d4e3266`, Branch `entwicklung/ausweichmodus` `02bb4cb2`): vollständiger Modus zur Endabnahme – sechs Gegner, drei
+Umgebungen, Fähigkeiten, Münzen, Rekorde, Streckenauswahl und Gegnerbuch. Eigener Testspielstand
+`user://mobbmobs2/test_ausweichlauf.json`. Bericht: `design/ausweichmodus_abschluss.md` im Entwicklungs-Repository.
 Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichlauf-ap22/
 
 ### Aktueller Entwicklungsstand – F4.2 Abschließender iPhone-Praxistest der optimierten Mooslichtung (13.12.2026)

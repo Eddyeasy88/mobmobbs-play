@@ -58,16 +58,16 @@
   },
   "ausweichlauf-ap22": {
    "ap": "AP22",
-   "datum": "2026-12-22T22:48:00",
-   "build": "6315cbc79f",
+   "datum": "2026-12-23T02:45:00",
+   "build": "5c5d4e3266",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ausweichmodus-stufe1",
-    "commit": "5d77b9b"
+    "zweig": "entwicklung/ausweichmodus",
+    "commit": "02bb4cb2"
    },
    "schutz": "",
-   "titel": "AP22 Ausweichlauf, Stufe 1, Probe 4 – direktere Kugel, kürzeres Nachrollen, schnellere Neigung (Freigabe 22.12.2026 22:35, zugleich Dauerfreigabe für reine Feinabstimmungen an Kugel und Schwierigkeit in diesem Ordner); Zwischenstand, nicht im Hauptspiel eingebunden, ohne Klang, kein Zugriff auf Spielstände",
-   "pruefung": "Projekttests 1035/1035, check_project bestanden; Fairnessprüfung 5028 Musterübergänge und 3 Läufe zu 5000 m schaffbar; automatischer Spieler 120 s ohne Treffer; ersetzt Build f4690cc73f; Browserstart dieses Builds mit nachgeladenem Rückfallpaket bestanden, Start, Lauf, Ergebnis und Neustart mit Vergleichsbuild bei abgeschaltetem ASTC/BPTC bestanden; Gerätetest steht aus."
+   "titel": "AP22 Ausweichlauf – vollständiger Modus zur Endabnahme (Freigabe der Veröffentlichung 22.12.2026 23:28): sechs Gegner, drei Umgebungen, Fähigkeiten, Münzen und Rekorde, Streckenauswahl, Gegnerbuch; eigener Testspielstand, nicht im Hauptspiel, ohne Klang",
+   "pruefung": "Projekttests 1045/1045, check_project bestanden; Fairnessprüfung 8060 Musterübergänge und Läufe zu 6000–8000 m schaffbar; Rundlauf Auswahl–Lauf mit Neustarts bestanden; unabhängige Zweitprüfung von Bild und Code, Befunde behoben; Vergleichsbuild bei abgeschaltetem ASTC/BPTC im Browser durchgespielt; ersetzt Build 6315cbc79f; Gerätetest steht aus."
   }
  },
  "archiviert": [
