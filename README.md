@@ -119,11 +119,11 @@ Hauptspielstand. Eigene Spielstände `user://mobbmobs2/zuhause_test.json` und `u
 Bericht: `design/zuhause_abschlussbericht.md` im Entwicklungs-Repository.
 Link: https://eddyeasy88.github.io/mobmobbs-play/zuhause/?stand=praxistest
 
-### Praxistest – AP22 Ausweichlauf, Stufe 1 (22.12.2026)
+### Praxistest – AP22 Ausweichlauf (23.12.2026)
 
-Ordner `ausweichlauf-ap22/` (Build `5c5d4e3266`, Branch `entwicklung/ausweichmodus` `02bb4cb2`): vollständiger Modus zur Endabnahme – sechs Gegner, drei
-Umgebungen, Fähigkeiten, Münzen, Rekorde, Streckenauswahl und Gegnerbuch. Eigener Testspielstand
-`user://mobbmobs2/test_ausweichlauf.json`. Bericht: `design/ausweichmodus_abschluss.md` im Entwicklungs-Repository.
+Ordner `ausweichlauf-ap22/` (Build `880292c7bc`, Branch `entwicklung/ausweichmodus` `8cff409f`): Praxistestkorrekturen zur Endabnahme – neue Steuerung,
+Gegner und Umgebungen früher, drei Erkenntnisstufen, Gegnerbuch im Knoten der Erkenntnis. Eigener Testspielstand
+`user://mobbmobs2/test_ausweichlauf.json`. Bericht: `design/ausweichmodus_praxiskorrektur.md` im Entwicklungs-Repository.
 Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichlauf-ap22/
 
 ### Aktueller Entwicklungsstand – F4.2 Abschließender iPhone-Praxistest der optimierten Mooslichtung (13.12.2026)
