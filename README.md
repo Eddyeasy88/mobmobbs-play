@@ -114,7 +114,7 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ### Mobbmob-Zuhause (23.12.2026)
 
-Ordner `zuhause/` (Build `60509c15be`, Branch `entwicklung/zuhause` `6e09eba`): vollständige Testversion zum Praxistest, nicht im
+Ordner `zuhause/` (Build `7edb7595bb`, Branch `entwicklung/zuhause` `5fdaf2f`): vollständige Testversion zum Praxistest, nicht im
 Hauptspielstand. Eigene Spielstände `user://mobbmobs2/zuhause_test.json` und `user://mobbmobs2/zuhause_praxistest.json`.
 Bericht: `design/zuhause_abschlussbericht.md` im Entwicklungs-Repository.
 Link: https://eddyeasy88.github.io/mobmobbs-play/zuhause/?stand=praxistest

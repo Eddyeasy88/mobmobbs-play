@@ -19,7 +19,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
    Lage und Deckkraft (kein Filter, kein Neuzeichnen großer Flächen). */
 #loader { background: linear-gradient(180deg, #050618 0%, #0d0b33 22%, #261866 50%, #1a336e 72%, #0b1c3d 88%, #050919 100%) }
 #buehne { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh }
-#himmel { position: absolute; left: -22.22%; top: 0; width: 144.44%; height: 100%; background: url("virell_himmel.jpg?v=60509c15be") 50% 0 / 100% 100% no-repeat }
+#himmel { position: absolute; left: -22.22%; top: 0; width: 144.44%; height: 100%; background: url("virell_himmel.jpg?v=7edb7595bb") 50% 0 / 100% 100% no-repeat }
 #hof { position: absolute; left: 50%; top: 27.35%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, rgba(170,200,255,.42) 0%, rgba(120,140,255,.20) 28%, rgba(120,140,255,0) 62%); opacity: calc(.45 + .55 * var(--p, 0)); animation: hof 7s ease-in-out infinite alternate }
 @keyframes hof { from { transform: translate(-50%, -50%) scale(.94) } to { transform: translate(-50%, -50%) scale(1.06) } }
@@ -28,7 +28,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
 #insel, #wach { position: absolute; left: 0; top: 13.72%; width: 100%; display: block }
 #wach { -webkit-mask-image: linear-gradient(0deg, #000 calc(var(--rv, 56%) - 5%), transparent calc(var(--rv, 56%) + 5%)); mask-image: linear-gradient(0deg, #000 calc(var(--rv, 56%) - 5%), transparent calc(var(--rv, 56%) + 5%)); animation: puls 3.6s ease-in-out infinite alternate }
 @keyframes puls { from { opacity: .72 } to { opacity: 1 } }
-.nebel { position: absolute; left: 0; width: 100%; background: url("virell_nebel.webp?v=60509c15be") 0 0 / auto 100% repeat-x; pointer-events: none; animation: ziehen linear infinite }
+.nebel { position: absolute; left: 0; width: 100%; background: url("virell_nebel.webp?v=7edb7595bb") 0 0 / auto 100% repeat-x; pointer-events: none; animation: ziehen linear infinite }
 @keyframes ziehen { from { background-position-x: 0 } to { background-position-x: var(--weg, -1200px) } }
 .nebel.n1 { top: 58%; height: 24vh; opacity: .34; animation-duration: 95s }
 .nebel.n2 { bottom: 9vh; height: 36vh; opacity: .62; animation-duration: 62s; --weg: 1500px }
@@ -135,14 +135,14 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
     <div id="sterne"></div>
     <div id="hof"></div>
     <div id="schweben">
-      <img id="insel" src="virell_insel.webp?v=60509c15be" alt="">
-      <img id="wach" src="virell_wach.webp?v=60509c15be" alt="">
+      <img id="insel" src="virell_insel.webp?v=7edb7595bb" alt="">
+      <img id="wach" src="virell_wach.webp?v=7edb7595bb" alt="">
       <div id="rand" aria-hidden="true">
-        <div class="kugel kn"><img class="schau" src="virell_nibbit_schau.webp?v=60509c15be" alt=""><img class="schreck" src="virell_nibbit_schreck.webp?v=60509c15be" alt=""></div>
+        <div class="kugel kn"><img class="schau" src="virell_nibbit_schau.webp?v=7edb7595bb" alt=""><img class="schreck" src="virell_nibbit_schreck.webp?v=7edb7595bb" alt=""></div>
         <div class="fx staub s1"></div><div class="fx staub s2"></div><div class="fx staub s3"></div>
         <div class="fx" id="fxZug"></div>
-        <div class="kugel km"><img src="virell_kugel2.webp?v=60509c15be" alt=""></div>
-        <div class="kugel kg"><img src="virell_kugel0.webp?v=60509c15be" alt=""></div>
+        <div class="kugel km"><img src="virell_kugel2.webp?v=7edb7595bb" alt=""></div>
+        <div class="kugel kg"><img src="virell_kugel0.webp?v=7edb7595bb" alt=""></div>
         <div class="fx" id="fxSchreck">!</div>
         <div class="fx" id="fxFunke"></div>
       </div>
@@ -163,7 +163,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); color: var(--fg); o
   </div>
 </div>
 <script>
-(function () { var B = '60509c15be'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+(function () { var B = '7edb7595bb'; try { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
   if (!j || !j.build || j.build === B) return;
   var u = new URL(location.href); if (u.searchParams.get('v') === j.build) return;
   u.searchParams.set('v', j.build); location.replace(u.toString());
@@ -315,7 +315,7 @@ if (typeof module !== 'undefined') module.exports = { m2TaktMaker: m2TaktMaker }
         // ?v=<Build>: jede Veröffentlichung hat eigene Adressen, damit Safari nie alte (oder halb geladene)
         // Spieldateien aus dem Zwischenspeicher mit einer neuen Seite mischt.
         startLog('Lade ' + map[k][0]);
-        return realFetch(map[k][0] + '?v=60509c15be', { cache: 'no-cache' }).then(function (r) {
+        return realFetch(map[k][0] + '?v=7edb7595bb', { cache: 'no-cache' }).then(function (r) {
           if (!r.ok) throw new Error('Datei fehlt: ' + map[k][0] + ' (HTTP ' + r.status + ')');
           return new Response(r.body.pipeThrough(new DecompressionStream('gzip')), { status: 200, headers: { 'Content-Type': map[k][1] } });
         });
@@ -408,10 +408,10 @@ window.showStartProblem = function (title, text) {
   };
 })();
 </script>
-<script src="tilt_bridge.js?v=60509c15be"></script>
-<script src="index.js?v=60509c15be"></script>
+<script src="tilt_bridge.js?v=7edb7595bb"></script>
+<script src="index.js?v=7edb7595bb"></script>
 <script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":131738224,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":131745568,"index.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const engine = new Engine(GODOT_CONFIG);
 // AP-13 (E-13.2b/E-13.2c) – Rückfall für Grafik ohne die ausgelieferten Texturformate: Die Oberflächenbilder liegen
 // im Spielpaket als ASTC (Web-Testbuilds seit E-13.2c nur ASTC) oder ASTC und BPTC. Kann die WebGL-Grafik keines der
@@ -463,7 +463,7 @@ if (missing.length) {
       showStartProblem(mobbText('web.start_lange.titel'), mobbText('web.start_lange.text'));
     }
   }, 1000);
-  startLog('Build 60509c15be');
+  startLog('Build 7edb7595bb');
   // Ein Ladebild, ein Gesamtfortschritt (Gesamtkorrekturauftrag 20.12.2026, Pkt. 15): Laden der Spieldateien, Start der
   // Engine und Vorbereiten der Insel teilen sich einen durchgehenden Balken – keine Zählung „1 von 4“, kein Neubeginn
   // bei 0. Anteile: Dateien 0–60 %, Start 60–66 %, Vorbereitung 66–100 % (Schritte des Spiels über __m2Step).
