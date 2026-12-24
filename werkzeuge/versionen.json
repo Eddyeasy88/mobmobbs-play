@@ -803,7 +803,9 @@
    "archiviert": "2026-12-24",
    "archiv_commit": "038a07dc84601531249b7dee398e95899f29570c",
    "grund": "Inhalt ersetzt durch Build 1467ada901 (Ausweichmodus im Hauptspiel, Abnahme 24.12.2026 13:49)",
-   "dateibaum": "84573ee042d8094fad9b60b543e3329604f0bd9e"
+   "dateibaum": "84573ee042d8094fad9b60b543e3329604f0bd9e",
+   "archiv_ordner": "v1-zyklus1-b0d26fc639",
+   "ersetzt_durch": "v1-zyklus1 (Build 1467ada901)"
   }
  ]
 }
