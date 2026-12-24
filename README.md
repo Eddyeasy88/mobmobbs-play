@@ -116,11 +116,11 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
-### Ausweichmodus integriert (24.12.2026)
+### Entwickler-Labyrinth, Stufe 1 (24.12.2026)
 
-Ordner `ausweichmodus-integriert/` (Build `15dd5cb7cb`, Branch `entwicklung/ausweichmodus-integration` `6514f3ab`): Hauptspielstand mit Baumhaus und
-Ausweichmodus, am 24.12.2026 13:49 abgenommen und in `v1-zyklus1/` übernommen. Bericht: `design/ausweichmodus_integration.md` im Entwicklungs-Repository.
-Links: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-integriert/?stand=praxistest und https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-integriert/
+Ordner `entwickler-labyrinth/` (Build `be84509e39`, Branch `entwicklung/entwickler-labyrinth` `b49d1c4e`): interne Testräume 01 bis 03 zum
+Praxistest, nicht Teil des Hauptspiels, speichert keinen Spielfortschritt. Leitfaden: `design/entwickler_labyrinth/praxistest.md` im
+Entwicklungs-Repository. Link: https://eddyeasy88.github.io/mobmobbs-play/entwickler-labyrinth/
 
 ### V1 Zyklus 1 – Hauptspielstand (24.12.2026)
 
