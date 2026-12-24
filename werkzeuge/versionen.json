@@ -44,16 +44,16 @@
   },
   "entwickler-labyrinth": {
    "ap": "AP23",
-   "datum": "2026-12-24T16:05:00",
-   "build": "882143a431",
+   "datum": "2026-12-24T18:30:00",
+   "build": "bc5b30020e",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/entwickler-labyrinth",
-    "commit": "16d808ff"
+    "commit": "3e7e2b79"
    },
    "schutz": "",
-   "titel": "Entwickler-Labyrinth, Stufe 1 und 2 – Testversion zum Praxistest (Freigabe 24.12.2026 15:58): Räume 01 bis 10 einzeln und verbunden, alle Varianten und Stufen; Auswahl von Mobbmob und Form wirkt; speichert keinen Spielfortschritt; nicht im Hauptspiel",
-   "pruefung": "Projektprüfung 1120 von 1120 Tests, Raumprüfung (30 und 60 Bilder/s) und Levelprüfung 12 von 12 bestanden. Bau aus sauberem Arbeitsbaum 16d808ff; im Browser Auswahl, Raum 08 und Verbund mit Grumrok geöffnet. Ersetzt Build be84509e39 (Mobmobbs b49d1c4e; in der Historie von main). Gerätetest steht aus."
+   "titel": "Entwickler-Labyrinth, Stufen 1, 2 und 2b – Testversion zum Praxistest (Freigabe 24.12.2026 18:23): Räume 01 bis 13 einzeln und verbunden, mit Eis, Feuer und Reaktionstabelle; Windpfeile berichtigt; speichert keinen Spielfortschritt; nicht im Hauptspiel",
+   "pruefung": "Abschlussstufe auf 6f89de8d: 14 von 15 bestanden, Exportprüfung mit nachinstallierter Vorlage nachgeholt; ihr Befund im Testprofil in 3e7e2b79 behoben, Exportprüfung dieses Profils danach bestanden. Projektprüfung 1126 von 1126 Tests, Raumprüfung (30 und 60 Bilder/s) und Levelprüfung 12 von 12 bestanden. Bau aus sauberem Arbeitsbaum 3e7e2b79, im Browser Raum 13 geöffnet. Ersetzt Build 882143a431 (Mobmobbs 16d808ff; in der Historie von main). Gerätetest steht aus."
   }
  },
  "archiviert": [
