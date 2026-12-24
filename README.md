@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Archiviert am 2026-12-24: `sternenguertel-ap25/` (Build `60113b39d5`, AP25, Quellstand `prototyp/sternenorbit` `5746901`) – Auftrag des Auftraggebers 24.12.2026 15:25; Sternengürtel ist Teil des Hauptspiels.
 - Automatisch archiviert am 2026-12-24: `ausweichmodus-integriert/` (Build `15dd5cb7cb`, AP22, Quellstand `entwicklung/ausweichmodus-integration` `6514f3ab`) – ersetzt durch `entwickler-labyrinth/` (älteste ungeschützte Version).
 - Archiviert am 2026-12-24: `v1-zyklus1/` Build `b0d26fc639` (V1-UI, Quellstand `entwicklung/ap21-basis` `188bb918`) als `v1-zyklus1-b0d26fc639/` – Inhalt ersetzt durch Build `1467ada901`.
 - Automatisch archiviert am 2026-12-24: `zuhause/` (Build `b9b442132c`, Zuhause, Quellstand `entwicklung/zuhause` `52b4a8c9`) – ersetzt durch `ausweichmodus-integriert/` (älteste ungeschützte Version).
@@ -182,7 +183,7 @@ Repository gesicherten Quellcode (Spieldateien byte- bzw. token-gleich). Gleiche
 `sternenguertel-ap25/` (`user://mobbmobs2/sternenguertel_virell.json`) – ein dort begonnener Spielstand wird
 weiterverwendet. Link: https://eddyeasy88.github.io/mobmobbs-play/sternenguertel-ap25-sicherung/
 
-Ordner `sternenguertel-ap25/` (Build `60113b39d5`, Branch `prototyp/sternenorbit` `05d58f3`) – AP25 vorgezogen:
+(Seit 24.12.2026 im Archiv.) Ordner `sternenguertel-ap25/` (Build `60113b39d5`, Branch `prototyp/sternenorbit` `05d58f3`) – AP25 vorgezogen:
 Sternengürtel-Zugang auf Virell. Hauptspiel mit eigenem Testspielstand (`user://mobbmobs2/sternenguertel_virell.json`,
 Start aus `data/testdaten/sternenguertel_virell_v4.json`: erster Zyklus, drei eigene Mobbmobs, 40 Kristalle). Stern am
 Weltbaum → Sternengürtel (AP21-Stand ac79b56529) → Lauf → Ergebnis → „Zum Weltbaum“. Vorschau einer gewachsenen

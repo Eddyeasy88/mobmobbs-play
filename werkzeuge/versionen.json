@@ -15,20 +15,6 @@
    "titel": "Erweiterungstest für zukünftige Kapitel (laut Veröffentlichungsregel ständig online)",
    "pruefung": "vor dem 09.12.2026 veröffentlicht"
   },
-  "sternenguertel-ap25": {
-   "ap": "AP25",
-   "datum": "2026-12-08",
-   "build": "60113b39d5",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "prototyp/sternenorbit",
-    "commit": "5746901",
-    "_hinweis": "Originalstand 05d58f3 war nie hochgeladen; aus diesem Build wiederhergestellt und als 5746901 gesichert (OR-1)"
-   },
-   "schutz": "referenz",
-   "titel": "Sternengürtel-Zugang am Weltbaum – funktional abgenommen",
-   "pruefung": "vor dem 09.12.2026 veröffentlicht"
-  },
   "f7-abschluss-arenen": {
    "ap": "F7",
    "datum": "2026-12-14T09:35:00",
@@ -824,6 +810,25 @@
    "archiv_commit": "e89188e3abf2d4b23d894ea1f968db070f702886",
    "ersetzt_durch": "entwickler-labyrinth",
    "grund": "älteste ungeschützte Version"
+  },
+  {
+   "ap": "AP25",
+   "datum": "2026-12-08",
+   "build": "60113b39d5",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "prototyp/sternenorbit",
+    "commit": "5746901",
+    "_hinweis": "Originalstand 05d58f3 war nie hochgeladen; aus diesem Build wiederhergestellt und als 5746901 gesichert (OR-1)"
+   },
+   "schutz": "referenz",
+   "titel": "Sternengürtel-Zugang am Weltbaum – funktional abgenommen",
+   "pruefung": "vor dem 09.12.2026 veröffentlicht",
+   "ordner": "sternenguertel-ap25",
+   "archiviert": "2026-12-24",
+   "archiv_commit": "c32150063bca2282a3d3f3984a94372679f291b8",
+   "grund": "Auftrag des Auftraggebers 24.12.2026 15:25; Sternengürtel ist Teil des Hauptspiels",
+   "schutz_aufgehoben": "referenz – aufgehoben durch Auftrag 24.12.2026 15:25"
   }
  ]
 }
