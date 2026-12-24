@@ -56,32 +56,6 @@
    "titel": "V1 Zyklus 1 – Hauptspielstand mit integriertem Mobbmob-Zuhause (Baumhaus) (Aufträge 23.12.2026 20:22 und 22:53): Kosmetik je Exemplar in allen Modi; ohne Ausweichmodus; wirtschaftliche Werte vorläufig; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest)",
    "pruefung": "Abschlussstufe der Prüfkette auf dem Quellstand 188bb918 vollständig bestanden (15 von 15), Einheitentests 1083 bestanden; Funktionsprüfung und Entstehungsprüfung des Baumhauses sowie Übernahme bestehender Spielstände bestanden. Bau aus sauberem Arbeitsbaum 188bb918; Browserstart beider Einstiege bestanden (130 s, ohne Engine- oder Skriptfehler). Gerätetest dieses Builds steht aus."
   },
-  "ausweichlauf-ap22": {
-   "ap": "AP22",
-   "datum": "2026-12-23T19:20:00",
-   "build": "880292c7bc",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ausweichmodus",
-    "commit": "8cff409f"
-   },
-   "schutz": "",
-   "titel": "AP22 Ausweichlauf – Praxistestkorrekturen zur Endabnahme (Freigabe der Veröffentlichung 23.12.2026 11:34): neue Steuerung, Gegner und Umgebungen früher, drei Erkenntnisstufen, Gegnerbuch im Knoten der Erkenntnis; eigener Testspielstand, nicht im Hauptspiel, ohne Klang",
-   "pruefung": "Vollständige Abschlussstufe der Prüfkette (15 Prüfungen) auf dem Quellstand; Fairness 9840 Musterübergänge und fünf Läufe zu 5000 m; unabhängige Zweitprüfung von Bild und Code mit Nachprüfung; Browserprüfung bei abgeschaltetem ASTC/BPTC; ersetzt Build 5c5d4e3266; Gerätetest steht aus."
-  },
-  "zuhause": {
-   "ap": "Zuhause",
-   "datum": "2026-12-23T20:00:00",
-   "build": "b9b442132c",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/zuhause",
-    "commit": "52b4a8c9"
-   },
-   "schutz": "",
-   "titel": "Mobbmob-Zuhause – Zwischenstand zum Selbsttest (Auftrag 23.12.2026 17:08, Freigabe zur Veröffentlichung 19:39): Teppiche für beide Böden, austauschbare Weltbaumlampen mit eigenem Raumlicht, Sprechblasen über den ausgerüsteten Siegesspruch; nicht im Hauptspielstand; zwei Einstiege in einem Build: neues Spiel (zuhause/) und Praxistest „alles freigeschaltet“ (zuhause/?stand=praxistest)",
-   "pruefung": "Stand 52b4a8c9: Einheitentests 1075 bestanden (Stand f9ae5058, danach nur Vorschaubilder verkleinert), Wächter und Sprachprüfung ohne Befund, Browserstart Praxistest bestanden. Unabhängige Zweitprüfung ausgeführt, Befunde bearbeitet, Nachprüfung und volle Abschlussstufe stehen aus. Ersetzt Build 61faaa85f7 (Mobmobbs 45be2846; in der Historie von main). Gerätetest steht aus."
-  },
   "ausweichmodus-integriert": {
    "ap": "AP22",
    "datum": "2026-12-24T13:40:00",
@@ -776,6 +750,42 @@
    "archiv_ordner": "v1-zyklus1-3bcc1ee650",
    "ersetzt_durch": "v1-zyklus1 (Build b0d26fc639)",
    "grund": "Inhalt ersetzt, Auftrag 23.12.2026 20:22 Pkt. 7 (Hauptspielstand mit Baumhaus). Wiederherstellen: git checkout origin/archiv -- v1-zyklus1-3bcc1ee650 (Ordner nach v1-zyklus1 kopieren) oder Neubau aus Mobmobbs bc0b016"
+  },
+  {
+   "ap": "AP22",
+   "datum": "2026-12-23T19:20:00",
+   "build": "880292c7bc",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ausweichmodus",
+    "commit": "8cff409f"
+   },
+   "schutz": "",
+   "titel": "AP22 Ausweichlauf – Praxistestkorrekturen zur Endabnahme (Freigabe der Veröffentlichung 23.12.2026 11:34): neue Steuerung, Gegner und Umgebungen früher, drei Erkenntnisstufen, Gegnerbuch im Knoten der Erkenntnis; eigener Testspielstand, nicht im Hauptspiel, ohne Klang",
+   "pruefung": "Vollständige Abschlussstufe der Prüfkette (15 Prüfungen) auf dem Quellstand; Fairness 9840 Musterübergänge und fünf Läufe zu 5000 m; unabhängige Zweitprüfung von Bild und Code mit Nachprüfung; Browserprüfung bei abgeschaltetem ASTC/BPTC; ersetzt Build 5c5d4e3266; Gerätetest steht aus.",
+   "ordner": "ausweichlauf-ap22",
+   "archiviert": "2026-12-24",
+   "archiv_commit": "6c235b5ebf95629cf46b361bd1255263ac55380d",
+   "ersetzt_durch": "ausweichmodus-integriert",
+   "grund": "älter, gleiches Arbeitspaket"
+  },
+  {
+   "ap": "Zuhause",
+   "datum": "2026-12-23T20:00:00",
+   "build": "b9b442132c",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/zuhause",
+    "commit": "52b4a8c9"
+   },
+   "schutz": "",
+   "titel": "Mobbmob-Zuhause – Zwischenstand zum Selbsttest (Auftrag 23.12.2026 17:08, Freigabe zur Veröffentlichung 19:39): Teppiche für beide Böden, austauschbare Weltbaumlampen mit eigenem Raumlicht, Sprechblasen über den ausgerüsteten Siegesspruch; nicht im Hauptspielstand; zwei Einstiege in einem Build: neues Spiel (zuhause/) und Praxistest „alles freigeschaltet“ (zuhause/?stand=praxistest)",
+   "pruefung": "Stand 52b4a8c9: Einheitentests 1075 bestanden (Stand f9ae5058, danach nur Vorschaubilder verkleinert), Wächter und Sprachprüfung ohne Befund, Browserstart Praxistest bestanden. Unabhängige Zweitprüfung ausgeführt, Befunde bearbeitet, Nachprüfung und volle Abschlussstufe stehen aus. Ersetzt Build 61faaa85f7 (Mobmobbs 45be2846; in der Historie von main). Gerätetest steht aus.",
+   "ordner": "zuhause",
+   "archiviert": "2026-12-24",
+   "archiv_commit": "954207ee0912adf73cc0aa7b1faec84684a89146",
+   "ersetzt_durch": "ausweichmodus-integriert",
+   "grund": "älteste ungeschützte Version"
   }
  ]
 }

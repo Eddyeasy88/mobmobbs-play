@@ -57,6 +57,8 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-24: `zuhause/` (Build `b9b442132c`, Zuhause, Quellstand `entwicklung/zuhause` `52b4a8c9`) – ersetzt durch `ausweichmodus-integriert/` (älteste ungeschützte Version).
+- Automatisch archiviert am 2026-12-24: `ausweichlauf-ap22/` (Build `880292c7bc`, AP22, Quellstand `entwicklung/ausweichmodus` `8cff409f`) – ersetzt durch `ausweichmodus-integriert/` (älter, gleiches Arbeitspaket).
 - Archiviert am 2026-12-24: `v1-zyklus1/` Build `3bcc1ee650` (V1-UI, Quellstand `entwicklung/ap21-basis` `bc0b016`) als `v1-zyklus1-3bcc1ee650/` – Inhalt ersetzt durch Build `b0d26fc639`.
 - Automatisch archiviert am 2026-12-23: `sternenportal-ap21-q/` (Build `ac79b56529`, AP21, Quellstand `prototyp/sternenorbit` `e103678`) – Freigabe des Auftraggebers 22.12.2026 23:28 (Archivierung ap20-abnahme und sternenportal-ap21-q).
 - Automatisch archiviert am 2026-12-23: `ap20-abnahme/` (Build `ca6d337782`, AP20, Quellstand `architektur/basis` `7cad9b4`) – Freigabe des Auftraggebers 22.12.2026 23:28 (Archivierung ap20-abnahme und sternenportal-ap21-q).
