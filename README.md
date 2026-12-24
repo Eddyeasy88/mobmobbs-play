@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-24: `ausweichmodus-integriert/` (Build `15dd5cb7cb`, AP22, Quellstand `entwicklung/ausweichmodus-integration` `6514f3ab`) – ersetzt durch `entwickler-labyrinth/` (älteste ungeschützte Version).
 - Archiviert am 2026-12-24: `v1-zyklus1/` Build `b0d26fc639` (V1-UI, Quellstand `entwicklung/ap21-basis` `188bb918`) als `v1-zyklus1-b0d26fc639/` – Inhalt ersetzt durch Build `1467ada901`.
 - Automatisch archiviert am 2026-12-24: `zuhause/` (Build `b9b442132c`, Zuhause, Quellstand `entwicklung/zuhause` `52b4a8c9`) – ersetzt durch `ausweichmodus-integriert/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-24: `ausweichlauf-ap22/` (Build `880292c7bc`, AP22, Quellstand `entwicklung/ausweichmodus` `8cff409f`) – ersetzt durch `ausweichmodus-integriert/` (älter, gleiches Arbeitspaket).
