@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Archiviert am 2026-12-24: `v1-zyklus1/` Build `b0d26fc639` (V1-UI, Quellstand `entwicklung/ap21-basis` `188bb918`) als `v1-zyklus1-b0d26fc639/` – Inhalt ersetzt durch Build `1467ada901`.
 - Automatisch archiviert am 2026-12-24: `zuhause/` (Build `b9b442132c`, Zuhause, Quellstand `entwicklung/zuhause` `52b4a8c9`) – ersetzt durch `ausweichmodus-integriert/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-24: `ausweichlauf-ap22/` (Build `880292c7bc`, AP22, Quellstand `entwicklung/ausweichmodus` `8cff409f`) – ersetzt durch `ausweichmodus-integriert/` (älter, gleiches Arbeitspaket).
 - Archiviert am 2026-12-24: `v1-zyklus1/` Build `3bcc1ee650` (V1-UI, Quellstand `entwicklung/ap21-basis` `bc0b016`) als `v1-zyklus1-3bcc1ee650/` – Inhalt ersetzt durch Build `b0d26fc639`.
@@ -118,28 +119,14 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 ### Ausweichmodus integriert (24.12.2026)
 
 Ordner `ausweichmodus-integriert/` (Build `15dd5cb7cb`, Branch `entwicklung/ausweichmodus-integration` `6514f3ab`): Hauptspielstand mit Baumhaus und
-Ausweichmodus zur Abnahme, nicht im Hauptspielstand. Bericht: `design/ausweichmodus_integration.md` im Entwicklungs-Repository.
+Ausweichmodus, am 24.12.2026 13:49 abgenommen und in `v1-zyklus1/` übernommen. Bericht: `design/ausweichmodus_integration.md` im Entwicklungs-Repository.
 Links: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-integriert/?stand=praxistest und https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-integriert/
 
 ### V1 Zyklus 1 – Hauptspielstand (24.12.2026)
 
-Ordner `v1-zyklus1/` (Build `b0d26fc639`, Branch `entwicklung/ap21-basis` `188bb918`): Hauptspielstand mit integriertem Baumhaus, ohne
-Ausweichmodus. Bericht: `design/zuhause_integrationsbericht.md` im Entwicklungs-Repository.
+Ordner `v1-zyklus1/` (Build `1467ada901`, Branch `entwicklung/ap21-basis` `0a74b464`): Hauptspielstand mit Baumhaus und
+Ausweichmodus. Berichte: `design/zuhause_integrationsbericht.md`, `design/ausweichmodus_integration.md` im Entwicklungs-Repository.
 Links: https://eddyeasy88.github.io/mobmobbs-play/v1-zyklus1/ und https://eddyeasy88.github.io/mobmobbs-play/v1-zyklus1/?stand=praxistest
-
-### Mobbmob-Zuhause (23.12.2026)
-
-Ordner `zuhause/` (Build `b9b442132c`, Branch `entwicklung/zuhause` `52b4a8c9`): Zwischenstand zum Selbsttest, nicht im
-Hauptspielstand. Eigene Spielstände `user://mobbmobs2/zuhause_test.json` und `user://mobbmobs2/zuhause_praxistest.json`.
-Bericht: `design/zuhause_abschlussbericht.md` im Entwicklungs-Repository.
-Link: https://eddyeasy88.github.io/mobmobbs-play/zuhause/?stand=praxistest
-
-### Praxistest – AP22 Ausweichlauf (23.12.2026)
-
-Ordner `ausweichlauf-ap22/` (Build `880292c7bc`, Branch `entwicklung/ausweichmodus` `8cff409f`): Praxistestkorrekturen zur Endabnahme – neue Steuerung,
-Gegner und Umgebungen früher, drei Erkenntnisstufen, Gegnerbuch im Knoten der Erkenntnis. Eigener Testspielstand
-`user://mobbmobs2/test_ausweichlauf.json`. Bericht: `design/ausweichmodus_praxiskorrektur.md` im Entwicklungs-Repository.
-Link: https://eddyeasy88.github.io/mobmobbs-play/ausweichlauf-ap22/
 
 ### Aktueller Entwicklungsstand – F4.2 Abschließender iPhone-Praxistest der optimierten Mooslichtung (13.12.2026)
 

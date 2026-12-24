@@ -45,16 +45,16 @@
   },
   "v1-zyklus1": {
    "ap": "V1-UI",
-   "datum": "2026-12-24T01:45:00",
-   "build": "b0d26fc639",
+   "datum": "2026-12-24T14:20:00",
+   "build": "1467ada901",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "188bb918"
+    "commit": "0a74b464"
    },
    "schutz": "",
-   "titel": "V1 Zyklus 1 – Hauptspielstand mit integriertem Mobbmob-Zuhause (Baumhaus) (Aufträge 23.12.2026 20:22 und 22:53): Kosmetik je Exemplar in allen Modi; ohne Ausweichmodus; wirtschaftliche Werte vorläufig; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest)",
-   "pruefung": "Abschlussstufe der Prüfkette auf dem Quellstand 188bb918 vollständig bestanden (15 von 15), Einheitentests 1083 bestanden; Funktionsprüfung und Entstehungsprüfung des Baumhauses sowie Übernahme bestehender Spielstände bestanden. Bau aus sauberem Arbeitsbaum 188bb918; Browserstart beider Einstiege bestanden (130 s, ohne Engine- oder Skriptfehler). Gerätetest dieses Builds steht aus."
+   "titel": "V1 Zyklus 1 – Hauptspielstand mit Baumhaus und Ausweichmodus (Abnahme 24.12.2026 13:49): Zugang „Wurzelpfad“ am Weltbaum mit dem dritten Mobbmob; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand (v1-zyklus1/?stand=praxistest)",
+   "pruefung": "Spielinhalt gleich dem geprüften Stand 6514f3ab (Unterschied nur Dokumente): Abschlussstufe bestanden (14 Prüfungen auf 829a61d8, Eingabeprüfung einzeln auf 6514f3ab). Auf 0a74b464 Einheitentests 1104 bestanden, Wächter ohne Zunahme. Bau aus dem Übernahmestand; Browserstart beider Einstiege, Weiterführung eines Spielstands aus Build b0d26fc639 und Neustart bestanden. Gerätetest steht aus."
   },
   "ausweichmodus-integriert": {
    "ap": "AP22",
@@ -786,6 +786,24 @@
    "archiv_commit": "954207ee0912adf73cc0aa7b1faec84684a89146",
    "ersetzt_durch": "ausweichmodus-integriert",
    "grund": "älteste ungeschützte Version"
+  },
+  {
+   "ap": "V1-UI",
+   "datum": "2026-12-24T01:45:00",
+   "build": "b0d26fc639",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "188bb918"
+   },
+   "schutz": "",
+   "titel": "V1 Zyklus 1 – Hauptspielstand mit integriertem Mobbmob-Zuhause (Baumhaus) (Aufträge 23.12.2026 20:22 und 22:53): Kosmetik je Exemplar in allen Modi; ohne Ausweichmodus; wirtschaftliche Werte vorläufig; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest)",
+   "pruefung": "Abschlussstufe der Prüfkette auf dem Quellstand 188bb918 vollständig bestanden (15 von 15), Einheitentests 1083 bestanden; Funktionsprüfung und Entstehungsprüfung des Baumhauses sowie Übernahme bestehender Spielstände bestanden. Bau aus sauberem Arbeitsbaum 188bb918; Browserstart beider Einstiege bestanden (130 s, ohne Engine- oder Skriptfehler). Gerätetest dieses Builds steht aus.",
+   "ordner": "v1-zyklus1",
+   "archiviert": "2026-12-24",
+   "archiv_commit": "038a07dc84601531249b7dee398e95899f29570c",
+   "grund": "Inhalt ersetzt durch Build 1467ada901 (Ausweichmodus im Hauptspiel, Abnahme 24.12.2026 13:49)",
+   "dateibaum": "84573ee042d8094fad9b60b543e3329604f0bd9e"
   }
  ]
 }
