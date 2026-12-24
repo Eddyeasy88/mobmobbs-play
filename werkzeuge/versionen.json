@@ -44,16 +44,16 @@
   },
   "entwickler-labyrinth": {
    "ap": "AP23",
-   "datum": "2026-12-24T15:10:00",
-   "build": "be84509e39",
+   "datum": "2026-12-24T16:05:00",
+   "build": "882143a431",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/entwickler-labyrinth",
-    "commit": "b49d1c4e"
+    "commit": "16d808ff"
    },
    "schutz": "",
-   "titel": "Entwickler-Labyrinth, Stufe 1 – Testversion zum Praxistest (Freigabe 23.12.2026 22:02): Räume Schwebeplattform, Schmaler Steg, Zeittor einzeln und verbunden, alle Varianten und Stufen; Hauptstand mit Baumhaus und Ausweichmodus (e4e0489c); speichert keinen Spielfortschritt; nicht im Hauptspiel",
-   "pruefung": "Projektprüfung 1114 von 1114 Tests bestanden (zweiter Import; der erste meldet nur Aufräummeldungen der Engine beim Beenden), Raumprüfung bestanden, Levelprüfung 12 von 12. Bau aus sauberem Arbeitsbaum b49d1c4e; Browserstart 60 s bestanden, Auswahl, Lauf, Daumensteuerung, Sturz und Rücksetzen bedient. Gerätetest steht aus."
+   "titel": "Entwickler-Labyrinth, Stufe 1 und 2 – Testversion zum Praxistest (Freigabe 24.12.2026 15:58): Räume 01 bis 10 einzeln und verbunden, alle Varianten und Stufen; Auswahl von Mobbmob und Form wirkt; speichert keinen Spielfortschritt; nicht im Hauptspiel",
+   "pruefung": "Projektprüfung 1120 von 1120 Tests, Raumprüfung (30 und 60 Bilder/s) und Levelprüfung 12 von 12 bestanden. Bau aus sauberem Arbeitsbaum 16d808ff; im Browser Auswahl, Raum 08 und Verbund mit Grumrok geöffnet. Ersetzt Build be84509e39 (Mobmobbs b49d1c4e; in der Historie von main). Gerätetest steht aus."
   }
  },
  "archiviert": [
