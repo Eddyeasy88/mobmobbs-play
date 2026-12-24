@@ -113,6 +113,12 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
+### Ausweichmodus integriert (24.12.2026)
+
+Ordner `ausweichmodus-integriert/` (Build `15dd5cb7cb`, Branch `entwicklung/ausweichmodus-integration` `6514f3ab`): Hauptspielstand mit Baumhaus und
+Ausweichmodus zur Abnahme, nicht im Hauptspielstand. Bericht: `design/ausweichmodus_integration.md` im Entwicklungs-Repository.
+Links: https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-integriert/?stand=praxistest und https://eddyeasy88.github.io/mobmobbs-play/ausweichmodus-integriert/
+
 ### V1 Zyklus 1 – Hauptspielstand (24.12.2026)
 
 Ordner `v1-zyklus1/` (Build `b0d26fc639`, Branch `entwicklung/ap21-basis` `188bb918`): Hauptspielstand mit integriertem Baumhaus, ohne

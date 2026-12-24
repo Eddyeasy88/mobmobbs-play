@@ -81,6 +81,19 @@
    "schutz": "",
    "titel": "Mobbmob-Zuhause – Zwischenstand zum Selbsttest (Auftrag 23.12.2026 17:08, Freigabe zur Veröffentlichung 19:39): Teppiche für beide Böden, austauschbare Weltbaumlampen mit eigenem Raumlicht, Sprechblasen über den ausgerüsteten Siegesspruch; nicht im Hauptspielstand; zwei Einstiege in einem Build: neues Spiel (zuhause/) und Praxistest „alles freigeschaltet“ (zuhause/?stand=praxistest)",
    "pruefung": "Stand 52b4a8c9: Einheitentests 1075 bestanden (Stand f9ae5058, danach nur Vorschaubilder verkleinert), Wächter und Sprachprüfung ohne Befund, Browserstart Praxistest bestanden. Unabhängige Zweitprüfung ausgeführt, Befunde bearbeitet, Nachprüfung und volle Abschlussstufe stehen aus. Ersetzt Build 61faaa85f7 (Mobmobbs 45be2846; in der Historie von main). Gerätetest steht aus."
+  },
+  "ausweichmodus-integriert": {
+   "ap": "AP22",
+   "datum": "2026-12-24T13:40:00",
+   "build": "15dd5cb7cb",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ausweichmodus-integration",
+    "commit": "6514f3ab"
+   },
+   "schutz": "",
+   "titel": "Ausweichmodus integriert – gesonderte Testversion (Aufträge 23.12.2026 20:32 und 22:54): Hauptspielstand mit Baumhaus (d34cc22f) und Ausweichmodus, Zugang „Wurzelpfad“ am Weltbaum; nicht im Hauptspielstand; zwei Einstiege in einem Build: Praxistest „alles freigeschaltet“ (?stand=praxistest) und erstmalige Freischaltung (ohne Zusatz)",
+   "pruefung": "Abschlussstufe: 14 Prüfungen auf 829a61d8, Eingabeprüfung nach Berichtigung ihres Prüfwerkzeugs einzeln auf 6514f3ab bestanden (Unterschied nur dieses Werkzeug). Einheitentests 1104 bestanden. Unabhängige Zweitprüfungen Technik und Gestaltung mit Nachprüfungen, Restpunkte im Bericht design/ausweichmodus_integration.md. Browserstart beider Einstiege samt Freischaltszene bestanden. Gerätetest steht aus."
   }
  },
  "archiviert": [
