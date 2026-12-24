@@ -45,16 +45,16 @@
   },
   "v1-zyklus1": {
    "ap": "V1-UI",
-   "datum": "2026-12-22T07:30:00",
-   "build": "3bcc1ee650",
+   "datum": "2026-12-24T01:45:00",
+   "build": "b0d26fc639",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "bc0b016"
+    "commit": "188bb918"
    },
    "schutz": "",
-   "titel": "V1 Zyklus 1 – Stand nach dem Gerätetest vom 21.12.2026 (Freigabe zur Veröffentlichung 22.12.2026 07:12): kristalline Knöpfe nach bestätigter Vorlage, Kristallblock hinter dem Menüknopf entfernt, Textbox bei der Antwortauswahl vollständig sichtbar, Emblem „Erster Fund“ als Auslöser für die Lebensquelle, Rucksack und Nest von Anfang an; Zwischenstand ohne unabhängige Zweitprüfung; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest)",
-   "pruefung": "Abschlussstufe der Prüfkette auf dem Quellstand bc0b016: gemeinsamer Lauf 13 von 15 bestanden; input (Stillstand) und ci_abschluss (Web-Start ohne Startmeldung) nicht bestanden, beide einzeln ohne Parallellast wiederholt und bestanden (Zeitverhalten der Prüfmaschine, Prüfungen unverändert). Einheitentests 1027 bestanden. Bau aus sauberem Arbeitsbaum bc0b016; Browserstart beider Einstiege bestanden (120 s, ohne Engine- oder Skriptfehler). GitHub-CI für diesen Stand nicht gelaufen; Gerätetest steht aus."
+   "titel": "V1 Zyklus 1 – Hauptspielstand mit integriertem Mobbmob-Zuhause (Baumhaus) (Aufträge 23.12.2026 20:22 und 22:53): Kosmetik je Exemplar in allen Modi; ohne Ausweichmodus; wirtschaftliche Werte vorläufig; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest)",
+   "pruefung": "Abschlussstufe der Prüfkette auf dem Quellstand 188bb918 vollständig bestanden (15 von 15), Einheitentests 1083 bestanden; Funktionsprüfung und Entstehungsprüfung des Baumhauses sowie Übernahme bestehender Spielstände bestanden. Bau aus sauberem Arbeitsbaum 188bb918; Browserstart beider Einstiege bestanden (130 s, ohne Engine- oder Skriptfehler). Gerätetest dieses Builds steht aus."
   },
   "ausweichlauf-ap22": {
    "ap": "AP22",
@@ -744,6 +744,25 @@
    "grund": "Freigabe des Auftraggebers 22.12.2026 23:28 (Archivierung ap20-abnahme und sternenportal-ap21-q)",
    "schutz_vorher": "referenz",
    "dateibaum": "fce5f277edc45eb2c27aadf1800c71f6dcf51d38"
+  },
+  {
+   "ap": "V1-UI",
+   "datum": "2026-12-22T07:30:00",
+   "build": "3bcc1ee650",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "bc0b016"
+   },
+   "schutz": "",
+   "titel": "V1 Zyklus 1 – Stand nach dem Gerätetest vom 21.12.2026 (Freigabe zur Veröffentlichung 22.12.2026 07:12): kristalline Knöpfe nach bestätigter Vorlage, Kristallblock hinter dem Menüknopf entfernt, Textbox bei der Antwortauswahl vollständig sichtbar, Emblem „Erster Fund“ als Auslöser für die Lebensquelle, Rucksack und Nest von Anfang an; Zwischenstand ohne unabhängige Zweitprüfung; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand „alles freigeschaltet“ (v1-zyklus1/?stand=praxistest)",
+   "pruefung": "Abschlussstufe der Prüfkette auf dem Quellstand bc0b016: gemeinsamer Lauf 13 von 15 bestanden; input (Stillstand) und ci_abschluss (Web-Start ohne Startmeldung) nicht bestanden, beide einzeln ohne Parallellast wiederholt und bestanden (Zeitverhalten der Prüfmaschine, Prüfungen unverändert). Einheitentests 1027 bestanden. Bau aus sauberem Arbeitsbaum bc0b016; Browserstart beider Einstiege bestanden (120 s, ohne Engine- oder Skriptfehler). GitHub-CI für diesen Stand nicht gelaufen; Gerätetest steht aus.",
+   "ordner": "v1-zyklus1",
+   "archiviert": "2026-12-24",
+   "archiv_commit": "f4cd705abdb7e72ff954f45dcebcab52bfbdcf89",
+   "archiv_ordner": "v1-zyklus1-3bcc1ee650",
+   "ersetzt_durch": "v1-zyklus1 (Build b0d26fc639)",
+   "grund": "Inhalt ersetzt, Auftrag 23.12.2026 20:22 Pkt. 7 (Hauptspielstand mit Baumhaus). Wiederherstellen: git checkout origin/archiv -- v1-zyklus1-3bcc1ee650 (Ordner nach v1-zyklus1 kopieren) oder Neubau aus Mobmobbs bc0b016"
   }
  ]
 }

@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Archiviert am 2026-12-24: `v1-zyklus1/` Build `3bcc1ee650` (V1-UI, Quellstand `entwicklung/ap21-basis` `bc0b016`) als `v1-zyklus1-3bcc1ee650/` – Inhalt ersetzt durch Build `b0d26fc639`.
 - Automatisch archiviert am 2026-12-23: `sternenportal-ap21-q/` (Build `ac79b56529`, AP21, Quellstand `prototyp/sternenorbit` `e103678`) – Freigabe des Auftraggebers 22.12.2026 23:28 (Archivierung ap20-abnahme und sternenportal-ap21-q).
 - Automatisch archiviert am 2026-12-23: `ap20-abnahme/` (Build `ca6d337782`, AP20, Quellstand `architektur/basis` `7cad9b4`) – Freigabe des Auftraggebers 22.12.2026 23:28 (Archivierung ap20-abnahme und sternenportal-ap21-q).
 - Automatisch archiviert am 2026-12-20: `v1-gestaltung-spielweit/` (Build `72be7b9495`, V1-UI, Quellstand `entwicklung/ap21-basis` `8b37567`) – ersetzt durch `v1-zyklus1/` (älter, gleiches Arbeitspaket).
@@ -111,6 +112,12 @@ Hinweis: Das Archiv verkleinert die veröffentlichte Seite, nicht aber das Repos
 früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
+
+### V1 Zyklus 1 – Hauptspielstand (24.12.2026)
+
+Ordner `v1-zyklus1/` (Build `b0d26fc639`, Branch `entwicklung/ap21-basis` `188bb918`): Hauptspielstand mit integriertem Baumhaus, ohne
+Ausweichmodus. Bericht: `design/zuhause_integrationsbericht.md` im Entwicklungs-Repository.
+Links: https://eddyeasy88.github.io/mobmobbs-play/v1-zyklus1/ und https://eddyeasy88.github.io/mobmobbs-play/v1-zyklus1/?stand=praxistest
 
 ### Mobbmob-Zuhause (23.12.2026)
 
