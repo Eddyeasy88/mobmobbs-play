@@ -44,16 +44,16 @@
   },
   "entwickler-labyrinth": {
    "ap": "AP23",
-   "datum": "2026-12-24T21:00:00",
-   "build": "6f20dbefef",
+   "datum": "2026-12-25T03:03:00",
+   "build": "ef71d72573",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/entwickler-labyrinth",
-    "commit": "9dc4b895"
+    "commit": "862c9fd2"
    },
    "schutz": "",
-   "titel": "Entwickler-Labyrinth, Stufe 4a – Testversion zum Praxistest (Auftrag 24.12.2026 20:04): Seite 1 mit Räumen 01 bis 13, Seite 2 mit zwölf neuen Herausforderungen (Räume 14 bis 25); Gestaltung nach dem Bau vorgewärmt; speichert keinen Spielfortschritt; nicht im Hauptspiel",
-   "pruefung": "Projektprüfung 1133 von 1133 Tests, Raumprüfung bei 60 und 30 Bildern/s (beide Seiten auch im Verbund), Levelprüfung 12 von 12 regulären Labyrinthen, alle Wächter ohne Zunahme (Stand 9dc4b895). Bau aus sauberem Arbeitsbaum; Browserstart lokal, beide Seiten der Auswahl und die Räume 14, 19, 20, 22, 25 geöffnet. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus."
+   "titel": "Entwickler-Labyrinth, Stufe 4b – Testversion zum Praxistest (Auftrag 25.12.2026 02:18): drei Seiten mit Räumen 01 bis 37, neu zwölf Herausforderungen (Räume 26 bis 37); speichert keinen Spielfortschritt; nicht im Hauptspiel",
+   "pruefung": "Projektprüfung 1139 von 1139 Tests, Raumprüfung bei 60 und 30 Bildern/s (alle drei Seiten auch im Verbund; Stufenvergleich 11 C, 15 B, 34 B und Raum 36 einzeln nachgeprüft), Levelprüfung 12 von 12 regulären Labyrinthen, alle Wächter ohne Zunahme (Stand 862c9fd2). Bau aus sauberem Arbeitsbaum; Browserstart lokal, Auswahl und Räume 27, 29, 31, 33, 37 geöffnet. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus."
   }
  },
  "archiviert": [
