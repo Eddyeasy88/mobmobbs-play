@@ -57,16 +57,16 @@
   },
   "v1-klang": {
    "ap": "F7b",
-   "datum": "2026-12-25T15:30:00",
-   "build": "84438684d8",
+   "datum": "2026-12-25T18:00:00",
+   "build": "b2f3075e65",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "67f5d198"
+    "commit": "68a77b75"
    },
    "schutz": "",
-   "titel": "V1 Zyklus 1 mit Musik und Klang (Klangintegration, Freigabe 25.12.2026 12:12, Testversion 14:17): zwei Einstiege in einem Build – reguläres Spiel (v1-klang/) und getrennter Praxistest-Spielstand (v1-klang/?stand=praxistest)",
-   "pruefung": "Projektprüfung 1109 von 1109 Tests, Klang- und Text-Wächter ohne Zunahme (Stand 67f5d198). Browserstart beider Einstiege lokal bestanden, Ton am Audioausgang des Browsers gemessen (Desktop-Chrome, kein iOS-Safari). Abschlussstufe der Prüfkette nach den letzten Korrekturen nicht vollständig wiederholt; Speicherbedarf der Klangwiedergabe (OR-24) offen; Gerätetest und Hörabnahme stehen aus."
+   "titel": "V1 Zyklus 1 mit Musik und Klang, Speicher korrigiert (Praxistest 25.12.2026 15:04: Safari lud die Seite neu): zwei Einstiege in einem Build – reguläres Spiel (v1-klang/) und getrennter Praxistest-Spielstand (v1-klang/?stand=praxistest); Spielstände werden weitergeführt",
+   "pruefung": "Belastungstest am Rechner (Chrome, kein iOS-Safari): 103 echte Moduswechsel und 373 schnelle Klangwechsel, festgehaltener Klang höchstens 10 MB (vorher 2694 MB), keine Musiklücken; Musik am Ausgang gleich der Originaldatei. 1110 Einheitentests bestanden (68a77b75), Browserstart beider Einstiege bestanden. Abschlussstufe der Prüfkette bei der Veröffentlichung noch nicht vollständig; Gerätetest steht aus."
   }
  },
  "archiviert": [
@@ -842,6 +842,26 @@
    "archiv_commit": "c32150063bca2282a3d3f3984a94372679f291b8",
    "grund": "Auftrag des Auftraggebers 24.12.2026 15:25; Sternengürtel ist Teil des Hauptspiels",
    "schutz_aufgehoben": "referenz – aufgehoben durch Auftrag 24.12.2026 15:25"
+  },
+  {
+   "ap": "F7b",
+   "datum": "2026-12-25T15:30:00",
+   "build": "84438684d8",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "68a77b75"
+   },
+   "schutz": "",
+   "titel": "V1 Zyklus 1 mit Musik und Klang (Klangintegration, Freigabe 25.12.2026 12:12, Testversion 14:17): zwei Einstiege in einem Build – reguläres Spiel (v1-klang/) und getrennter Praxistest-Spielstand (v1-klang/?stand=praxistest)",
+   "pruefung": "Projektprüfung 1109 von 1109 Tests, Klang- und Text-Wächter ohne Zunahme (Stand 67f5d198). Browserstart beider Einstiege lokal bestanden, Ton am Audioausgang des Browsers gemessen (Desktop-Chrome, kein iOS-Safari). Abschlussstufe der Prüfkette nach den letzten Korrekturen nicht vollständig wiederholt; Speicherbedarf der Klangwiedergabe (OR-24) offen; Gerätetest und Hörabnahme stehen aus.",
+   "ordner": "v1-klang",
+   "archiviert": "2026-12-25",
+   "archiv_commit": "aed86164885936c0e37ca2d8a072e4adfcec535e",
+   "grund": "Inhalt ersetzt durch Build b2f3075e65 (Speicherleck des Klangs im Browser behoben, Auftrag 25.12.2026 15:04)",
+   "dateibaum": "46cfe5202e23c890e4927d210df72ee7290f2800",
+   "archiv_ordner": "v1-klang-84438684d8",
+   "ersetzt_durch": "v1-klang (Build b2f3075e65)"
   }
  ]
 }

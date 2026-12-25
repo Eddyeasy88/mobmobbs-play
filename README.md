@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Archiviert am 2026-12-25: `v1-klang/` Build `84438684d8` (F7b, Quellstand `entwicklung/ap21-basis` `67f5d198`) als `v1-klang-84438684d8/` – Inhalt ersetzt durch Build `b2f3075e65`.
 - Archiviert am 2026-12-24: `sternenguertel-ap25/` (Build `60113b39d5`, AP25, Quellstand `prototyp/sternenorbit` `5746901`) – Auftrag des Auftraggebers 24.12.2026 15:25; Sternengürtel ist Teil des Hauptspiels.
 - Automatisch archiviert am 2026-12-24: `ausweichmodus-integriert/` (Build `15dd5cb7cb`, AP22, Quellstand `entwicklung/ausweichmodus-integration` `6514f3ab`) – ersetzt durch `entwickler-labyrinth/` (älteste ungeschützte Version).
 - Archiviert am 2026-12-24: `v1-zyklus1/` Build `b0d26fc639` (V1-UI, Quellstand `entwicklung/ap21-basis` `188bb918`) als `v1-zyklus1-b0d26fc639/` – Inhalt ersetzt durch Build `1467ada901`.
