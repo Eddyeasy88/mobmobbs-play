@@ -57,16 +57,16 @@
   },
   "v1-klang": {
    "ap": "F7b",
-   "datum": "2026-12-25T18:00:00",
-   "build": "b2f3075e65",
+   "datum": "2026-12-25T22:15:00",
+   "build": "ad9155ab33",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "68a77b75"
+    "commit": "d7cb5220"
    },
    "schutz": "",
-   "titel": "V1 Zyklus 1 mit Musik und Klang, Speicher korrigiert (Praxistest 25.12.2026 15:04: Safari lud die Seite neu): zwei Einstiege in einem Build – reguläres Spiel (v1-klang/) und getrennter Praxistest-Spielstand (v1-klang/?stand=praxistest); Spielstände werden weitergeführt",
-   "pruefung": "Belastungstest am Rechner (Chrome, kein iOS-Safari): 103 echte Moduswechsel und 373 schnelle Klangwechsel, festgehaltener Klang höchstens 10 MB (vorher 2694 MB), keine Musiklücken; Musik am Ausgang gleich der Originaldatei. 1110 Einheitentests bestanden (68a77b75), Browserstart beider Einstiege bestanden. Abschlussstufe der Prüfkette bei der Veröffentlichung noch nicht vollständig; Gerätetest steht aus."
+   "titel": "V1 Zyklus 1 mit Musik und Klang, Geschichte vertont bis zum Erwachen des Weltbaums, „Tippen zum Starten“ (Freigabe 25.12.2026 19:33): zwei Einstiege in einem Build – reguläres Spiel (v1-klang/) und getrennter Praxistest-Spielstand (v1-klang/?stand=praxistest); Spielstände werden weitergeführt",
+   "pruefung": "Einführung am Rechner im Browser (Chrome, kein iOS-Safari) vollständig durchgespielt: festgehaltener Klang höchstens 32 MB, danach 5 bis 8 MB, keine Lücken; 41 Moduswechsel höchstens 7 MB. 1112 Einheitentests, Ablauf-, Zyklus-, Zyklusabschluss-, Vorbereitungs-, Erstbild- und Statikprüfung bestanden (d7cb5220). Abschlussstufe nicht vollständig; Hör- und Gerätetest durch den Auftraggeber."
   }
  },
  "archiviert": [
@@ -862,6 +862,26 @@
    "dateibaum": "46cfe5202e23c890e4927d210df72ee7290f2800",
    "archiv_ordner": "v1-klang-84438684d8",
    "ersetzt_durch": "v1-klang (Build b2f3075e65)"
+  },
+  {
+   "ap": "F7b",
+   "datum": "2026-12-25T18:00:00",
+   "build": "b2f3075e65",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "d7cb5220"
+   },
+   "schutz": "",
+   "titel": "V1 Zyklus 1 mit Musik und Klang, Speicher korrigiert (Praxistest 25.12.2026 15:04: Safari lud die Seite neu): zwei Einstiege in einem Build – reguläres Spiel (v1-klang/) und getrennter Praxistest-Spielstand (v1-klang/?stand=praxistest); Spielstände werden weitergeführt",
+   "pruefung": "Belastungstest am Rechner (Chrome, kein iOS-Safari): 103 echte Moduswechsel und 373 schnelle Klangwechsel, festgehaltener Klang höchstens 10 MB (vorher 2694 MB), keine Musiklücken; Musik am Ausgang gleich der Originaldatei. 1110 Einheitentests bestanden (68a77b75), Browserstart beider Einstiege bestanden. Abschlussstufe der Prüfkette bei der Veröffentlichung noch nicht vollständig; Gerätetest steht aus.",
+   "ordner": "v1-klang",
+   "archiviert": "2026-12-25",
+   "archiv_commit": "1b09a241e8ab37806fda1d00fb544ee0daef3e4d",
+   "grund": "Inhalt ersetzt durch Build ad9155ab33 (Klang der Geschichte bis zum Erwachen des Weltbaums, Tippen zum Starten, Auftrag 25.12.2026 19:33)",
+   "dateibaum": "dd3e5c664bbe378a46b5868a391ecf24f8d19e61",
+   "archiv_ordner": "v1-klang-b2f3075e65",
+   "ersetzt_durch": "v1-klang (Build ad9155ab33)"
   }
  ]
 }

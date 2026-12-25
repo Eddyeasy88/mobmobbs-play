@@ -48,8 +48,20 @@ window.MobbKlangWeb = (function () {
       var k = kanaele[id], c = ctx();
       if (k && c) { k.ziel = v; k.g.gain.setTargetAtTime(v, c.currentTime, 0.012); }
     },
+    // Tiefpass am Kanal, erst beim ersten Gebrauch eingesetzt; 0 = offen
+    daempfen: function (id, hz) {
+      var k = kanaele[id], c = ctx();
+      if (!k || !c || (!k.f && !hz)) return;
+      if (!k.f) {
+        k.f = c.createBiquadFilter(); k.f.type = 'lowpass'; k.f.Q.value = 0.3; k.f.frequency.value = Math.min(18000, c.sampleRate * 0.45);
+        k.g.disconnect(); k.g.connect(k.f); k.f.connect(c.destination);
+      }
+      k.f.frequency.setTargetAtTime(Math.min(hz || 18000, c.sampleRate * 0.45), c.currentTime, 0.03);
+    },
+    // aus einer Berührung heraus: Ton der Seite freigeben (Safari und Chrome verlangen das einmal je Seitenaufruf)
+    wecken: function () { var c = ctx(); if (c && c.state !== 'running') { try { c.resume(); } catch (e) { /* Browser entscheidet */ } } return c ? c.state : ''; },
     halt: function (id) { if (kanaele[id]) stoppen(kanaele[id]); },
-    aus: function (id) { var k = kanaele[id]; if (k) { stoppen(k); k.g.disconnect(); delete kanaele[id]; } },
+    aus: function (id) { var k = kanaele[id]; if (k) { stoppen(k); k.g.disconnect(); if (k.f) k.f.disconnect(); delete kanaele[id]; } },
     // gemerkte Klänge der Engine freigeben, die gerade niemand abspielt; Rückgabe: Anzahl
     leeren: function () {
       var m = window.MobbKlangKern, benutzt = {}, n = 0;
