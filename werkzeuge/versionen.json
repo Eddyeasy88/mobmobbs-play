@@ -54,6 +54,19 @@
    "schutz": "",
    "titel": "Entwickler-Labyrinth, Stufe 4c – Testversion zum Praxistest (Auftrag 25.12.2026 06:02): vier Seiten mit Räumen 01 bis 49, neu zwölf Herausforderungen (Räume 38 bis 49); speichert keinen Spielfortschritt; nicht im Hauptspiel",
    "pruefung": "Projektprüfung 1145 von 1145 Tests, Raumprüfung bei 60 und 30 Bildern/s (alle vier Seiten auch im Verbund; Räume 39, 40, 45, 48, 49 nach Änderungen einzeln nachgeprüft), Levelprüfung 12 von 12 regulären Labyrinthen, alle Wächter ohne Zunahme (Stand caa68157). Bau aus sauberem Arbeitsbaum; Browserstart lokal, Räume 40, 42, 43, 46, 47, 49 geöffnet. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus."
+  },
+  "v1-klang": {
+   "ap": "F7b",
+   "datum": "2026-12-25T15:30:00",
+   "build": "84438684d8",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "67f5d198"
+   },
+   "schutz": "",
+   "titel": "V1 Zyklus 1 mit Musik und Klang (Klangintegration, Freigabe 25.12.2026 12:12, Testversion 14:17): zwei Einstiege in einem Build – reguläres Spiel (v1-klang/) und getrennter Praxistest-Spielstand (v1-klang/?stand=praxistest)",
+   "pruefung": "Projektprüfung 1109 von 1109 Tests, Klang- und Text-Wächter ohne Zunahme (Stand 67f5d198). Browserstart beider Einstiege lokal bestanden, Ton am Audioausgang des Browsers gemessen (Desktop-Chrome, kein iOS-Safari). Abschlussstufe der Prüfkette nach den letzten Korrekturen nicht vollständig wiederholt; Speicherbedarf der Klangwiedergabe (OR-24) offen; Gerätetest und Hörabnahme stehen aus."
   }
  },
  "archiviert": [
