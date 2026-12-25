@@ -57,16 +57,16 @@
   },
   "v1-klang": {
    "ap": "F7b",
-   "datum": "2026-12-25T22:15:00",
-   "build": "ad9155ab33",
+   "datum": "2026-12-25T22:30:00",
+   "build": "5fc769c74c",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/ap21-basis",
-    "commit": "d7cb5220"
+    "commit": "ca92b4a6"
    },
    "schutz": "",
    "titel": "V1 Zyklus 1 mit Musik und Klang, Geschichte vertont bis zum Erwachen des Weltbaums, „Tippen zum Starten“ (Freigabe 25.12.2026 19:33): zwei Einstiege in einem Build – reguläres Spiel (v1-klang/) und getrennter Praxistest-Spielstand (v1-klang/?stand=praxistest); Spielstände werden weitergeführt",
-   "pruefung": "Einführung am Rechner im Browser (Chrome, kein iOS-Safari) vollständig durchgespielt: festgehaltener Klang höchstens 32 MB, danach 5 bis 8 MB, keine Lücken; 41 Moduswechsel höchstens 7 MB. 1112 Einheitentests, Ablauf-, Zyklus-, Zyklusabschluss-, Vorbereitungs-, Erstbild- und Statikprüfung bestanden (d7cb5220). Abschlussstufe nicht vollständig; Hör- und Gerätetest durch den Auftraggeber."
+   "pruefung": "Einführung am Rechner im Browser (Chrome, kein iOS-Safari) vollständig durchgespielt: festgehaltener Klang höchstens 32 MB, danach 5 bis 8 MB, keine Lücken; 41 Moduswechsel höchstens 7 MB. 1112 Einheitentests, Ablauf-, Zyklus-, Zyklusabschluss-, Vorbereitungs-, Erstbild- und Statikprüfung bestanden (d7cb5220); danach nur der Windpegel geändert, Einheitentests und Browserstart erneut bestanden (ca92b4a6). Abschlussstufe nicht vollständig; Hör- und Gerätetest durch den Auftraggeber."
   }
  },
  "archiviert": [
@@ -882,6 +882,26 @@
    "dateibaum": "dd3e5c664bbe378a46b5868a391ecf24f8d19e61",
    "archiv_ordner": "v1-klang-b2f3075e65",
    "ersetzt_durch": "v1-klang (Build ad9155ab33)"
+  },
+  {
+   "ap": "F7b",
+   "datum": "2026-12-25T22:15:00",
+   "build": "ad9155ab33",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "ca92b4a6"
+   },
+   "schutz": "",
+   "titel": "V1 Zyklus 1 mit Musik und Klang, Geschichte vertont bis zum Erwachen des Weltbaums, „Tippen zum Starten“ (Freigabe 25.12.2026 19:33): zwei Einstiege in einem Build – reguläres Spiel (v1-klang/) und getrennter Praxistest-Spielstand (v1-klang/?stand=praxistest); Spielstände werden weitergeführt",
+   "pruefung": "Einführung am Rechner im Browser (Chrome, kein iOS-Safari) vollständig durchgespielt: festgehaltener Klang höchstens 32 MB, danach 5 bis 8 MB, keine Lücken; 41 Moduswechsel höchstens 7 MB. 1112 Einheitentests, Ablauf-, Zyklus-, Zyklusabschluss-, Vorbereitungs-, Erstbild- und Statikprüfung bestanden (d7cb5220). Abschlussstufe nicht vollständig; Hör- und Gerätetest durch den Auftraggeber.",
+   "ordner": "v1-klang",
+   "archiviert": "2026-12-25",
+   "archiv_commit": "ee37591e86ebe89d2c784d084a0ded4fbbaeab4d",
+   "grund": "Inhalt ersetzt durch Build 5fc769c74c (Wind mit Blätterrauschen leiser, Rückmeldung 25.12.2026 22:00)",
+   "dateibaum": "817512a194391eb468d4911b79ea17e3a388ca05",
+   "archiv_ordner": "v1-klang-ad9155ab33",
+   "ersetzt_durch": "v1-klang (Build 5fc769c74c)"
   }
  ]
 }
