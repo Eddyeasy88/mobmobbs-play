@@ -29,19 +29,6 @@
    "pruefung": "Projektprüfung 862/862 (check_project bestanden); Spieltakt-Prüfung inkl. Takt-Wahl bestanden; Bausteinfingerabdrücke 7/7 gleich; kd_bilder bestanden; Funktionslauf am Rechner f7_moos/f7_grotte/f7_wolke bestanden (Arena je Schritt geprüft); Bau aus sauberem Arbeitsbaum 56b634e mit M2_TESTINHALTE=1 M2_DUELL_ARENA=pruefarena_916,pruefarena_914,pruefarena_915 M2_TAKT_WAHL=1 M2_PRAXISTEST_VARIANTE=f7_sicht; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden; Takt-Wahl wirksam (regulär M2_TAKT=30, ?takt=frei M2_TAKT=0); ersetzt Build 6d0edf97a3 desselben Tages (zusätzlich Arbeitszeit je Schritt im Protokoll)",
    "_schutz_grund": "F7-Messgrundlage (drei Geräteläufe 14.12.2026) – bleibt laut Auftrag 12:34 erhalten"
   },
-  "v1-zyklus1": {
-   "ap": "V1-UI",
-   "datum": "2026-12-24T14:20:00",
-   "build": "1467ada901",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/ap21-basis",
-    "commit": "0a74b464"
-   },
-   "schutz": "",
-   "titel": "V1 Zyklus 1 – Hauptspielstand mit Baumhaus und Ausweichmodus (Abnahme 24.12.2026 13:49): Zugang „Wurzelpfad“ am Weltbaum mit dem dritten Mobbmob; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand (v1-zyklus1/?stand=praxistest)",
-   "pruefung": "Spielinhalt gleich dem geprüften Stand 6514f3ab (Unterschied nur Dokumente): Abschlussstufe bestanden (14 Prüfungen auf 829a61d8, Eingabeprüfung einzeln auf 6514f3ab). Auf 0a74b464 Einheitentests 1104 bestanden, Wächter ohne Zunahme. Bau aus dem Übernahmestand; Browserstart beider Einstiege, Weiterführung eines Spielstands aus Build b0d26fc639 und Neustart bestanden. Gerätetest steht aus."
-  },
   "entwickler-labyrinth": {
    "ap": "AP23",
    "datum": "2026-12-26T08:44:00",
@@ -915,6 +902,24 @@
    "dateibaum": "817512a194391eb468d4911b79ea17e3a388ca05",
    "archiv_ordner": "v1-klang-ad9155ab33",
    "ersetzt_durch": "v1-klang (Build 5fc769c74c)"
+  },
+  {
+   "ap": "V1-UI",
+   "datum": "2026-12-24T14:20:00",
+   "build": "1467ada901",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/ap21-basis",
+    "commit": "0a74b464"
+   },
+   "schutz": "",
+   "titel": "V1 Zyklus 1 – Hauptspielstand mit Baumhaus und Ausweichmodus (Abnahme 24.12.2026 13:49): Zugang „Wurzelpfad“ am Weltbaum mit dem dritten Mobbmob; zwei Einstiege in einem Build: reguläres Spiel (v1-zyklus1/) und getrennter Praxistest-Spielstand (v1-zyklus1/?stand=praxistest)",
+   "pruefung": "Spielinhalt gleich dem geprüften Stand 6514f3ab (Unterschied nur Dokumente): Abschlussstufe bestanden (14 Prüfungen auf 829a61d8, Eingabeprüfung einzeln auf 6514f3ab). Auf 0a74b464 Einheitentests 1104 bestanden, Wächter ohne Zunahme. Bau aus dem Übernahmestand; Browserstart beider Einstiege, Weiterführung eines Spielstands aus Build b0d26fc639 und Neustart bestanden. Gerätetest steht aus.",
+   "ordner": "v1-zyklus1",
+   "archiviert": "2026-12-26",
+   "archiv_commit": "6fb6933c4d2146b6fec88b95eadb3c464d11dde9",
+   "ersetzt_durch": "testzyklus2",
+   "grund": "älteste ungeschützte Version"
   }
  ]
 }

@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-26: `v1-zyklus1/` (Build `1467ada901`, V1-UI, Quellstand `entwicklung/ap21-basis` `0a74b464`) – ersetzt durch `testzyklus2/` (älteste ungeschützte Version).
 - Archiviert am 2026-12-25: `v1-klang/` Build `ad9155ab33` (F7b, Quellstand `entwicklung/ap21-basis` `d7cb5220`) als `v1-klang-ad9155ab33/` – Inhalt ersetzt durch Build `5fc769c74c`.
 - Archiviert am 2026-12-25: `v1-klang/` Build `b2f3075e65` (F7b, Quellstand `entwicklung/ap21-basis` `68a77b75`) als `v1-klang-b2f3075e65/` – Inhalt ersetzt durch Build `ad9155ab33`.
 - Archiviert am 2026-12-25: `v1-klang/` Build `84438684d8` (F7b, Quellstand `entwicklung/ap21-basis` `67f5d198`) als `v1-klang-84438684d8/` – Inhalt ersetzt durch Build `b2f3075e65`.
