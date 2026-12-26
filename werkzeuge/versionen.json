@@ -67,6 +67,19 @@
    "schutz": "",
    "titel": "V1 Zyklus 1 mit Musik und Klang, Geschichte vertont bis zum Erwachen des Weltbaums, „Tippen zum Starten“ (Freigabe 25.12.2026 19:33): zwei Einstiege in einem Build – reguläres Spiel (v1-klang/) und getrennter Praxistest-Spielstand (v1-klang/?stand=praxistest); Spielstände werden weitergeführt",
    "pruefung": "Einführung am Rechner im Browser (Chrome, kein iOS-Safari) vollständig durchgespielt: festgehaltener Klang höchstens 32 MB, danach 5 bis 8 MB, keine Lücken; 41 Moduswechsel höchstens 7 MB. 1112 Einheitentests, Ablauf-, Zyklus-, Zyklusabschluss-, Vorbereitungs-, Erstbild- und Statikprüfung bestanden (d7cb5220); danach nur der Windpegel geändert, Einheitentests und Browserstart erneut bestanden (ca92b4a6). Abschlussstufe nicht vollständig; Hör- und Gerätetest durch den Auftraggeber."
+  },
+  "testzyklus2": {
+   "ap": "Testzyklus 2",
+   "datum": "2026-12-26T20:45:00",
+   "build": "eb8844574b",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/zyklus2-testversion",
+    "commit": "128c25a8"
+   },
+   "schutz": "",
+   "titel": "Testzyklus 2 (nicht offiziell, Auftrag 26.12.2026 16:12): zwei Einstiege in einem Build – Übergang und Beginn von Zyklus 2 (testzyklus2/) und Stand vor dem Hüter Ringhorn mit allen neun Formen (testzyklus2/?stand=praxistest); eigene Spielstände, nur Deutsch",
+   "pruefung": "Projektprüfung 1213 von 1213 Tests, ci_lokal entwicklung bestanden; Gesamtdurchlauf beider Zyklen mit 30 echten Labyrinthfahrten und abgeschlossener Zyklus-1-Spielstand bestanden; Browserstart beider Einstiege am Rechner bestanden. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest (Bildrate, Speicher, Ladezeit, Gefühl) steht aus."
   }
  },
  "archiviert": [
