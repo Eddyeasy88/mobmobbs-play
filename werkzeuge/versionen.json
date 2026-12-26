@@ -57,16 +57,16 @@
   },
   "testzyklus2": {
    "ap": "Testzyklus 2",
-   "datum": "2026-12-26T20:45:00",
-   "build": "eb8844574b",
+   "datum": "2026-12-26T21:45:00",
+   "build": "9a02b24cfc",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/zyklus2-testversion",
-    "commit": "128c25a8"
+    "commit": "d4f6f9db"
    },
    "schutz": "",
-   "titel": "Testzyklus 2 (nicht offiziell, Auftrag 26.12.2026 16:12): zwei Einstiege in einem Build – Übergang und Beginn von Zyklus 2 (testzyklus2/) und Stand vor dem Hüter Ringhorn mit allen neun Formen (testzyklus2/?stand=praxistest); eigene Spielstände, nur Deutsch",
-   "pruefung": "Projektprüfung 1213 von 1213 Tests, ci_lokal entwicklung bestanden; Gesamtdurchlauf beider Zyklen mit 30 echten Labyrinthfahrten und abgeschlossener Zyklus-1-Spielstand bestanden; Browserstart beider Einstiege am Rechner bestanden. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest (Bildrate, Speicher, Ladezeit, Gefühl) steht aus."
+   "titel": "Testzyklus 2 (nicht offiziell, Auftrag 26.12.2026 16:12): zwei Einstiege in einem Build – Übergang und Beginn von Zyklus 2 (testzyklus2/) und Stand vor dem Hüter Ringhorn mit allen neun Formen (testzyklus2/?stand=praxistest); eigene Spielstände, nur Deutsch; seit 21:24 zusätzlich vor dem Hüter von Zyklus 1 (?stand=hueter1) und vor dem letzten Hütersieg (?stand=hueter1_letzter)",
+   "pruefung": "Projektprüfung 1213 von 1213 Tests, ci_lokal entwicklung bestanden; Gesamtdurchlauf beider Zyklen mit 30 echten Labyrinthfahrten und abgeschlossener Zyklus-1-Spielstand bestanden; Browserstart beider Einstiege am Rechner bestanden. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest (Bildrate, Speicher, Ladezeit, Gefühl) steht aus. Neue Teststände: automatischer Durchlauf ab beiden Ständen bis Ende Zyklus 2 bestanden, Browserstart ?stand=hueter1 bestanden."
   }
  },
  "archiviert": [
@@ -920,6 +920,24 @@
    "archiv_commit": "6fb6933c4d2146b6fec88b95eadb3c464d11dde9",
    "ersetzt_durch": "testzyklus2",
    "grund": "älteste ungeschützte Version"
+  },
+  {
+   "ap": "Testzyklus 2",
+   "datum": "2026-12-26T20:45:00",
+   "build": "eb8844574b",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/zyklus2-testversion",
+    "commit": "128c25a8"
+   },
+   "schutz": "",
+   "titel": "Testzyklus 2 (nicht offiziell, Auftrag 26.12.2026 16:12): zwei Einstiege in einem Build – Übergang und Beginn von Zyklus 2 (testzyklus2/) und Stand vor dem Hüter Ringhorn mit allen neun Formen (testzyklus2/?stand=praxistest); eigene Spielstände, nur Deutsch",
+   "pruefung": "Projektprüfung 1213 von 1213 Tests, ci_lokal entwicklung bestanden; Gesamtdurchlauf beider Zyklen mit 30 echten Labyrinthfahrten und abgeschlossener Zyklus-1-Spielstand bestanden; Browserstart beider Einstiege am Rechner bestanden. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest (Bildrate, Speicher, Ladezeit, Gefühl) steht aus.",
+   "ordner": "testzyklus2-eb8844574b",
+   "archiviert": "2026-12-26",
+   "archiv_commit": "864a2fa24ce7ba0eda934db0935cb54a7bb30e3b",
+   "ersetzt_durch": "testzyklus2",
+   "grund": "Inhalt ersetzt"
   }
  ]
 }
