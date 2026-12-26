@@ -121,9 +121,9 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
-### Entwickler-Labyrinth, Stufe 4c (25.12.2026)
+### Entwickler-Labyrinth, Stufe 5a (26.12.2026)
 
-Ordner `entwickler-labyrinth/` (Build `f77426adab`, Branch `entwicklung/entwickler-labyrinth` `caa68157`): interne Testräume 01 bis 49 (vier Seiten) zum
+Ordner `entwickler-labyrinth/` (Build `3a4df02f20`, Branch `entwicklung/entwickler-labyrinth` `be1c6b34`): interne Testräume 01 bis 99 (acht Seiten) zum
 Praxistest, nicht Teil des Hauptspiels, speichert keinen Spielfortschritt. Leitfaden: `design/entwickler_labyrinth/praxistest.md` im
 Entwicklungs-Repository. Link: https://eddyeasy88.github.io/mobmobbs-play/entwickler-labyrinth/
 
