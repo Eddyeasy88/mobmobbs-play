@@ -51,9 +51,10 @@
     "zweig": "entwicklung/faehigkeiten-testversion",
     "commit": "70027a4b"
    },
-   "schutz": "",
+   "schutz": "geschuetzt",
    "titel": "Entwickler-Labyrinth – Fähigkeiten, Wirkungen und Wechselwirkungen (Nachtauftrag 26.12.2026 23:45): Räume 01 bis 99, 101 bis 113 und 67 neue Räume 201 bis 605 in sechs Kategorien, 52 Testfähigkeiten frei wählbar; nur Deutsch; speichert keinen Spielfortschritt; nicht im Hauptspiel",
-   "pruefung": "Fähigkeitenprüfung aller 67 Räume in drei Stufen mit Gegenprobe, Umgehungen, Neustart und Sturz bestanden; 44 von 44 Wirkungen einzeln belegt; Raumprüfung 01 bis 113 mit denselben 8 Abweichungen wie vor der Änderung (Räume 101, 109, 110, 112), sonst gleich; Levelprüfung der 12 regulären Labyrinthe wie vor der Änderung (3 Level mit bekannter Partnermeldung). Einheitentests 1219 bestanden, 12 Prüfungen rot in einem Test (neue Bausteine ohne bestätigte Gestaltung, bewusst nicht angepasst). Unabhängige Zweitprüfung, Befunde behoben. Browserstart und Bedienung am Rechner bestanden. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus."
+   "pruefung": "Fähigkeitenprüfung aller 67 Räume in drei Stufen mit Gegenprobe, Umgehungen, Neustart und Sturz bestanden; 44 von 44 Wirkungen einzeln belegt; Raumprüfung 01 bis 113 mit denselben 8 Abweichungen wie vor der Änderung (Räume 101, 109, 110, 112), sonst gleich; Levelprüfung der 12 regulären Labyrinthe wie vor der Änderung (3 Level mit bekannter Partnermeldung). Einheitentests 1219 bestanden, 12 Prüfungen rot in einem Test (neue Bausteine ohne bestätigte Gestaltung, bewusst nicht angepasst). Unabhängige Zweitprüfung, Befunde behoben. Browserstart und Bedienung am Rechner bestanden. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus.",
+   "_schutz_grund": "Auftrag 27.12.2026 11:14: „Bestehende Nachtprojekte und Versuchsergebnisse vollständig erhalten.“"
   },
   "entwickler-duellarena": {
    "ap": "Entwickler-Duellarena",
@@ -64,9 +65,36 @@
     "zweig": "entwicklung/entwickler-duellarena",
     "commit": "2d166739"
    },
-   "schutz": "",
+   "schutz": "geschuetzt",
    "titel": "Entwickler-Duellarena (Nachtauftrag 26.12.2026): 73 Testfähigkeiten, 45 Einzelwirkungen, 48 Wechselwirkungen; speichert nichts, nicht im Hauptspiel; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
-   "pruefung": "Projektprüfung 1219 von 1219 Tests; jede Fähigkeit, jede Wechselwirkung mit Gegenprobe, Verhaltensprüfung, 120 Zufallsduelle und KI-Turnier; Browserstart lokal (Chrome im iPhone-Format, Touch und simulierte Neigung). Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus. Neubau 27.12.2026: Rückfallpaket ui_rueckfall.pck ergänzt (Startfehler iPhone 08:47); Start des veröffentlichten Ordners ohne ASTC geprüft."
+   "pruefung": "Projektprüfung 1219 von 1219 Tests; jede Fähigkeit, jede Wechselwirkung mit Gegenprobe, Verhaltensprüfung, 120 Zufallsduelle und KI-Turnier; Browserstart lokal (Chrome im iPhone-Format, Touch und simulierte Neigung). Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus. Neubau 27.12.2026: Rückfallpaket ui_rueckfall.pck ergänzt (Startfehler iPhone 08:47); Start des veröffentlichten Ordners ohne ASTC geprüft.",
+   "_schutz_grund": "Auftrag 27.12.2026 11:14: „Bestehende Nachtprojekte und Versuchsergebnisse vollständig erhalten.“"
+  },
+  "probe-a-wasser": {
+   "ap": "Probe A",
+   "datum": "2026-12-27T14:30:00",
+   "build": "ecafea4539",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/probe-a-wasser",
+    "commit": "655727fa"
+   },
+   "schutz": "",
+   "titel": "Probe A Wasser (Freigabe 27.12.2026 11:14): vier Räume, eine Fähigkeit, Platsch in drei Formen; speichert nichts; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
+   "pruefung": "Alle vier Räume in drei Stufen, drei Formen, Gegenprobe ohne Fähigkeit und zusammenhängender Lauf bestanden; Projektprüfung 1219 bestanden, 12 bekannte rote Prüfungen des Nachtprojekts; Browserstart, Raumstart und Rollen im iPhone-Format bestanden. Gerätetest steht aus."
+  },
+  "probe-d-steckbrief": {
+   "ap": "Probe D",
+   "datum": "2026-12-27T14:30:00",
+   "build": "8838ebfc1c",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/probe-d-steckbrief",
+    "commit": "e1d76327"
+   },
+   "schutz": "",
+   "titel": "Probe D Fähigkeiten-Steckbrief (Freigabe 27.12.2026 11:14): Knoten der Erkenntnis mit 19 Steckbriefen; eigener Prüfspielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
+   "pruefung": "Alle Steckbriefe, automatische Übernahme geänderter Werte und neuer Regeln bestanden; Projektprüfung 1219 von 1219; Browserstart und Bedienung im iPhone-Format bestanden. Gerätetest steht aus."
   }
  },
  "archiviert": [
