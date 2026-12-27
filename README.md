@@ -124,6 +124,12 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
+### Entwickler-Duellarena (27.12.2026)
+
+Ordner `entwickler-duellarena/` (Build `51afbf6d36`, Branch `entwicklung/entwickler-duellarena` `ee11b6a3`): interne Testumgebung für 73 Duellfähigkeiten, nicht Teil des
+Hauptspiels, speichert nichts. Sie lädt Engine und Schriften aus `erweiterungstest-ap14-k2/` und startet ohne diesen Ordner nicht. Unterlagen:
+`design/entwickler_duellarena/` im Entwicklungs-Repository. Link: https://eddyeasy88.github.io/mobmobbs-play/entwickler-duellarena/
+
 ### Entwickler-Labyrinth – Fähigkeiten, Wirkungen und Wechselwirkungen (27.12.2026)
 
 Ordner `entwickler-labyrinth-faehigkeiten/` (Build `fbb3545de8`, Branch `entwicklung/faehigkeiten-testversion` `70027a4b`): interne Testversion mit 67 neuen Räumen

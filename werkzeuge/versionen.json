@@ -67,6 +67,19 @@
    "schutz": "",
    "titel": "Entwickler-Labyrinth – Fähigkeiten, Wirkungen und Wechselwirkungen (Nachtauftrag 26.12.2026 23:45): Räume 01 bis 99, 101 bis 113 und 67 neue Räume 201 bis 605 in sechs Kategorien, 52 Testfähigkeiten frei wählbar; nur Deutsch; speichert keinen Spielfortschritt; nicht im Hauptspiel",
    "pruefung": "Fähigkeitenprüfung aller 67 Räume in drei Stufen mit Gegenprobe, Umgehungen, Neustart und Sturz bestanden; 44 von 44 Wirkungen einzeln belegt; Raumprüfung 01 bis 113 mit denselben 8 Abweichungen wie vor der Änderung (Räume 101, 109, 110, 112), sonst gleich; Levelprüfung der 12 regulären Labyrinthe wie vor der Änderung (3 Level mit bekannter Partnermeldung). Einheitentests 1219 bestanden, 12 Prüfungen rot in einem Test (neue Bausteine ohne bestätigte Gestaltung, bewusst nicht angepasst). Unabhängige Zweitprüfung, Befunde behoben. Browserstart und Bedienung am Rechner bestanden. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus."
+  },
+  "entwickler-duellarena": {
+   "ap": "Entwickler-Duellarena",
+   "datum": "2026-12-27T03:10:00",
+   "build": "51afbf6d36",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/entwickler-duellarena",
+    "commit": "ee11b6a3"
+   },
+   "schutz": "",
+   "titel": "Entwickler-Duellarena (Nachtauftrag 26.12.2026): 73 Testfähigkeiten, 45 Einzelwirkungen, 48 Wechselwirkungen; speichert nichts, nicht im Hauptspiel; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
+   "pruefung": "Projektprüfung 1219 von 1219 Tests; jede Fähigkeit, jede Wechselwirkung mit Gegenprobe, Verhaltensprüfung, 120 Zufallsduelle und KI-Turnier; Browserstart lokal (Chrome im iPhone-Format, Touch und simulierte Neigung). Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus."
   }
  },
  "archiviert": [
