@@ -70,19 +70,6 @@
    "pruefung": "Projektprüfung 1219 von 1219 Tests; jede Fähigkeit, jede Wechselwirkung mit Gegenprobe, Verhaltensprüfung, 120 Zufallsduelle und KI-Turnier; Browserstart lokal (Chrome im iPhone-Format, Touch und simulierte Neigung). Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus. Neubau 27.12.2026: Rückfallpaket ui_rueckfall.pck ergänzt (Startfehler iPhone 08:47); Start des veröffentlichten Ordners ohne ASTC geprüft.",
    "_schutz_grund": "Auftrag 27.12.2026 11:14: „Bestehende Nachtprojekte und Versuchsergebnisse vollständig erhalten.“"
   },
-  "probe-d-steckbrief": {
-   "ap": "Probe D",
-   "datum": "2026-12-27T14:30:00",
-   "build": "8838ebfc1c",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/probe-d-steckbrief",
-    "commit": "e1d76327"
-   },
-   "schutz": "",
-   "titel": "Probe D Fähigkeiten-Steckbrief (Freigabe 27.12.2026 11:14): Knoten der Erkenntnis mit 19 Steckbriefen; eigener Prüfspielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
-   "pruefung": "Alle Steckbriefe, automatische Übernahme geänderter Werte und neuer Regeln bestanden; Projektprüfung 1219 von 1219; Browserstart und Bedienung im iPhone-Format bestanden. Gerätetest steht aus."
-  },
   "probe-b-erkundung": {
    "ap": "Probe B",
    "datum": "2026-12-27T20:30:00",
@@ -1019,6 +1006,24 @@
    "archiviert": "2026-12-27",
    "archiv_commit": "1f02fdb89110d2a00e6598be4fae8639bca1e536",
    "eingestellt": "auf dem iPhone geprüft und bestätigt 27.12.2026 14:20, Platz für Probe B; Build bleibt im Zweig archiv, Quellstand im Zweig entwicklung/probe-a-wasser",
+   "grund": "Arbeitspaket eingestellt"
+  },
+  {
+   "ap": "Probe D",
+   "datum": "2026-12-27T14:30:00",
+   "build": "8838ebfc1c",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/probe-d-steckbrief",
+    "commit": "e1d76327"
+   },
+   "schutz": "",
+   "titel": "Probe D Fähigkeiten-Steckbrief (Freigabe 27.12.2026 11:14): Knoten der Erkenntnis mit 19 Steckbriefen; eigener Prüfspielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
+   "pruefung": "Alle Steckbriefe, automatische Übernahme geänderter Werte und neuer Regeln bestanden; Projektprüfung 1219 von 1219; Browserstart und Bedienung im iPhone-Format bestanden. Gerätetest steht aus.",
+   "ordner": "probe-d-steckbrief",
+   "archiviert": "2026-12-27",
+   "archiv_commit": "6ddd197924bb43573cbfde169c253ccbf4cbfc86",
+   "eingestellt": "Probe D vom Auftraggeber geprüft und als Grundlage bestätigt (27.12.2026 14:20); Platz für die Verbundprobe B und C",
    "grund": "Arbeitspaket eingestellt"
   }
  ]
