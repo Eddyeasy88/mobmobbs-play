@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-27: `probe-a-wasser/` (Build `ecafea4539`, Probe A, Quellstand `entwicklung/probe-a-wasser` `655727fa`) – Probe A eingestellt (auf dem iPhone geprüft und bestätigt 27.12.2026 14:20, Platz für Probe B; Build bleibt im Zweig archiv, Quellstand im Zweig entwicklung/probe-a-wasser).
 - Automatisch archiviert am 2026-12-27: `v1-klang/` (Build `5fc769c74c`, F7b, Quellstand `entwicklung/ap21-basis` `ca92b4a6`) – ersetzt durch `entwickler-duellarena/` (älteste ungeschützte Version).
 - Automatisch archiviert am 2026-12-27: `entwickler-labyrinth/` (Build `3a4df02f20`, AP23, Quellstand `entwicklung/entwickler-labyrinth` `be1c6b34`) – ersetzt durch `entwickler-labyrinth-faehigkeiten/` (älter, gleiches Arbeitspaket).
 - Archiviert am 2026-12-26: `testzyklus2/` Build `eb8844574b` als `testzyklus2-eb8844574b/` – Inhalt ersetzt durch Build `9a02b24cfc`.
