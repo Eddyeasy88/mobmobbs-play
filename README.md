@@ -127,7 +127,7 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ### Entwickler-Duellarena (27.12.2026)
 
-Ordner `entwickler-duellarena/` (Build `51afbf6d36`, Branch `entwicklung/entwickler-duellarena` `ee11b6a3`): interne Testumgebung für 73 Duellfähigkeiten, nicht Teil des
+Ordner `entwickler-duellarena/` (Build `e972db80c3`, Branch `entwicklung/entwickler-duellarena` `2d166739`): interne Testumgebung für 73 Duellfähigkeiten, nicht Teil des
 Hauptspiels, speichert nichts. Sie lädt Engine und Schriften aus `erweiterungstest-ap14-k2/` und startet ohne diesen Ordner nicht. Unterlagen:
 `design/entwickler_duellarena/` im Entwicklungs-Repository. Link: https://eddyeasy88.github.io/mobmobbs-play/entwickler-duellarena/
 

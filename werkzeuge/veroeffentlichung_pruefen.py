@@ -15,6 +15,7 @@ Regeln (Obergrenzen seit 02.12.2026, automatische Verwaltung seit 09.12.2026, ve
     Quellcode oder dessen Versionsgeschichte.
   * Die neue Version muss vollständig gebaut und geprüft sein (Eintrag mit „pruefung“, version.json passt zum Build),
     bevor etwas ersetzt wird.
+  * Jede Testversion enthält ui_rueckfall.pck, sonst startet sie nicht auf dem iPhone (seit 27.12.2026 geprüft).
   * Rückfrage beim Auftraggeber nur, wenn die Obergrenzen ohne Entfernen geschützter Versionen nicht einzuhalten sind
     (Rückgabe 2).
 
@@ -113,6 +114,10 @@ def pruefen(commit: str = "HEAD") -> int:
     if gesamt > MAX_BYTES:
         fehler.append(f"Seite zu groß ({gesamt / 1e6:.1f} MB > {MAX_BYTES / 1e6:.0f} MB)")
     fehler += verzeichnis_fehler(verzeichnis_lesen(commit), versionen)
+    dateien = set(git("ls-tree", "-r", "--name-only", commit).splitlines())
+    for o in sorted(versionen):                      # iPhone meldet im Browser kein ASTC: ohne das Paket startet dort nichts
+        if f"{o}/ui_rueckfall.pck" not in dateien:
+            fehler.append(f"{o}: ui_rueckfall.pck fehlt – startet nicht auf dem iPhone")
     if fehler:
         print("NICHT ZULÄSSIG: " + "; ".join(fehler) + " – ältere Versionen mit „verwalten“ in den Zweig archiv verschieben.")
         return 1

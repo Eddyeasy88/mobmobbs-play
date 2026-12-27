@@ -57,16 +57,16 @@
   },
   "entwickler-duellarena": {
    "ap": "Entwickler-Duellarena",
-   "datum": "2026-12-27T03:10:00",
-   "build": "51afbf6d36",
+   "datum": "2026-12-27T08:55:00",
+   "build": "e972db80c3",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/entwickler-duellarena",
-    "commit": "ee11b6a3"
+    "commit": "2d166739"
    },
    "schutz": "",
    "titel": "Entwickler-Duellarena (Nachtauftrag 26.12.2026): 73 Testfähigkeiten, 45 Einzelwirkungen, 48 Wechselwirkungen; speichert nichts, nicht im Hauptspiel; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
-   "pruefung": "Projektprüfung 1219 von 1219 Tests; jede Fähigkeit, jede Wechselwirkung mit Gegenprobe, Verhaltensprüfung, 120 Zufallsduelle und KI-Turnier; Browserstart lokal (Chrome im iPhone-Format, Touch und simulierte Neigung). Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus."
+   "pruefung": "Projektprüfung 1219 von 1219 Tests; jede Fähigkeit, jede Wechselwirkung mit Gegenprobe, Verhaltensprüfung, 120 Zufallsduelle und KI-Turnier; Browserstart lokal (Chrome im iPhone-Format, Touch und simulierte Neigung). Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus. Neubau 27.12.2026: Rückfallpaket ui_rueckfall.pck ergänzt (Startfehler iPhone 08:47); Start des veröffentlichten Ordners ohne ASTC geprüft."
   }
  },
  "archiviert": [
