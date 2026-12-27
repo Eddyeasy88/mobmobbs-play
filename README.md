@@ -123,6 +123,12 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
+### Entwickler-Labyrinth – Fähigkeiten, Wirkungen und Wechselwirkungen (27.12.2026)
+
+Ordner `entwickler-labyrinth-faehigkeiten/` (Build `fbb3545de8`, Branch `entwicklung/faehigkeiten-testversion` `70027a4b`): interne Testversion mit 67 neuen Räumen
+und allen Räumen 01 bis 99, nicht Teil des Hauptspiels, speichert keinen Spielfortschritt. Beschreibung: `design/entwickler_labyrinth/faehigkeiten_baukasten.md` im
+Entwicklungs-Repository. Link: https://eddyeasy88.github.io/mobmobbs-play/entwickler-labyrinth-faehigkeiten/
+
 ### Entwickler-Labyrinth, Stufe 5a (26.12.2026)
 
 Ordner `entwickler-labyrinth/` (Build `3a4df02f20`, Branch `entwicklung/entwickler-labyrinth` `be1c6b34`): interne Testräume 01 bis 99 (acht Seiten) zum
