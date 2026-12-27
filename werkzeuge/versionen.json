@@ -85,16 +85,16 @@
   },
   "probe-b-erkundung": {
    "ap": "Probe B",
-   "datum": "2026-12-27T17:30:00",
-   "build": "df97a3d8a5",
+   "datum": "2026-12-27T20:30:00",
+   "build": "3076561de0",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/probe-b-erkundung",
-    "commit": "4b909491"
+    "commit": "9dc8a0bc"
    },
    "schutz": "",
-   "titel": "Probe B Erkundung und Rückkehr (Freigabe 27.12.2026 14:20): vier Räume, Platsch mit zwei frei wählbaren Partnern aus fünf Arten, fünf Entdeckungen, Kartenzeichen; eigene kleine Speicherdatei; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
-   "pruefung": "Hauptweg ohne Partner in drei Stufen, jeder Partnerweg, alle zehn Teams, Sichern und Laden, nachträglich ergänzte Kammer bestanden; Projektprüfung 1218 bestanden, 12 bekannte rote Prüfungen des Nachtprojekts, zwei weitere behoben und nachgeprüft; Browserstart bis ins Spiel und Karte im iPhone-Format bestanden. Gerätetest steht aus."
+   "titel": "Probe B Erkundung und Rückkehr, Korrektur (Auftrag 27.12.2026 17:01): Fähigkeitstaste berichtigt, Element-Bodentasten in vier Bauformen, Grollfels Kristall; eigene kleine Speicherdatei; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
+   "pruefung": "Alle zehn Teams per Berührung über die Oberfläche (Auswahl, Taste, gesperrte Stellen, Neustart, zweiter Lauf, Teamwechsel) bestanden, Gegenprobe mit alter Taste schlägt an; Projektprüfung 1219 bestanden, 12 bekannte rote Prüfungen des Nachtprojekts; Browserfassung bis zum ersten Löschen gespielt. Gerätetest steht aus."
   }
  },
  "archiviert": [
