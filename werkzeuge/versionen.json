@@ -82,6 +82,19 @@
    "schutz": "",
    "titel": "Probe B Erkundung und Rückkehr, Korrektur (Auftrag 27.12.2026 17:01): Fähigkeitstaste berichtigt, Element-Bodentasten in vier Bauformen, Grollfels Kristall; eigene kleine Speicherdatei; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
    "pruefung": "Alle zehn Teams per Berührung über die Oberfläche (Auswahl, Taste, gesperrte Stellen, Neustart, zweiter Lauf, Teamwechsel) bestanden, Gegenprobe mit alter Taste schlägt an; Projektprüfung 1219 bestanden, 12 bekannte rote Prüfungen des Nachtprojekts; Browserfassung bis zum ersten Löschen gespielt. Gerätetest steht aus."
+  },
+  "probe-bc-verbund": {
+   "ap": "Probe B",
+   "datum": "2026-12-27T22:20:00",
+   "build": "1044099e62",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/probe-bc-verbund",
+    "commit": "e2beaa3c"
+   },
+   "schutz": "",
+   "titel": "Probe B und C verbunden (Auftrag 27.12.2026 20:04): Teamwahl auf der Wurzelkarte, Wurzelreise, Inselverschönerungen aus Entdeckungen, Mobbmobs nutzen sie; eigener Prüf-Spielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
+   "pruefung": "Ganzer Kreislauf per Berührung (drei Reisen, drei Gestaltungen, Wechsel, Neustart) bestanden; Sitzprüfung aller 18 Formen auf allen Plätzen und Erweiterungsprüfung bestanden; Projektprüfung: nur die 12 bekannten roten Prüfungen des Nachtprojekts; Browserfassung mit Labyrinthstart und Entstehen auf der Insel gespielt. Gerätetest steht aus."
   }
  },
  "archiviert": [
