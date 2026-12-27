@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-27: `entwickler-labyrinth/` (Build `3a4df02f20`, AP23, Quellstand `entwicklung/entwickler-labyrinth` `be1c6b34`) – ersetzt durch `entwickler-labyrinth-faehigkeiten/` (älter, gleiches Arbeitspaket).
 - Archiviert am 2026-12-26: `testzyklus2/` Build `eb8844574b` als `testzyklus2-eb8844574b/` – Inhalt ersetzt durch Build `9a02b24cfc`.
 - Automatisch archiviert am 2026-12-26: `v1-zyklus1/` (Build `1467ada901`, V1-UI, Quellstand `entwicklung/ap21-basis` `0a74b464`) – ersetzt durch `testzyklus2/` (älteste ungeschützte Version).
 - Archiviert am 2026-12-25: `v1-klang/` Build `ad9155ab33` (F7b, Quellstand `entwicklung/ap21-basis` `d7cb5220`) als `v1-klang-ad9155ab33/` – Inhalt ersetzt durch Build `5fc769c74c`.

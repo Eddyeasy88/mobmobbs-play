@@ -29,19 +29,6 @@
    "pruefung": "Projektprüfung 862/862 (check_project bestanden); Spieltakt-Prüfung inkl. Takt-Wahl bestanden; Bausteinfingerabdrücke 7/7 gleich; kd_bilder bestanden; Funktionslauf am Rechner f7_moos/f7_grotte/f7_wolke bestanden (Arena je Schritt geprüft); Bau aus sauberem Arbeitsbaum 56b634e mit M2_TESTINHALTE=1 M2_DUELL_ARENA=pruefarena_916,pruefarena_914,pruefarena_915 M2_TAKT_WAHL=1 M2_PRAXISTEST_VARIANTE=f7_sicht; Browserstart lokal (Chrome im iPhone-Format, Software-Grafik) bestanden, auch nach erneutem Laden; Takt-Wahl wirksam (regulär M2_TAKT=30, ?takt=frei M2_TAKT=0); ersetzt Build 6d0edf97a3 desselben Tages (zusätzlich Arbeitszeit je Schritt im Protokoll)",
    "_schutz_grund": "F7-Messgrundlage (drei Geräteläufe 14.12.2026) – bleibt laut Auftrag 12:34 erhalten"
   },
-  "entwickler-labyrinth": {
-   "ap": "AP23",
-   "datum": "2026-12-26T08:44:00",
-   "build": "3a4df02f20",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/entwickler-labyrinth",
-    "commit": "be1c6b34"
-   },
-   "schutz": "",
-   "titel": "Entwickler-Labyrinth, Stufe 5a – Testversion zum Praxistest (Auftrag 25.12.2026 23:17, Freigabe 26.12.2026 08:23): acht Seiten mit Räumen 01 bis 99, neu 50 Herausforderungen (Räume 50 bis 99); speichert keinen Spielfortschritt; nicht im Hauptspiel",
-   "pruefung": "Projektprüfung 1155 von 1155 Tests, Raumprüfung bei 60 Bildern/s (alle 99 Räume) und 30 Bildern/s (Räume 50 bis 99), alle acht Seiten im Verbund, Levelprüfung 12 von 12 regulären Labyrinthen (Spielstand cbe0ec32, danach nur Übersetzungsstand). Bau aus sauberem Arbeitsbaum be1c6b34; Browserstart lokal, Räume 50, 54, 60, 66, 67, 87, 90, 97, 99 geöffnet. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus."
-  },
   "v1-klang": {
    "ap": "F7b",
    "datum": "2026-12-25T22:30:00",
@@ -951,6 +938,24 @@
    "archiv_commit": "864a2fa24ce7ba0eda934db0935cb54a7bb30e3b",
    "ersetzt_durch": "testzyklus2",
    "grund": "Inhalt ersetzt"
+  },
+  {
+   "ap": "AP23",
+   "datum": "2026-12-26T08:44:00",
+   "build": "3a4df02f20",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/entwickler-labyrinth",
+    "commit": "be1c6b34"
+   },
+   "schutz": "",
+   "titel": "Entwickler-Labyrinth, Stufe 5a – Testversion zum Praxistest (Auftrag 25.12.2026 23:17, Freigabe 26.12.2026 08:23): acht Seiten mit Räumen 01 bis 99, neu 50 Herausforderungen (Räume 50 bis 99); speichert keinen Spielfortschritt; nicht im Hauptspiel",
+   "pruefung": "Projektprüfung 1155 von 1155 Tests, Raumprüfung bei 60 Bildern/s (alle 99 Räume) und 30 Bildern/s (Räume 50 bis 99), alle acht Seiten im Verbund, Levelprüfung 12 von 12 regulären Labyrinthen (Spielstand cbe0ec32, danach nur Übersetzungsstand). Bau aus sauberem Arbeitsbaum be1c6b34; Browserstart lokal, Räume 50, 54, 60, 66, 67, 87, 90, 97, 99 geöffnet. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus.",
+   "ordner": "entwickler-labyrinth",
+   "archiviert": "2026-12-27",
+   "archiv_commit": "138d51a31490ba190f3cf73e7fdeae226a3a5569",
+   "ersetzt_durch": "entwickler-labyrinth-faehigkeiten",
+   "grund": "älter, gleiches Arbeitspaket"
   }
  ]
 }
