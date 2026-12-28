@@ -82,6 +82,19 @@
    "schutz": "",
    "titel": "Probe B und C verbunden (Auftrag 27.12.2026 20:04): Teamwahl auf der Wurzelkarte, Wurzelreise, Inselverschönerungen aus Entdeckungen, Mobbmobs nutzen sie; eigener Prüf-Spielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
    "pruefung": "Ganzer Kreislauf per Berührung (drei Reisen, drei Gestaltungen, Wechsel, Neustart) bestanden; Sitzprüfung aller 18 Formen auf allen Plätzen und Erweiterungsprüfung bestanden; Projektprüfung: nur die 12 bekannten roten Prüfungen des Nachtprojekts; Browserfassung mit Labyrinthstart und Entstehen auf der Insel gespielt. Gerätetest steht aus."
+  },
+  "schatzwaechter-klimperich": {
+   "ap": "Probe B",
+   "datum": "2026-12-28T05:30:00",
+   "build": "00b05906db",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/probe-schatzwaechter",
+    "commit": "e485ae42"
+   },
+   "schutz": "",
+   "titel": "Schatzwächter Klimperich (Auftrag 27.12.2026 23:40): verbundene Probe B und C, dazu Nebenlabyrinth „Unter der Wurzel“, Begegnung, Kugelduell im Thronsaal, Raumbild; eigener Prüf-Spielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
+   "pruefung": "Ganzer Kreislauf per Berührung am ausgelieferten Paket (Vorlagenprogramm) bestanden, dazu Abbruch vor der Übergabe und Verlassen nach dem Sieg; Anhalten 8 Wechsel ohne Speicherzuwachs; Fairness-, Erweiterungs- und Zweitprüfung; Projektprüfung: nur die 12 bekannten roten Prüfungen des Nachtprojekts; Browserfassung mit nachgeholter Übergabe, Insel und Duell gespielt. Gerätetest steht aus."
   }
  },
  "archiviert": [
