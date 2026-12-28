@@ -70,19 +70,6 @@
    "pruefung": "Projektprüfung 1219 von 1219 Tests; jede Fähigkeit, jede Wechselwirkung mit Gegenprobe, Verhaltensprüfung, 120 Zufallsduelle und KI-Turnier; Browserstart lokal (Chrome im iPhone-Format, Touch und simulierte Neigung). Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus. Neubau 27.12.2026: Rückfallpaket ui_rueckfall.pck ergänzt (Startfehler iPhone 08:47); Start des veröffentlichten Ordners ohne ASTC geprüft.",
    "_schutz_grund": "Auftrag 27.12.2026 11:14: „Bestehende Nachtprojekte und Versuchsergebnisse vollständig erhalten.“"
   },
-  "probe-bc-verbund": {
-   "ap": "Probe B",
-   "datum": "2026-12-27T22:20:00",
-   "build": "1044099e62",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/probe-bc-verbund",
-    "commit": "e2beaa3c"
-   },
-   "schutz": "",
-   "titel": "Probe B und C verbunden (Auftrag 27.12.2026 20:04): Teamwahl auf der Wurzelkarte, Wurzelreise, Inselverschönerungen aus Entdeckungen, Mobbmobs nutzen sie; eigener Prüf-Spielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
-   "pruefung": "Ganzer Kreislauf per Berührung (drei Reisen, drei Gestaltungen, Wechsel, Neustart) bestanden; Sitzprüfung aller 18 Formen auf allen Plätzen und Erweiterungsprüfung bestanden; Projektprüfung: nur die 12 bekannten roten Prüfungen des Nachtprojekts; Browserfassung mit Labyrinthstart und Entstehen auf der Insel gespielt. Gerätetest steht aus."
-  },
   "schatzwaechter-klimperich": {
    "ap": "Probe B",
    "datum": "2026-12-28T05:30:00",
@@ -1055,6 +1042,24 @@
    "archiviert": "2026-12-27",
    "archiv_commit": "e198bb13f3190204ce34e4111a1a872d55af3d78",
    "ersetzt_durch": "probe-bc-verbund",
+   "grund": "älter, gleiches Arbeitspaket"
+  },
+  {
+   "ap": "Probe B",
+   "datum": "2026-12-27T22:20:00",
+   "build": "1044099e62",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/probe-bc-verbund",
+    "commit": "e2beaa3c"
+   },
+   "schutz": "",
+   "titel": "Probe B und C verbunden (Auftrag 27.12.2026 20:04): Teamwahl auf der Wurzelkarte, Wurzelreise, Inselverschönerungen aus Entdeckungen, Mobbmobs nutzen sie; eigener Prüf-Spielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
+   "pruefung": "Ganzer Kreislauf per Berührung (drei Reisen, drei Gestaltungen, Wechsel, Neustart) bestanden; Sitzprüfung aller 18 Formen auf allen Plätzen und Erweiterungsprüfung bestanden; Projektprüfung: nur die 12 bekannten roten Prüfungen des Nachtprojekts; Browserfassung mit Labyrinthstart und Entstehen auf der Insel gespielt. Gerätetest steht aus.",
+   "ordner": "probe-bc-verbund",
+   "archiviert": "2026-12-28",
+   "archiv_commit": "cc1298e68fa0e7f7c4cdfd20edd937a277f3cd7b",
+   "ersetzt_durch": "schatzwaechter-klimperich",
    "grund": "älter, gleiches Arbeitspaket"
   }
  ]
