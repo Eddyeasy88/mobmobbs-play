@@ -72,15 +72,15 @@
   },
   "schatzwaechter-klimperich": {
    "ap": "Probe B",
-   "datum": "2026-12-28T17:30:00",
-   "build": "0780776a49",
+   "datum": "2026-12-28T18:00:00",
+   "build": "44661896af",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/probe-schatzwaechter",
-    "commit": "8833a8e9"
+    "commit": "b9dd5158"
    },
    "schutz": "",
-   "titel": "Schatzwächter Klimperich, Kampfregeln und Wirkungsblick (Auftrag 28.12.2026 14:18; vorherige Fassung: Build a958efc0fe): verbundene Probe B und C, dazu Nebenlabyrinth „Unter der Wurzel“, Begegnung, Kugelduell im Thronsaal, Raumbild; eigener Prüf-Spielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
+   "titel": "Schatzwächter Klimperich, Kampfregeln und Wirkungsblick (Aufträge 28.12.2026 14:18 und 16:38; vorherige Fassung: Build 0780776a49); mit ?stand=kammer eigener, stets frischer Teststand vor der Schatzkammer: verbundene Probe B und C, dazu Nebenlabyrinth „Unter der Wurzel“, Begegnung, Kugelduell im Thronsaal, Raumbild; eigener Prüf-Spielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
    "pruefung": "Ganzer Kreislauf, Kampfregeln und Wirkungsblick per Berührung am ausgelieferten Paket bestanden; Fairness-, Erweiterungs-, Anhalte- und Zweitprüfung; Projektprüfung: nur die 12 bekannten roten Prüfungen des Nachtprojekts; Browserfassung mit nachgeholter Übergabe, Insel und Duell gespielt. Gerätetest steht aus."
   }
  },
