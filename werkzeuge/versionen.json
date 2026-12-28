@@ -72,16 +72,16 @@
   },
   "schatzwaechter-klimperich": {
    "ap": "Probe B",
-   "datum": "2026-12-28T05:30:00",
-   "build": "6dbd166584",
+   "datum": "2026-12-28T14:00:00",
+   "build": "a958efc0fe",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/probe-schatzwaechter",
-    "commit": "3f60f350"
+    "commit": "5fd9eafa"
    },
    "schutz": "",
-   "titel": "Schatzwächter Klimperich (Auftrag 27.12.2026 23:40): verbundene Probe B und C, dazu Nebenlabyrinth „Unter der Wurzel“, Begegnung, Kugelduell im Thronsaal, Raumbild; eigener Prüf-Spielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
-   "pruefung": "Ganzer Kreislauf per Berührung am ausgelieferten Paket (Vorlagenprogramm) bestanden, dazu Abbruch vor der Übergabe und Verlassen nach dem Sieg; Anhalten 8 Wechsel ohne Speicherzuwachs; Fairness-, Erweiterungs- und Zweitprüfung; Projektprüfung: nur die 12 bekannten roten Prüfungen des Nachtprojekts; Browserfassung mit nachgeholter Übergabe, Insel und Duell gespielt. Gerätetest steht aus."
+   "titel": "Schatzwächter Klimperich, überarbeitet (Auftrag 28.12.2026 07:14; vorherige Fassung: Build 6dbd166584, Commit e30d615): verbundene Probe B und C, dazu Nebenlabyrinth „Unter der Wurzel“, Begegnung, Kugelduell im Thronsaal, Raumbild; eigener Prüf-Spielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
+   "pruefung": "Ganzer Kreislauf per Berührung am ausgelieferten Paket bestanden, dazu Abbruch und Sofortverlassen; 12 Spielweisen je 60 Duelle; Nebenlabyrinth mit ungenauem Fahrer; Fairness-, Erweiterungs-, Anhalte- und Zweitprüfung; Projektprüfung: nur die 12 bekannten roten Prüfungen des Nachtprojekts; Browserfassung mit nachgeholter Übergabe, Insel und Duell gespielt. Gerätetest steht aus."
   }
  },
  "archiviert": [
