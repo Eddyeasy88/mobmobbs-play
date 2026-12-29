@@ -42,20 +42,6 @@
    "titel": "Testzyklus 2 (nicht offiziell, Auftrag 26.12.2026 16:12): zwei Einstiege in einem Build – Übergang und Beginn von Zyklus 2 (testzyklus2/) und Stand vor dem Hüter Ringhorn mit allen neun Formen (testzyklus2/?stand=praxistest); eigene Spielstände, nur Deutsch; seit 21:24 zusätzlich vor dem Hüter von Zyklus 1 (?stand=hueter1) und vor dem letzten Hütersieg (?stand=hueter1_letzter)",
    "pruefung": "Projektprüfung 1213 von 1213 Tests, ci_lokal entwicklung bestanden; Gesamtdurchlauf beider Zyklen mit 30 echten Labyrinthfahrten und abgeschlossener Zyklus-1-Spielstand bestanden; Browserstart beider Einstiege am Rechner bestanden. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest (Bildrate, Speicher, Ladezeit, Gefühl) steht aus. Neue Teststände: automatischer Durchlauf ab beiden Ständen bis Ende Zyklus 2 bestanden, Browserstart ?stand=hueter1 bestanden."
   },
-  "entwickler-labyrinth-faehigkeiten": {
-   "ap": "AP23",
-   "datum": "2026-12-27T02:15:00",
-   "build": "fbb3545de8",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/faehigkeiten-testversion",
-    "commit": "70027a4b"
-   },
-   "schutz": "geschuetzt",
-   "titel": "Entwickler-Labyrinth – Fähigkeiten, Wirkungen und Wechselwirkungen (Nachtauftrag 26.12.2026 23:45): Räume 01 bis 99, 101 bis 113 und 67 neue Räume 201 bis 605 in sechs Kategorien, 52 Testfähigkeiten frei wählbar; nur Deutsch; speichert keinen Spielfortschritt; nicht im Hauptspiel",
-   "pruefung": "Fähigkeitenprüfung aller 67 Räume in drei Stufen mit Gegenprobe, Umgehungen, Neustart und Sturz bestanden; 44 von 44 Wirkungen einzeln belegt; Raumprüfung 01 bis 113 mit denselben 8 Abweichungen wie vor der Änderung (Räume 101, 109, 110, 112), sonst gleich; Levelprüfung der 12 regulären Labyrinthe wie vor der Änderung (3 Level mit bekannter Partnermeldung). Einheitentests 1219 bestanden, 12 Prüfungen rot in einem Test (neue Bausteine ohne bestätigte Gestaltung, bewusst nicht angepasst). Unabhängige Zweitprüfung, Befunde behoben. Browserstart und Bedienung am Rechner bestanden. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus.",
-   "_schutz_grund": "Auftrag 27.12.2026 11:14: „Bestehende Nachtprojekte und Versuchsergebnisse vollständig erhalten.“"
-  },
   "entwickler-duellarena": {
    "ap": "Entwickler-Duellarena",
    "datum": "2026-12-27T08:55:00",
@@ -70,18 +56,18 @@
    "pruefung": "Projektprüfung 1219 von 1219 Tests; jede Fähigkeit, jede Wechselwirkung mit Gegenprobe, Verhaltensprüfung, 120 Zufallsduelle und KI-Turnier; Browserstart lokal (Chrome im iPhone-Format, Touch und simulierte Neigung). Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus. Neubau 27.12.2026: Rückfallpaket ui_rueckfall.pck ergänzt (Startfehler iPhone 08:47); Start des veröffentlichten Ordners ohne ASTC geprüft.",
    "_schutz_grund": "Auftrag 27.12.2026 11:14: „Bestehende Nachtprojekte und Versuchsergebnisse vollständig erhalten.“"
   },
-  "schatzwaechter-klimperich": {
-   "ap": "Probe B",
-   "datum": "2026-12-28T18:00:00",
-   "build": "44661896af",
+  "phase1": {
+   "ap": "Phase 1",
+   "datum": "2026-12-29T12:00:00",
+   "build": "477136cb76",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/probe-schatzwaechter",
-    "commit": "b9dd5158"
+    "zweig": "integration/phase1",
+    "commit": "4d5bc6c2"
    },
    "schutz": "",
-   "titel": "Schatzwächter Klimperich, Kampfregeln und Wirkungsblick (Aufträge 28.12.2026 14:18 und 16:38; vorherige Fassung: Build 0780776a49); mit ?stand=kammer eigener, stets frischer Teststand vor der Schatzkammer: verbundene Probe B und C, dazu Nebenlabyrinth „Unter der Wurzel“, Begegnung, Kugelduell im Thronsaal, Raumbild; eigener Prüf-Spielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
-   "pruefung": "Ganzer Kreislauf, Kampfregeln und Wirkungsblick per Berührung am ausgelieferten Paket bestanden; Fairness-, Erweiterungs-, Anhalte- und Zweitprüfung; Projektprüfung: nur die 12 bekannten roten Prüfungen des Nachtprojekts; Browserfassung mit nachgeholter Übergabe, Insel und Duell gespielt. Gerätetest steht aus."
+   "titel": "Phase 1: Hauptspiel mit zusammengeführter Technik (Fundament, Zyklustechnik), berichtigter Fähigkeitstaste und Gerätetests; Einstiege: neues Spiel, ?stand=eigener (Kopie des Stands aus v1-zyklus1), ?stand=alles; Messländer nur im Gerätetest",
+   "pruefung": "1229 von 1229 Tests; Abschlussstufe der Prüfkette bestanden; Gesamtdurchläufe mit allen drei Startern; 52 Teststände alt/neu gleich; Labyrinthfahrten Schritt für Schritt verglichen; unabhängige Zweitprüfung mit behobenen Befunden; Browserstart der Einstiege am Rechner; Gerätetest offen"
   }
  },
  "archiviert": [
@@ -1061,6 +1047,43 @@
    "archiv_commit": "cc1298e68fa0e7f7c4cdfd20edd937a277f3cd7b",
    "ersetzt_durch": "schatzwaechter-klimperich",
    "grund": "älter, gleiches Arbeitspaket"
+  },
+  {
+   "ap": "Probe B",
+   "datum": "2026-12-28T18:00:00",
+   "build": "44661896af",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/probe-schatzwaechter",
+    "commit": "b9dd5158"
+   },
+   "schutz": "",
+   "titel": "Schatzwächter Klimperich, Kampfregeln und Wirkungsblick (Aufträge 28.12.2026 14:18 und 16:38; vorherige Fassung: Build 0780776a49); mit ?stand=kammer eigener, stets frischer Teststand vor der Schatzkammer: verbundene Probe B und C, dazu Nebenlabyrinth „Unter der Wurzel“, Begegnung, Kugelduell im Thronsaal, Raumbild; eigener Prüf-Spielstand; lädt Engine und Schriften aus erweiterungstest-ap14-k2",
+   "pruefung": "Ganzer Kreislauf, Kampfregeln und Wirkungsblick per Berührung am ausgelieferten Paket bestanden; Fairness-, Erweiterungs-, Anhalte- und Zweitprüfung; Projektprüfung: nur die 12 bekannten roten Prüfungen des Nachtprojekts; Browserfassung mit nachgeholter Übergabe, Insel und Duell gespielt. Gerätetest steht aus.",
+   "ordner": "schatzwaechter-klimperich",
+   "archiviert": "2026-12-29",
+   "archiv_commit": "b713d9c831fad57520ff90b3f78e7539714dedb9",
+   "ersetzt_durch": "phase1",
+   "grund": "vom Auftraggeber ausgewählt (29.12.2026)"
+  },
+  {
+   "ap": "AP23",
+   "datum": "2026-12-27T02:15:00",
+   "build": "fbb3545de8",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/faehigkeiten-testversion",
+    "commit": "70027a4b"
+   },
+   "schutz": "geschuetzt",
+   "titel": "Entwickler-Labyrinth – Fähigkeiten, Wirkungen und Wechselwirkungen (Nachtauftrag 26.12.2026 23:45): Räume 01 bis 99, 101 bis 113 und 67 neue Räume 201 bis 605 in sechs Kategorien, 52 Testfähigkeiten frei wählbar; nur Deutsch; speichert keinen Spielfortschritt; nicht im Hauptspiel",
+   "pruefung": "Fähigkeitenprüfung aller 67 Räume in drei Stufen mit Gegenprobe, Umgehungen, Neustart und Sturz bestanden; 44 von 44 Wirkungen einzeln belegt; Raumprüfung 01 bis 113 mit denselben 8 Abweichungen wie vor der Änderung (Räume 101, 109, 110, 112), sonst gleich; Levelprüfung der 12 regulären Labyrinthe wie vor der Änderung (3 Level mit bekannter Partnermeldung). Einheitentests 1219 bestanden, 12 Prüfungen rot in einem Test (neue Bausteine ohne bestätigte Gestaltung, bewusst nicht angepasst). Unabhängige Zweitprüfung, Befunde behoben. Browserstart und Bedienung am Rechner bestanden. Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus.",
+   "_schutz_grund": "Auftrag 27.12.2026 11:14: „Bestehende Nachtprojekte und Versuchsergebnisse vollständig erhalten.“",
+   "ordner": "entwickler-labyrinth-faehigkeiten",
+   "archiviert": "2026-12-29",
+   "archiv_commit": "42be2a13f5db6090275f2513c37e465ef2b9c511",
+   "ersetzt_durch": "phase1",
+   "grund": "vom Auftraggeber ausgewählt (29.12.2026)"
   }
  ]
 }

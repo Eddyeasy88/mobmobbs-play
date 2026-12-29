@@ -57,6 +57,8 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2026-12-29: `entwickler-labyrinth-faehigkeiten/` (Build `fbb3545de8`, AP23, Quellstand `entwicklung/faehigkeiten-testversion` `70027a4b`) – Platz für `phase1/`, vom Auftraggeber ausgewählt.
+- Automatisch archiviert am 2026-12-29: `schatzwaechter-klimperich/` (Build `44661896af`, Probe B, Quellstand `entwicklung/probe-schatzwaechter` `b9dd5158`) – Platz für `phase1/`, vom Auftraggeber ausgewählt.
 - Automatisch archiviert am 2026-12-28: `probe-bc-verbund/` (Build `1044099e62`, Probe B, Quellstand `entwicklung/probe-bc-verbund` `e2beaa3c`) – ersetzt durch `schatzwaechter-klimperich/` (älter, gleiches Arbeitspaket).
 - Automatisch archiviert am 2026-12-27: `probe-b-erkundung/` (Build `3076561de0`, Probe B, Quellstand `entwicklung/probe-b-erkundung` `9dc8a0bc`) – ersetzt durch `probe-bc-verbund/` (älter, gleiches Arbeitspaket).
 - Automatisch archiviert am 2026-12-27: `probe-d-steckbrief/` (Build `8838ebfc1c`, Probe D, Quellstand `entwicklung/probe-d-steckbrief` `e1d76327`) – Probe D eingestellt (Probe D vom Auftraggeber geprüft und als Grundlage bestätigt (27.12.2026 14:20); Platz für die Verbundprobe B und C).
@@ -128,6 +130,11 @@ Hinweis: Das Archiv verkleinert die veröffentlichte Seite, nicht aber das Repos
 früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
+
+### Phase 1 (29.12.2026)
+
+Ordner `phase1/` (Build `477136cb76`, Branch `integration/phase1` `4d5bc6c2`): Hauptspiel mit zusammengeführter Technik, noch nicht im Hauptstand.
+Einstiege: https://eddyeasy88.github.io/mobmobbs-play/phase1/ (neues Spiel), `?stand=eigener`, `?stand=alles`.
 
 ### Entwickler-Duellarena (27.12.2026)
 
