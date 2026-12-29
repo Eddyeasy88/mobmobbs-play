@@ -7,11 +7,22 @@
 // Einzeltöne: spielt weiter die Engine; leeren() gibt ihre gemerkten Klänge beim Bereichswechsel frei (Godot 4.4.1 tut das nie).
 window.MobbKlangWeb = (function () {
   var kanaele = {}, frei = [], angelegt = 0, luecken = 0, roh = null, flach = null, links = null, rechts = null;
-  var START = 0.06, FREI_MAX = 48;
+  var START = 0.06, FREI_MAX = 72;
   function ctx() { return window.MobbKlangKern ? window.MobbKlangKern.ctx : null; }
+  // Phase 1 (29.12.2026, Gerätelauf): Safari meldet eine Wiedergabe nie als beendet, wenn sie vor dem Ende abgetrennt wird, und
+  // behält ihren Puffer. Je Bereichswechsel blieben so 64 Puffer (5,9 MB) liegen, nach 35 Minuten 255 MB. Deshalb hier selbst
+  // aufräumen: Puffer von der Wiedergabe lösen und in den Vorrat zurücklegen, statt auf das Ende-Ereignis zu warten.
+  function zurueck(b) { if (b && frei.length < FREI_MAX) frei.push(b); }
   function stoppen(k) {
     var l = k.laufend; k.laufend = []; k.naechste = 0;
-    for (var i = 0; i < l.length; i++) { try { l[i].stop(); } catch (e) { /* noch nicht begonnen */ } l[i].disconnect(); }
+    for (var i = 0; i < l.length; i++) {
+      var q = l[i], b = q.buffer;
+      q.onended = null;
+      try { q.stop(); } catch (e) { /* schon beendet */ }
+      q.disconnect();
+      try { q.buffer = null; } catch (e) { b = null; }     // Puffer hängt noch an der Wiedergabe: nicht wiederverwenden
+      zurueck(b);
+    }
   }
   return {
     rate: function () { var c = ctx(); return c ? c.sampleRate : 0; },
@@ -39,7 +50,7 @@ window.MobbKlangWeb = (function () {
       q.onended = function () {
         q.onended = null; q.disconnect();
         var j = k.laufend.indexOf(q); if (j >= 0) k.laufend.splice(j, 1);
-        if (frei.length < FREI_MAX) frei.push(b);
+        zurueck(b);
       };
       q.start(k.naechste); k.naechste += n / c.sampleRate; k.laufend.push(q);
     },

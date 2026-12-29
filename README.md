@@ -133,8 +133,9 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ### Phase 1 (29.12.2026)
 
-Ordner `phase1/` (Build `477136cb76`, Branch `integration/phase1` `4d5bc6c2`): Hauptspiel mit zusammengeführter Technik, noch nicht im Hauptstand.
+Ordner `phase1/` (Build `a7d0a14624`, Branch `integration/phase1` `4f7f1b76`): Hauptspiel mit zusammengeführter Technik, noch nicht im Hauptstand.
 Einstiege: https://eddyeasy88.github.io/mobmobbs-play/phase1/ (neues Spiel), `?stand=eigener`, `?stand=alles`.
+Ersetzt am 29.12.2026 den Build `477136cb76` (Quellstand `4d5bc6c2`): Klangspeicher in Safari wird freigegeben, Gerätetests nutzen einen Stand mit offenem Sternengürtel.
 
 ### Entwickler-Duellarena (27.12.2026)
 

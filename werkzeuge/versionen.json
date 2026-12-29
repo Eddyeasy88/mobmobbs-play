@@ -58,16 +58,16 @@
   },
   "phase1": {
    "ap": "Phase 1",
-   "datum": "2026-12-29T12:00:00",
-   "build": "477136cb76",
+   "datum": "2026-12-29T13:43:21",
+   "build": "a7d0a14624",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "integration/phase1",
-    "commit": "4d5bc6c2"
+    "commit": "4f7f1b76"
    },
    "schutz": "",
    "titel": "Phase 1: Hauptspiel mit zusammengeführter Technik (Fundament, Zyklustechnik), berichtigter Fähigkeitstaste und Gerätetests; Einstiege: neues Spiel, ?stand=eigener (Kopie des Stands aus v1-zyklus1), ?stand=alles; Messländer nur im Gerätetest",
-   "pruefung": "1229 von 1229 Tests; Abschlussstufe der Prüfkette bestanden; Gesamtdurchläufe mit allen drei Startern; 52 Teststände alt/neu gleich; Labyrinthfahrten Schritt für Schritt verglichen; unabhängige Zweitprüfung mit behobenen Befunden; Browserstart der Einstiege am Rechner; Gerätetest offen"
+   "pruefung": "1229 von 1229 Tests; Abschlussstufe der Prüfkette bestanden; Gesamtdurchläufe mit allen drei Startern; 52 Teststände alt/neu gleich; Labyrinthfahrten Schritt für Schritt verglichen; unabhängige Zweitprüfung mit behobenen Befunden; nach dem ersten iPhone-Lauf: Klangspeicher berichtigt, sechs Rückkehrzyklen im Browser am Rechner bestanden; erneuter Dauertest auf dem iPhone offen"
   }
  },
  "archiviert": [
