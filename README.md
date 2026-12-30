@@ -133,7 +133,7 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ### Leistungspaket auf Phase 1 (30.12.2026)
 
-Ordner `phase1/` (Build `c0d6c72e8b`, Branch `entwicklung/virell-architektur` `83746a14`): Hauptstand mit Leistungspaket, Detailschwelle und Untersuchung Virell (nur Versuch).
+Ordner `phase1/` (Build `1865a3e672`, Branch `entwicklung/virell-architektur` `b9f4cd5d`): Hauptstand mit Leistungspaket, Detailschwelle und Untersuchung Virell (nur Versuch).
 Ersetzt am 30.12.2026 den Build `a7d0a14624` (Quellstand `4f7f1b76`).
 Einstiege: https://eddyeasy88.github.io/mobmobbs-play/phase1/ (neues Spiel), `?stand=eigener`, `?stand=alles`, Gerätetest `?praxistest=virell&stand=alles`, selbst ansehen `?praxistest=virell_ansehen&stand=alles`.
 Ersetzt am 29.12.2026 den Build `477136cb76` (Quellstand `4d5bc6c2`): Klangspeicher in Safari wird freigegeben, Gerätetests nutzen einen Stand mit offenem Sternengürtel.
