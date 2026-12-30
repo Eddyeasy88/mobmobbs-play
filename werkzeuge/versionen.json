@@ -57,17 +57,17 @@
    "_schutz_grund": "Auftrag 27.12.2026 11:14: „Bestehende Nachtprojekte und Versuchsergebnisse vollständig erhalten.“"
   },
   "phase1": {
-   "ap": "Leistungspaket",
-   "datum": "2026-12-30T01:16:44",
-   "build": "be26af65eb",
+   "ap": "Untersuchung Virell",
+   "datum": "2026-12-30T14:45:00",
+   "build": "c0d6c72e8b",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/leistungspaket",
-    "commit": "dccf762d"
+    "zweig": "entwicklung/virell-architektur",
+    "commit": "83746a14"
    },
    "schutz": "",
-   "titel": "Leistungspaket auf Phase 1: Klang, Schattenmodell und mittlere Detailstufe des Weltbaums, Bodenkacheln, weniger Hintergrundarbeit; Gerätetest „Leistungspaket“ mit bewohnten Testlebensräumen (nur im Test); Einstiege: neues Spiel, ?stand=eigener, ?stand=alles",
-   "pruefung": "1235 von 1235 Tests; Spielablauf, Bedienung, Zyklus, Gesamtdurchlauf, Spielbilder und Labyrinthe bestanden; Gerätetest im Browser am Rechner durchlaufen (Belastungsteil auf ca88e2fdb7, Klangteil auf diesem Build); unabhängige Zweitprüfung mit behobenen Befunden; iPhone-Messung offen"
+   "titel": "Untersuchung Virell (Auftrag 30.12.2026, 07:43): Hauptstand mit Leistungspaket, dazu Detailschwelle für das iPhone und schaltbare Bauweisen für acht zusätzliche bewohnte Lebensräume (nur im Gerätetest); Gerätetest „Virell“ und „Virell ansehen“",
+   "pruefung": "Projektprüfung 1240 von 1240 Tests, alle Wächter ohne Zunahme; Abschlussprüfung des enthaltenen Hauptstands 17 von 17 bestanden; Bildvergleich aller Bauweisen; vollständiger Gerätetest „Virell“ (46 Schritte) am Rechner bestanden bis auf eine falsch gesetzte Vergleichsgrenze (berichtigt); „Virell ansehen“ und normaler Start im Browser geprüft. Messung am iPhone steht aus."
   }
  },
  "archiviert": [
