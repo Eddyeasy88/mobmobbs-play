@@ -66,8 +66,8 @@
     "commit": "20066045"
    },
    "schutz": "",
-   "titel": "Virell – bewohnter Lebensraum: Ursachen, Belegung, Sparmaßnahmen (Versuch)",
-   "pruefung": "Tests 1248/1248; Wächter 0 Zunahmen; Browserlauf Gerätetest 54/54; Belegungsansicht im Browser bedient; Prüfkette nicht erneut, da nichts in den Hauptstand geht"
+   "titel": "Virell – Nahansicht mit Kulisse, Belegung, Sparmaßnahmen (Versuch)",
+   "pruefung": "Tests 1248/1248 und Gerätetest im Browser 54/54 auf 4809e89c; danach nur Kulissennaht geändert (Fachtests 8/8, Bildvergleich, Nahansicht im Browser bedient); Prüfkette nicht erneut, da nichts in den Hauptstand geht"
   }
  },
  "archiviert": [
