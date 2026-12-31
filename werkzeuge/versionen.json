@@ -58,16 +58,16 @@
   },
   "phase1": {
    "ap": "Untersuchung Virell",
-   "datum": "2026-12-30T19:30:00",
-   "build": "1a5eef3f3d",
+   "datum": "2026-12-31T05:45:00",
+   "build": "5c52e39086",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/virell-architektur",
-    "commit": "cf8a2bda"
+    "commit": "2da98088"
    },
    "schutz": "",
-   "titel": "Untersuchung Virell (Auftrag 30.12.2026, 07:43): Hauptstand mit Leistungspaket, dazu Detailschwelle für das iPhone und schaltbare Bauweisen für acht zusätzliche bewohnte Lebensräume (nur im Gerätetest); Gerätetest „Virell“ und „Virell ansehen“",
-   "pruefung": "Projektprüfung 1240 von 1240 Tests; Nachmessung „virell_nach“ am Rechner vollständig bestanden. iPhone-Lauf des Gerätetests „Virell“ auf Build 1865a3e672: 46 von 46 Schritten bestanden."
+   "titel": "Virell – Ausbaustufen 4 bis 12 Lebensräume insgesamt, Sichtlisten, sparsame Oberflächen (Versuch)",
+   "pruefung": "Tests 1244/1244; Wächter 0 Zunahmen; Sichtlisten Abschlussprüfung 17/17; Browserlauf Gerätetest 44/45 (der fehlerhafte Zusatzschritt ist im veröffentlichten Build entfernt); unabhängige Zweitprüfung, Befunde behoben"
   }
  },
  "archiviert": [
