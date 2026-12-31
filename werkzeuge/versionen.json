@@ -58,12 +58,12 @@
   },
   "phase1": {
    "ap": "Untersuchung Virell",
-   "datum": "2026-12-31T10:56:00",
-   "build": "e88f37999f",
+   "datum": "2026-12-31T16:12:00",
+   "build": "5b6114b5e6",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/bewohner",
-    "commit": "a5cfa514"
+    "zweig": "entwicklung/nahansicht",
+    "commit": "20066045"
    },
    "schutz": "",
    "titel": "Virell – bewohnter Lebensraum: Ursachen, Belegung, Sparmaßnahmen (Versuch)",

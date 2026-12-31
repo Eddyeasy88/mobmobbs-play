@@ -133,9 +133,9 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ### Leistungspaket auf Phase 1 (30.12.2026)
 
-Ordner `phase1/` (Build `e88f37999f`, Branch `entwicklung/bewohner` `a5cfa514`): Hauptstand mit Detailschwelle und Sichtlisten, dazu auf Probe Belegungen und Sparmaßnahmen eines bewohnten Lebensraums bei neun Lebensräumen insgesamt.
-Ersetzt am 30.12.2026 den Build `a7d0a14624` (Quellstand `4f7f1b76`).
-Einstiege: https://eddyeasy88.github.io/mobmobbs-play/phase1/ (neues Spiel), `?stand=eigener`, `?stand=alles`, Gerätetest `?praxistest=virell_bewohner&stand=alles`, selbst ansehen `?praxistest=virell_belegung&stand=alles`.
+Ordner `phase1/` (Build `5b6114b5e6`, Branch `entwicklung/nahansicht` `20066045`): Hauptstand mit Detailschwelle und Sichtlisten, dazu auf Probe die Nahansicht mit Kulisse, Belegungen und Sparmaßnahmen eines bewohnten Lebensraums bei neun Lebensräumen insgesamt.
+Ersetzt am 31.12.2026 den Build `e88f37999f` (Quellstand `a5cfa514`).
+Einstiege: https://eddyeasy88.github.io/mobmobbs-play/phase1/ (neues Spiel), `?stand=eigener`, `?stand=alles`, Gerätetest `?praxistest=virell_nahansicht&stand=alles`, selbst ansehen `?praxistest=virell_nah_ansehen&stand=alles` und `?praxistest=virell_belegung&stand=alles`.
 Ersetzt am 29.12.2026 den Build `477136cb76` (Quellstand `4d5bc6c2`): Klangspeicher in Safari wird freigegeben, Gerätetests nutzen einen Stand mit offenem Sternengürtel.
 
 ### Entwickler-Duellarena (27.12.2026)
