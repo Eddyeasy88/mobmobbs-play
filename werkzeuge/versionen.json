@@ -68,6 +68,19 @@
    "schutz": "",
    "titel": "Virell – Weltbaum-Ansichten, überarbeitet (Versuch auf neuem Hauptstand)",
    "pruefung": "Fachtests 19/19, Rundgang am Rechner ohne Fehler, Abnahmetest im Browser 10/10; Prüfkette nicht erneut, da nichts in den Hauptstand geht"
+  },
+  "phase2": {
+   "ap": "Phase 2",
+   "datum": "2027-01-02T00:25:00",
+   "build": "c36969fcd7",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/phase2-testversion",
+    "commit": "98f2bf3f"
+   },
+   "schutz": "",
+   "titel": "Phase 2 – spielerische Grundlagen: Team, Wurzelreise mit Klimperich, Inselentdeckungen, Steckbriefe (Testinhalte aus Testzyklus 2, nicht Teil des Hauptstands)",
+   "pruefung": "Phase-2-Stand 9415ae0f: Abschlussprüfung 17 von 17, ganzer Kreislauf am Rechner 0 Fehler, unabhängige Zweitprüfung „übernehmbar“, Browserstart aller vier Einstiege"
   }
  },
  "archiviert": [

@@ -131,6 +131,11 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
+### Phase 2 – spielerische Grundlagen (02.01.2027)
+
+Ordner `phase2/` (Build `c36969fcd7`, Branch `entwicklung/phase2-testversion` `98f2bf3f`): Stand von `entwicklung/phase2` mit Testinhalten aus Testzyklus 2 (nur hier). Nur Deutsch, eigene Spielstände.
+Einstiege: https://eddyeasy88.github.io/mobmobbs-play/phase2/ , `?stand=insel`, `?stand=zyklus1`, `?stand=eigener` (Kopie).
+
 ### Leistungspaket auf Phase 1 (30.12.2026)
 
 Ordner `phase1/` (Build `aadb65c699`, Branch `entwicklung/fahrten` `fea68a08`): neuer Hauptstand mit Nahansicht und Sparmaßnahmen, dazu auf Probe Trennebene an den Einrichtungen am Weltbaum.
