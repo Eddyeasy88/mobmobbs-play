@@ -58,7 +58,7 @@
   },
   "phase1": {
    "ap": "Untersuchung Virell",
-   "datum": "2027-01-01T10:30:00",
+   "datum": "2027-01-01T09:50:00",
    "build": "aadb65c699",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
