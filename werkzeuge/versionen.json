@@ -56,19 +56,6 @@
    "pruefung": "Projektprüfung 1219 von 1219 Tests; jede Fähigkeit, jede Wechselwirkung mit Gegenprobe, Verhaltensprüfung, 120 Zufallsduelle und KI-Turnier; Browserstart lokal (Chrome im iPhone-Format, Touch und simulierte Neigung). Abschlussstufe der Prüfkette nicht gelaufen; Gerätetest steht aus. Neubau 27.12.2026: Rückfallpaket ui_rueckfall.pck ergänzt (Startfehler iPhone 08:47); Start des veröffentlichten Ordners ohne ASTC geprüft.",
    "_schutz_grund": "Auftrag 27.12.2026 11:14: „Bestehende Nachtprojekte und Versuchsergebnisse vollständig erhalten.“"
   },
-  "phase1": {
-   "ap": "Untersuchung Virell",
-   "datum": "2027-01-01T09:50:00",
-   "build": "aadb65c699",
-   "quelle": {
-    "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/fahrten",
-    "commit": "fea68a08"
-   },
-   "schutz": "",
-   "titel": "Virell – Weltbaum-Ansichten, überarbeitet (Versuch auf neuem Hauptstand)",
-   "pruefung": "Fachtests 19/19, Rundgang am Rechner ohne Fehler, Abnahmetest im Browser 10/10; Prüfkette nicht erneut, da nichts in den Hauptstand geht"
-  },
   "phase2": {
    "ap": "Phase 2",
    "datum": "2027-01-02T00:25:00",
@@ -1097,6 +1084,24 @@
    "archiv_commit": "42be2a13f5db6090275f2513c37e465ef2b9c511",
    "ersetzt_durch": "phase1",
    "grund": "vom Auftraggeber ausgewählt (29.12.2026)"
+  },
+  {
+   "ap": "Untersuchung Virell",
+   "datum": "2027-01-01T09:50:00",
+   "build": "aadb65c699",
+   "quelle": {
+    "repo": "Eddyeasy88/Mobmobbs",
+    "zweig": "entwicklung/fahrten",
+    "commit": "fea68a08"
+   },
+   "schutz": "",
+   "titel": "Virell – Weltbaum-Ansichten, überarbeitet (Versuch auf neuem Hauptstand)",
+   "pruefung": "Fachtests 19/19, Rundgang am Rechner ohne Fehler, Abnahmetest im Browser 10/10; Prüfkette nicht erneut, da nichts in den Hauptstand geht",
+   "ordner": "phase1",
+   "archiviert": "2027-01-02",
+   "archiv_commit": "7d846fcee1a01b7746adc0a001707bc1025485e6",
+   "eingestellt": "Weltbaum-Ansichten abgenommen und im Hauptstand (01.01.2027), ersetzt durch phase2",
+   "grund": "Arbeitspaket eingestellt"
   }
  ]
 }

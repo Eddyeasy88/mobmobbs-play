@@ -57,6 +57,7 @@ Referenz- und geschützte Versionen bleiben.
 
 ## Archiv
 
+- Automatisch archiviert am 2027-01-02: `phase1/` (Build `aadb65c699`, Untersuchung Virell, Quellstand `entwicklung/fahrten` `fea68a08`) – Untersuchung Virell eingestellt (Weltbaum-Ansichten abgenommen und im Hauptstand (01.01.2027), ersetzt durch phase2).
 - Automatisch archiviert am 2026-12-29: `entwickler-labyrinth-faehigkeiten/` (Build `fbb3545de8`, AP23, Quellstand `entwicklung/faehigkeiten-testversion` `70027a4b`) – Platz für `phase1/`, vom Auftraggeber ausgewählt.
 - Automatisch archiviert am 2026-12-29: `schatzwaechter-klimperich/` (Build `44661896af`, Probe B, Quellstand `entwicklung/probe-schatzwaechter` `b9dd5158`) – Platz für `phase1/`, vom Auftraggeber ausgewählt.
 - Automatisch archiviert am 2026-12-28: `probe-bc-verbund/` (Build `1044099e62`, Probe B, Quellstand `entwicklung/probe-bc-verbund` `e2beaa3c`) – ersetzt durch `schatzwaechter-klimperich/` (älter, gleiches Arbeitspaket).
