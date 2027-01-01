@@ -58,16 +58,16 @@
   },
   "phase1": {
    "ap": "Untersuchung Virell",
-   "datum": "2026-12-31T16:12:00",
-   "build": "5b6114b5e6",
+   "datum": "2027-01-01T02:45:00",
+   "build": "9afad3a5d6",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/nahansicht",
-    "commit": "20066045"
+    "zweig": "entwicklung/fahrten",
+    "commit": "037e3e3e"
    },
    "schutz": "",
-   "titel": "Virell – Nahansicht mit Kulisse, Belegung, Sparmaßnahmen (Versuch)",
-   "pruefung": "Tests 1248/1248 und Gerätetest im Browser 54/54 auf 4809e89c; danach nur Kulissennaht geändert (Fachtests 8/8, Bildvergleich, Nahansicht im Browser bedient); Prüfkette nicht erneut, da nichts in den Hauptstand geht"
+   "titel": "Virell – Weltbaum-Ansichten und Kamerafahrten (Versuch auf neuem Hauptstand)",
+   "pruefung": "Hauptstand darunter: Prüfkette Abschluss 17/17 und Zweitprüfung; Versuch: Fachtests 19/19, Rundgang am Rechner ohne Fehler, Gerätetest im Browser 19/19"
   }
  },
  "archiviert": [
