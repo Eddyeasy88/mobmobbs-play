@@ -58,16 +58,16 @@
   },
   "phase1": {
    "ap": "Untersuchung Virell",
-   "datum": "2027-01-01T02:45:00",
-   "build": "4a906e9dee",
+   "datum": "2027-01-01T10:30:00",
+   "build": "aadb65c699",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/fahrten",
-    "commit": "037e3e3e"
+    "commit": "fea68a08"
    },
    "schutz": "",
-   "titel": "Virell – Weltbaum-Ansichten und Kamerafahrten (Versuch auf neuem Hauptstand)",
-   "pruefung": "Hauptstand darunter: Prüfkette Abschluss 17/17 und Zweitprüfung; Versuch: Fachtests 19/19, Rundgang am Rechner ohne Fehler, Gerätetest im Browser 19/19"
+   "titel": "Virell – Weltbaum-Ansichten, überarbeitet (Versuch auf neuem Hauptstand)",
+   "pruefung": "Fachtests 19/19, Rundgang am Rechner ohne Fehler, Abnahmetest im Browser 10/10; Prüfkette nicht erneut, da nichts in den Hauptstand geht"
   }
  },
  "archiviert": [
