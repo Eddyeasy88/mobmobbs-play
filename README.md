@@ -137,13 +137,6 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 Ordner `phase2/` (Build `c36969fcd7`, Branch `entwicklung/phase2-testversion` `98f2bf3f`): Stand von `entwicklung/phase2` mit Testinhalten aus Testzyklus 2 (nur hier). Nur Deutsch, eigene Spielstände.
 Einstiege: https://eddyeasy88.github.io/mobmobbs-play/phase2/ , `?stand=insel`, `?stand=zyklus1`, `?stand=eigener` (Kopie).
 
-### Leistungspaket auf Phase 1 (30.12.2026)
-
-Ordner `phase1/` (Build `aadb65c699`, Branch `entwicklung/fahrten` `fea68a08`): neuer Hauptstand mit Nahansicht und Sparmaßnahmen, dazu auf Probe Trennebene an den Einrichtungen am Weltbaum.
-Ersetzt am 01.01.2027 den Build `5b6114b5e6` (Quellstand `20066045`).
-Einstiege: https://eddyeasy88.github.io/mobmobbs-play/phase1/ (neues Spiel), `?stand=eigener`, `?stand=alles`, Gerätetest `?praxistest=virell_fahrten&stand=alles`, selbst ansehen `?praxistest=virell_fahrten_ansehen&stand=alles`.
-Ersetzt am 29.12.2026 den Build `477136cb76` (Quellstand `4d5bc6c2`): Klangspeicher in Safari wird freigegeben, Gerätetests nutzen einen Stand mit offenem Sternengürtel.
-
 ### Entwickler-Duellarena (27.12.2026)
 
 Ordner `entwickler-duellarena/` (Build `e972db80c3`, Branch `entwicklung/entwickler-duellarena` `2d166739`): interne Testumgebung für 73 Duellfähigkeiten, nicht Teil des
