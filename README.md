@@ -132,10 +132,10 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ## Aktive Testversionen
 
-### Phase 2 – spielerische Grundlagen (02.01.2027)
+### Zyklus 2, Etappe 1 – Virell wächst (02.01.2027)
 
-Ordner `phase2/` (Build `d260a6db6d`, Branch `entwicklung/phase2-testversion` `cf9b4d12`): Stand von `entwicklung/phase2` mit Testinhalten aus Testzyklus 2 (nur hier). Nur Deutsch, eigene Spielstände.
-Einstiege: https://eddyeasy88.github.io/mobmobbs-play/phase2/ , `?stand=insel`, `?stand=zyklus1` (Teststände) und `?stand=entwickler` (dauerhafter Entwickler-Spielstand, feste Adresse `entwickler.html`; bei einer neuen Testversion dort das Ziel umstellen).
+Ordner `phase2/` (Build `3fc3475753`, Branch `entwicklung/zyklus2` `39f9200a`): Zyklus 2, Etappe 1, Nachfolger der Phase-2-Testversion unter derselben Adresse. Nur Deutsch, eigene Spielstände.
+Einstiege: https://eddyeasy88.github.io/mobmobbs-play/phase2/ (Übergang aus Zyklus 1) und `?stand=entwickler` (dauerhafter Entwickler-Spielstand, feste Adresse `entwickler.html`; bei einer neuen Testversion dort das Ziel umstellen).
 
 ### Entwickler-Duellarena (27.12.2026)
 

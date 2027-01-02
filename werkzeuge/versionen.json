@@ -57,17 +57,17 @@
    "_schutz_grund": "Auftrag 27.12.2026 11:14: „Bestehende Nachtprojekte und Versuchsergebnisse vollständig erhalten.“"
   },
   "phase2": {
-   "ap": "Phase 2",
-   "datum": "2027-01-02T10:45:00",
-   "build": "d260a6db6d",
+   "ap": "Zyklus 2, Etappe 1",
+   "datum": "2027-01-02T19:50:00",
+   "build": "3fc3475753",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
-    "zweig": "entwicklung/phase2-testversion",
-    "commit": "cf9b4d12"
+    "zweig": "entwicklung/zyklus2",
+    "commit": "39f9200a"
    },
    "schutz": "",
-   "titel": "Phase 2 – spielerische Grundlagen: Team, Wurzelreise mit Klimperich, Inselentdeckungen, Steckbriefe (Testinhalte aus Testzyklus 2, nicht Teil des Hauptstands)",
-   "pruefung": "Phase-2-Stand 9415ae0f: Abschlussprüfung 17 von 17, ganzer Kreislauf am Rechner 0 Fehler, unabhängige Zweitprüfung „übernehmbar“, Browserstart aller Einstiege; 02.01.2027 Korrekturen und Entwickler-Spielstand: Materialanzeige und Wurzelring nach Freigabe; Projekttests 1278 bestanden, Kreislauf und Entwickler-Prüfung 0 Fehler, Zweitprüfung behoben"
+   "titel": "Zyklus 2, Etappe 1 „Virell wächst“ (Auftrag 02.01.2027, 16:38): Glutmulde, Lichtfächer, Platschs Quelle, Weltbaum- und Gebietsansicht, Ortsnamen-Schalter, Sternenhimmel mit Ringhorn, Materialkugeln. Enthält den abgenommenen Stand von Phase 2. Einstiege: ?stand=entwickler (dauerhafter Entwickler-Spielstand) und ohne Zusatz (Übergang aus Zyklus 1)",
+   "pruefung": "Etappenprüfung an der echten Insel, Entwickler-Prüfung, Phase-2-Kreislauf und Navigationsprüfung ohne Fehler; Projekttests ohne neue Meldung gegenüber dem Phase-2-Teststand; Wächter und Zyklusprüfung bestanden; unabhängige Zweitprüfung, Befunde behoben; Browserstart beider Einstiege, Gebietsansicht und Himmel am Rechner geprüft. Abschlussstufe der Prüfkette nicht gelaufen, Gerätetest steht aus."
   }
  },
  "archiviert": [
