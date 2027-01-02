@@ -59,11 +59,11 @@
   "phase2": {
    "ap": "Phase 2",
    "datum": "2027-01-02T10:45:00",
-   "build": "506331ee31",
+   "build": "d260a6db6d",
    "quelle": {
     "repo": "Eddyeasy88/Mobmobbs",
     "zweig": "entwicklung/phase2-testversion",
-    "commit": "527354d9"
+    "commit": "cf9b4d12"
    },
    "schutz": "",
    "titel": "Phase 2 – spielerische Grundlagen: Team, Wurzelreise mit Klimperich, Inselentdeckungen, Steckbriefe (Testinhalte aus Testzyklus 2, nicht Teil des Hauptstands)",
