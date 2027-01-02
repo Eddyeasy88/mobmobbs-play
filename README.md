@@ -134,8 +134,8 @@ früheren Versionen bleibt erhalten (etwa 3,9 GB); er wird nicht umgeschrieben.
 
 ### Phase 2 – spielerische Grundlagen (02.01.2027)
 
-Ordner `phase2/` (Build `c36969fcd7`, Branch `entwicklung/phase2-testversion` `98f2bf3f`): Stand von `entwicklung/phase2` mit Testinhalten aus Testzyklus 2 (nur hier). Nur Deutsch, eigene Spielstände.
-Einstiege: https://eddyeasy88.github.io/mobmobbs-play/phase2/ , `?stand=insel`, `?stand=zyklus1`, `?stand=eigener` (Kopie).
+Ordner `phase2/` (Build `98f522c674`, Branch `entwicklung/phase2-testversion` `a1812a18`): Stand von `entwicklung/phase2` mit Testinhalten aus Testzyklus 2 (nur hier). Nur Deutsch, eigene Spielstände.
+Einstiege: https://eddyeasy88.github.io/mobmobbs-play/phase2/ , `?stand=insel`, `?stand=zyklus1` (Teststände) und `?stand=entwickler` (dauerhafter Entwickler-Spielstand, feste Adresse `entwickler.html`; bei einer neuen Testversion dort das Ziel umstellen).
 
 ### Entwickler-Duellarena (27.12.2026)
 
